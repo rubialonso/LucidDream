@@ -36,14 +36,8 @@
     <main>
 
         <!-- Banner -->
-
-        <section class="banner-ad">
-
-            <div class="content-banner">
-                <h1>ACERCA DE</h1>
-            </div>
-
-        </section>
+        <?php include 'includes/banner.php'; ?>
+        <?php echo banner("banner-ad", "ACERCA DE"); ?>
 
         <!-- Tarjetas -->
 

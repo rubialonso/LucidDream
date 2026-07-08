@@ -38,9 +38,8 @@
 
         <!-- Banner -->
 
-        <section class="banner-ventas">
-
-            <div class="content-banner">
+        <?php include 'includes/banner.php'; ?>
+        <?php echo banner("banner-ventas", "VENTAS"); ?>
 
                 <h1>VENTAS</h1>
 

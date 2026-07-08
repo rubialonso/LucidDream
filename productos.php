@@ -45,15 +45,8 @@
 
         <!-- Banner -->
 
-        <section class="banner-prod">
-
-            <div class="content-banner">
-
-                <h1>PRODUCTOS</h1>
-
-            </div>
-
-        </section>
+        <?php include 'includes/banner.php'; ?>
+        <?php echo banner("banner-prod", "PRODUCTOS"); ?>
 
         <!-- =========================================
             CONSULTA A LA BASE DE DATOS

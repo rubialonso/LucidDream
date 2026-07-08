@@ -42,13 +42,8 @@
 
         <!-- Banner -->
 
-        <section class="banner">
-
-            <div class="content-banner">
-                <h1>LUCID DREAM</h1>
-            </div>
-
-        </section>
+        <?php include 'includes/banner.php'; ?>
+        <?php echo banner("banner", "LUCID DREAM"); ?>
 
         <!-- Slider -->
 
