@@ -1,175 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lucid Dream</title>
-  <link rel="stylesheet" href="css/style.css"/>
-  <!-- Google Fonts Link For Icons -->
-  <link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,0,0"
-/>
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="preload" href="fonts/gallerymodern.ttf" as="font" type="font/ttf" crossorigin="">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lucid Dream</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,0,0">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Fuente Gallery Modern Preload -->
+    <link rel="preload"
+        href="fonts/gallerymodern.ttf"
+        as="font"
+        type="font/ttf"
+        crossorigin>
 </head>
+
 <body>
-  <script src="js/slider.js"></script>
-  <header>
-		<h1 class = "logo_text">Lucid Dream</h1>
-  </header>
-  <!------------------- Barra de Navegación ------------------------>
-  <nav>
-    <ul class="sidebar">
-      <li onclick=hideSidebar()><a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="0 96 960 960" width="26"><path d="m249 849-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/></svg></a></li>
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="productos.php">Productos</a></li>
-      <li><a href="acercade.html">Acerca de</a></li>
-      <li><a href="login.php">Cuenta</a></li>
-    </ul>
-    <ul>
-      <li class="hideOnMobile"><a href="index.html">Inicio</a></li>
-      <li class="hideOnMobile"><a href="productos.php">Productos</a></li>
-      <li class="hideOnMobile"><a href="acercade.html">Acerca de</a></li>
-      <li class="hideOnMobile"><a href="login.php">Cuenta</a></li>
-      <li class="menu-button" onclick=showSidebar()><a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="0 96 960 960" width="26"><path d="M120 816v-60h720v60H120Zm0-210v-60h720v60H120Zm0-210v-60h720v60H120Z"/></svg></a></li>
-    </ul>
-  </nav>
 
-  <script src="js/functions.js"></script>
+    <!-- =========================================
+                    HEADER
+    ========================================== -->
 
-  <!------------------- Banner ------------------------>
+    <header>
+        <h1 class="logo_text">Lucid Dream</h1>
+    </header>
 
-  <section class="banner">
-    <div class="content-banner">
-      <h1>LUCID DREAM</h1>
-    </div>
-  </section>
+    <!-- =========================================
+                    NAVBAR
+    ========================================== -->
 
-<!------------------------------------------->
+    <nav>
 
-<!-------------------- Vinilos Titulo + Slider ----------------------->
-  <section class="vinilos-slider">
-    <div class="vinilos-text">
-      <h2>Descubre tu próximo album favorito</h2>
-    </div>
-    
-    <div class="container">
-      <div class="slider-wrapper">
-        <button id="prev-slide" class="slide-button material-symbols-rounded">
-          chevron_left
-        </button>
-        <ul class="image-list">
-          <img class="image-item" src="img/slider/vinil01.gif" alt="img-1" />
-          <img class="image-item" src="img/slider/vinil02.gif" alt="img-2" />
-          <img class="image-item" src="img/slider/vinil03.gif" alt="img-3" />
-          <img class="image-item" src="img/slider/vinil04.gif" alt="img-4" />
-          <img class="image-item" src="img/slider/vinil05.gif" alt="img-5" />
-          <img class="image-item" src="img/slider/vinil06.gif" alt="img-6" />
-          <img class="image-item" src="img/slider/vinil07.gif" alt="img-7" />
-          <img class="image-item" src="img/slider/vinil08.gif" alt="img-8" />
-          <img class="image-item" src="img/slider/vinil09.gif" alt="img-9" />
+        <ul class="sidebar">
+            <li onclick="hideSidebar()">
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="0 96 960 960" width="26">
+                        <path d="m249 849-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/>
+                    </svg>
+                </a>
+            </li>
+
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.php">Productos</a></li>
+            <li><a href="acercade.html">Acerca de</a></li>
+            <li><a href="login.php">Cuenta</a></li>
         </ul>
-        <button id="next-slide" class="slide-button material-symbols-rounded">
-          chevron_right
-        </button>
-      </div>
-      <div class="slider-scrollbar">
-        <div class="scrollbar-track">
-          <div class="scrollbar-thumb"></div>
+
+        <ul>
+            <li class="hideOnMobile"><a href="index.html">Inicio</a></li>
+            <li class="hideOnMobile"><a href="productos.php">Productos</a></li>
+            <li class="hideOnMobile"><a href="acercade.html">Acerca de</a></li>
+            <li class="hideOnMobile"><a href="login.php">Cuenta</a></li>
+
+            <li class="menu-button" onclick="showSidebar()">
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="0 96 960 960" width="26">
+                        <path d="M120 816v-60h720v60H120Zm0-210v-60h720v60H120Zm0-210v-60h720v60H120Z"/>
+                    </svg>
+                </a>
+            </li>
+        </ul>
+
+    </nav>
+
+    <!-- =========================================
+                    CONTENIDO
+    ========================================== -->
+
+    <main>
+
+        <!-- Banner -->
+
+        <section class="banner">
+
+            <div class="content-banner">
+                <h1>LUCID DREAM</h1>
+            </div>
+
+        </section>
+
+        <!-- Slider -->
+
+        <section class="vinilos-slider">
+
+            <div class="vinilos-text">
+                <h2>Descubre tu próximo álbum favorito</h2>
+            </div>
+
+            <div class="container">
+
+                <div class="slider-wrapper">
+
+                    <button id="prev-slide"
+                            class="slide-button material-symbols-rounded">
+                        chevron_left
+                    </button>
+
+                    <ul class="image-list">
+
+                        <img class="image-item" src="img/slider/vinil01.gif" alt="Vinilo 1">
+                        <img class="image-item" src="img/slider/vinil02.gif" alt="Vinilo 2">
+                        <img class="image-item" src="img/slider/vinil03.gif" alt="Vinilo 3">
+                        <img class="image-item" src="img/slider/vinil04.gif" alt="Vinilo 4">
+                        <img class="image-item" src="img/slider/vinil05.gif" alt="Vinilo 5">
+                        <img class="image-item" src="img/slider/vinil06.gif" alt="Vinilo 6">
+                        <img class="image-item" src="img/slider/vinil07.gif" alt="Vinilo 7">
+                        <img class="image-item" src="img/slider/vinil08.gif" alt="Vinilo 8">
+                        <img class="image-item" src="img/slider/vinil09.gif" alt="Vinilo 9">
+
+                    </ul>
+
+                    <button id="next-slide"
+                            class="slide-button material-symbols-rounded">
+                        chevron_right
+                    </button>
+
+                </div>
+
+                <div class="slider-scrollbar">
+                    <div class="scrollbar-track">
+                        <div class="scrollbar-thumb"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Información -->
+
+        <section class="section-informacion">
+
+            <div class="skewed">
+
+                <div class="text">
+                    <h2>Tu Música, Tu Estilo</h2>
+
+                    <p>
+                        Explora nuestra colección de discos que abarca una variedad de géneros musicales.
+                        Cada género, cada estilo, en un solo lugar.
+                        <br>
+                        ¡Descubre tu próximo disco favorito hoy mismo!
+                    </p>
+                </div>
+
+                <div class="image">
+                    <img src="img/generos.jpg"
+                         alt="Géneros musicales"
+                         class="img-info">
+                </div>
+
+            </div>
+
+            <div class="skewed skewed-left">
+
+                <div class="image">
+                    <img src="img/equipo.jpg"
+                         alt="Equipo"
+                         class="img-info">
+                </div>
+
+                <div class="text">
+                    <h2>Nuestro Equipo Confiable</h2>
+
+                    <p>
+                        Detrás de cada disco que encuentras en nuestra tienda hay un equipo apasionado y dedicado.
+                        <br>
+                        Nos enorgullece seleccionar cuidadosamente cada álbum para ofrecer la mejor calidad.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="skewed">
+
+                <div class="text">
+                    <h2>Envíos Rápidos y de Calidad</h2>
+
+                    <p>
+                        Recibe tus discos favoritos en tiempo récord.
+                        En Lucid Dream entendemos la emoción de recibir un nuevo álbum.
+                    </p>
+                </div>
+
+                <div class="image">
+                    <img src="img/envio.jpg"
+                         alt="Envíos"
+                         class="img-info">
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =========================================
+                    FOOTER
+    ========================================== -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <h3>LUCID DREAM</h3>
+
+            <p>¡Visítanos en nuestras redes sociales!</p>
+
+            <ul class="socials">
+
+                <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                <li><a href="#"><i class="fa fa-instagram"></i></a></li>
+                <li><a href="#"><i class="fa fa-youtube"></i></a></li>
+                <li><a href="#"><i class="fa fa-linkedin-square"></i></a></li>
+
+            </ul>
+
         </div>
-      </div>
-    </div>
 
-  </section>
-<!------------------------------------------->
+        <div class="footer-bottom">
+            <p>
+                Copyright &copy;2024 Lucid Dream.
+                Designed by <span>LucidDreamTeam</span>
+            </p>
+        </div>
 
-<!-------------------------------- Sección Informacion ------------------------------->
-<section class="section-informacion">
+    </footer>
 
-<!------------------- Right - Generos Variados------------------------>
-<div class="skewed">
-  <div class="text">
-    <h2>Tu Música, Tu Estilo</h2>
-    <p>
-      Explora nuestra colección de discos que abarca una variedad de géneros musicales.
-      Cada género, cada estilo, en un solo lugar. <br>
-      ¡Descubre tu próximo disco favorito hoy mismo!
-    </p>
-  </div>
-  <div class="image">
-    <div>
-      <img src="img/generos.jpg" alt="img" class="img-info">
-    </div>
-  </div>
-</div>
-<!------------------- Left - Equipo ------------------------>
-<div class="skewed skewed-left">
-  <div class="image">
-    <div>
-      <img src="img/equipo.jpg" alt="img" class="img-info">
-    </div>
-  </div>
-
-  <div class="text">
-    <h2>Nuestro Equipo Confiable</h2>
-    <p>
-      Detrás de cada disco que encuentras en nuestra tienda hay un equipo apasionado y dedicado.<br>
-     Nos enorgullece seleccionar cuidadosamente cada álbum, asegurando la mejor calidad y variedad para nuestros clientes.
-    </p>
-  </div>
-</div>
-<!------------------- Right - Envios ------------------------>
-<div class="skewed">
-  <div class="text">
-    <h2>Envios Rapidos y de Calidad</h2>
-    <p>Recibe tus discos favoritos en tiempo récord.
-       En Lucid Dream, entendemos la emoción de recibir nuevos albumes, por ello<br>
-       contamos con entrega rápida y de calidad.
-    </p>
-  </div>
-  <div class="image">
-    <div>
-      <img src="img/envio.jpg" alt="img" class="img-info">
-    </div>
-  </div>
-</div>
-
-
-</section>
-
-
-<!------------------------------------------->
-
-
-
-
-
-
-
-
-
-
-<!------------------- Footer ------------------------>
-<footer>
-  <div class="footer-content">
-    <h3>LUCID DREAM</h3>
-    <p>!Visitanos en nuestras redes sociales¡</p>
-    <ul class="socials">
-        <li><a href="#"><i class="fa fa-facebook"></i></a></li>
-        <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-        <li><a href="#"><i class="fa fa-instagram"></i></a></li>
-        <li><a href="#"><i class="fa fa-youtube"></i></a></li>
-        <li><a href="#"><i class="fa fa-linkedin-square"></i></a></li>
-    </ul>
-</div>
-<div class="footer-bottom">
-    <p>copyright &copy;2024 LucidDream. designed by <span>LucidDreamTeam</span></p>
-</div>
-</footer>
-<!------------------------------------------->
+    <script src="js/functions.js"></script>
+    <script src="js/slider.js"></script>
 
 </body>
+
 </html>

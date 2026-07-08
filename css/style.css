@@ -173,12 +173,14 @@ iframe{
 }
 
 .slider-wrapper .slide-button#prev-slide {
-  left: -25px;
+  left: -50px;
   display: none;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .slider-wrapper .slide-button#next-slide {
-  right: -25px;
+  right: -50px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .slider-wrapper .image-list {
