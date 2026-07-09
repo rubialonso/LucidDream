@@ -9,7 +9,10 @@
 
     <title>Lucid Dream | Cuenta</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Links a Estilos -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/forms.css">
 
     <!-- Material Symbols -->
     <link rel="stylesheet"

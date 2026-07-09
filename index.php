@@ -8,7 +8,10 @@
 
     <title>Lucid Dream</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Links a Estilos -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
 
     <!-- Material Symbols -->
     <link rel="stylesheet"

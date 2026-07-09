@@ -1,104 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-
-@font-face {
-  font-family: 'Gallery';
-  src: url('../fonts/gallerymodern.ttf');
-}
-*{
-  margin: 0;
-  padding: 0;
-  font-family: 'OpenSans', sans-serif;
-  font-size: 1rem;
-  color: white;
-  box-sizing: border-box;
-}
-p{
-  font-size: 1.2rem;
-}
-body{
-  min-height: 100vh;
-  background-color: rgb(0, 0, 0);
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-/*Header*/
-header{
-  text-align: center;
-  display: flex;
-  width: 100%;
-  height: 80px;
-}
-header, aside, footer{
-  background-color: black;
-}
-.logo{
-  width: 80px;
-  height: 80px;
-}
-.logo_text{
- text-transform: uppercase;
- font-family: 'Gallery';
- color: white;
- padding: 20px;
- font-size: 2rem;
-}
-
-/*Navbar*/
-nav{
-  background-color: #fff;
-}
-nav ul{
-  width: 100%;
-  list-style: none;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-nav li{
-  height: 50px;
-}
-nav a{
-  height: 100%;
-  padding: 0 30px;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  color: black;
-}
-nav a:hover{
-  transition: 0.5s;
-  background-color: lightgray;
-}
-.sidebar{
-  position: fixed;
-  top: 0; 
-  right: 0;
-  width: 200px;
-  background-color: white;
-  box-shadow: -10px 0 10px rgba(0, 0, 0, 0.1);
-  list-style: none;
-  display: none;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-}
-.sidebar li{
-  width: 100%;
-}
-.sidebar a{
-  width: 100%;
-}
-.menu-button{
-  display: none;
-}
 iframe{
   margin: 5%;
 }
 
-/*Banner*/
+/*Banner (usado por includes/banner.php en index y acercade)*/
 .content-banner {
   margin: 0 10%;
 }
@@ -124,8 +28,7 @@ iframe{
   background-attachment: fixed;
 }
 
-/*Vinilos*/
-/*Información*/
+/*Vinilos / Slider*/
 .vinilos-slider{
   margin-top: 80px;
 }
@@ -134,7 +37,6 @@ iframe{
   font-size: 2rem;
   margin-bottom: 50px;
 }
-/*Slider**************************/
 .container {
   max-width: 1410px;
   width: 95%;
@@ -143,13 +45,11 @@ iframe{
   background-color: black;
   margin-bottom: 100px;
 }
-
 .slider-wrapper {
   position: relative;
   width: 99%;
   margin: 0;
 }
-
 .slider-wrapper .slide-button {
   position: absolute;
   top: 50%;
@@ -167,22 +67,18 @@ iframe{
   justify-content: center;
   border-radius: 50%;
 }
-
 .slider-wrapper .slide-button:hover {
   background: #404040;
 }
-
 .slider-wrapper .slide-button#prev-slide {
   left: -50px;
   display: none;
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
-
 .slider-wrapper .slide-button#next-slide {
   right: -50px;
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
-
 .slider-wrapper .image-list {
   display: grid;
   grid-template-columns: repeat(9, 1fr);
@@ -195,17 +91,14 @@ iframe{
 .slider-wrapper .image-list::-webkit-scrollbar {
   display: none;
 }
-
 .slider-wrapper .image-list .image-item {
   width: 300px;
   height: 300px;
   object-fit: cover;
 }
-
 .container .slider-scrollbar {
   display: none;
 }
-
 .slider-scrollbar .scrollbar-track {
   background: #ccc;
   width: 100%;
@@ -215,11 +108,9 @@ iframe{
   border-radius: 4px;
   position: relative;
 }
-
 .slider-scrollbar:hover .scrollbar-track {
   height: 4px;
 }
-
 .slider-scrollbar .scrollbar-thumb {
   position: absolute;
   background: #000;
@@ -230,13 +121,11 @@ iframe{
   cursor: grab;
   border-radius: inherit;
 }
-
 .slider-scrollbar .scrollbar-thumb:active {
   cursor: grabbing;
   height: 8px;
   top: -2px;
 }
-
 .slider-scrollbar .scrollbar-thumb::after {
   content: "";
   position: absolute;
@@ -246,10 +135,7 @@ iframe{
   bottom: -10px;
 }
 
-/*********************************/
-
 /** Sección Información **/
-
 .section-informacion{
   margin: 0;
   display: flex;
@@ -258,7 +144,9 @@ iframe{
   align-items: center;
   flex-direction: column;
 }
-p{
+/* Antes era un `p{}` global sin anidar (pisaba el p base de base.css).
+   Se corrige anidándolo para que solo afecte a esta sección. */
+.section-informacion p{
   font-size: 18px;
   line-height: 23px;
 }
@@ -294,12 +182,12 @@ p{
   position: absolute;
   left: -6.1em;
   top: 50%;
-  transform: 
+  transform:
      translateY(-50%) rotate(20deg);
   background: #111;
   width: 40%;
   height: 140%;
-  box-shadow: 
+  box-shadow:
      0 0 20px rgba(0, 0, 0, 0.7);
 }
 .image:hover{
@@ -307,7 +195,7 @@ p{
   width: 70%;
 }
 .skewed-left .image::before {
-  transform: 
+  transform:
      translateY(-50%) rotate(-20deg);
   left: initial;
   right: -6.1em;
@@ -316,209 +204,48 @@ p{
   width: 100%;
 }
 
-
-/**********************/
-
-
-/*Footer*/
-footer{
-  position: relative;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #111;
-  height: auto;
-  width: 100vw;
-  font-family: "Open Sans";
-  padding-top: 40px;
-  color: #fff;
-}
-.footer-content{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-}
-.footer-content h3{
-  font-size: 1.8rem;
-  font-weight: 400;
-  font-family: 'Gallery';
-  line-height: 3rem;
-}
-.footer-content p{
-  max-width: 500px;
-  margin: 10px auto;
-  line-height: 28px;
-  font-size: 14px;
-}
-.socials{
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 1rem 0 3rem 0;
-}
-.socials li{
-  margin: 0 10px;
-}
-.socials a{
-  text-decoration: none;
-  color: #fff;
-}
-.socials a i{
-  font-size: 1.1rem;
-  transition: color .4s ease;
-
-}
-.socials a:hover i{
-  color: aqua;
-}
-
-.footer-bottom{
-  background: #000;
-  width: 100vw;
-  padding: 20px 0;
-  text-align: center;
-}
-.footer-bottom p{
-  font-size: 14px;
-  word-spacing: 2px;
-  text-transform: capitalize;
-}
-.footer-bottom span{
-  text-transform: uppercase;
-  opacity: .4;
-  font-weight: 200;
-}
-/******************** Otras Páginas ***************************/
-/******* Cartas Acerca de *******/
+/* Tarjetas (Acerca de) */
 .cards-section {
   display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    padding: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px;
 }
-
 .card {
   background: rgb(48, 48, 48);
   padding: 10px;
   border-radius: 10px;
   align-content: center;
-  
   box-shadow: 0 2px 5px rgba(75, 75, 75, 0.393);
 }
 .card:hover{
   transition: 0.5s;
   background: rgb(22, 22, 22);
 }
-
 .card h3 {
   margin-top: 0;
 }
-
 .card p {
   color: #a3a3a3;
 }
 
-/*********************** Login y  Sign In *******************/
-.login{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background-image: linear-gradient(100deg, #000, #00000020), url('../img/login.jpg');
-  background-size: cover;
-  background-position: center;
-  align-content: center;
-  background-attachment: fixed;
-}
-.wrapper {
-  width: 420px;
-  border-radius: 10px;
-  padding: 30px 40px;
-  background: transparent;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  border: 2px solid rgba(255, 255, 255, 0.2);
-}
-.wrapper h1 {
-  font-family: 'Gallery';
-  font-size: 2rem;
-  text-align: center;
-}
-.wrapper .input-box {
+/* Tabla de ventas */
+#tabla-ventas {
+  margin-top: 35px;
+  border: 2px solid #fff;
   width: 100%;
-  height: 50px;
-  margin: 30px 0;
 }
-.input-box input {
-  width: 100%;
-  height: 100%;
-  background: transparent;
-  border: none;
-  outline: none;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 40px;
-  font-size: 16px;
-  color: #fff;
-  padding: 20px 45px 20px 20px;
-}
-.input-box input::placeholder {
-  color: #fff;
-}
-.wrapper .btn {
-  width: 100%;
-  height: 45px;
-  border: none;
-  outline: none;
-  border-radius: 40px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  cursor: pointer;
-  font-size: 16px;
-  color: black;
-}
-.wrapper .register-link {
-  text-align: center;
-  margin: 20px 0 15px;
-}
-.register-link p a {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 600;
-}
-.register-link p a:hover {
-  text-decoration: underline;
-}
-.sign-up {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background-image: linear-gradient(100deg, #000, #00000020), url('../img/sign-up.jpg');
-  background-size: cover;
-  background-position: center;
-  align-content: center;
-  background-attachment: fixed;
+#tabla-ventas th{
+  border: 1px solid #fff;
 }
 
-
-
-/********************** Medias Queries *******************/
+/* Responsive */
 @media(max-width: 800px){
-  .hideOnMobile{
-    display: none;
-  }
-  .menu-button{
-    display: block;
-  }
-  /*Info Slider*/
   .vinilos-text h2{
     font-family: 'Gallery';
     font-size: 1.5rem;
   }
-   /*Banner*/
-   .banner{
+  .banner, .banner-ad{
     height: 20rem;
   }
   .content-banner {
@@ -527,7 +254,6 @@ footer{
   .content-banner h1{
     font-size: 5rem;
   }
-  /*Slider*/
   .container {
     max-width: 900px;
     width: 100%;
@@ -536,7 +262,6 @@ footer{
     background-color: black;
     margin-bottom: 100px;
   }
-  
   .slider-wrapper {
     position: relative;
     width: 95%;
@@ -545,28 +270,22 @@ footer{
   .slider-wrapper .slide-button {
     display: none !important;
   }
-
   .slider-wrapper .image-list {
     gap: 10px;
     margin-bottom: 15px;
   }
-
   .slider-wrapper .image-list .image-item {
     width: 150px;
     height:auto;
   }
-
   .slider-scrollbar .scrollbar-thumb {
     width: 20%;
   }
-
-  /* informacion*/
-
   .skewed {
     display: block;
     width: 70%;
   }
-  p{
+  .section-informacion p{
     font-size: 15px;
   }
   .image, .text {
@@ -583,7 +302,7 @@ footer{
     height: 40%;
     top: -5em;
     left: 50%;
-    transform: 
+    transform:
        translateX(-50%) rotate(10deg);
   }
   .skewed-left .image::before {
@@ -592,20 +311,9 @@ footer{
     top: initial;
     bottom: -5em;
   }
-
-  /* Tarjetas */
   .cards-section {
     display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-  }
-  
-}
-
-
-@media(max-width: 400px){
-  .sidebar{
-    width: 100%;
-    background-color: whitesmoke;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 }
