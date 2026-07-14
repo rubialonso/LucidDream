@@ -114,7 +114,10 @@
                             type="password"
                             name="contrasena"
                             placeholder="Password"
+                            id="contrasena"
                             required>
+
+                            <i class='bx bx-hide toggle-password' onclick="togglePassword('contrasena', this)"></i>
                     </div>
 
                     <button class="btn" type="submit">
