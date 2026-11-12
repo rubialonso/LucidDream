@@ -51,355 +51,50 @@
         <?php include 'includes/banner.php'; ?>
         <?php echo banner("banner-prod", "PRODUCTOS"); ?>
 
-        <!-- =========================================
-            CONSULTA A LA BASE DE DATOS
-        ========================================== -->
-
         <?php
-
         include 'php/conexion.php';
-
-        $albumes = array();
-
-        $sql = "SELECT album, artista, precio
-                FROM productos
-                WHERE id <= 15";
-
-        $result = $conexion->query($sql);
-
-        if ($result->num_rows > 0) {
-
-            while ($row = $result->fetch_assoc()) {
-
-                $album_actual = array(
-                    "album"   => $row["album"],
-                    "artista" => $row["artista"],
-                    "precio"  => $row["precio"]
-                );
-
-                $albumes[] = $album_actual;
-
+        $albumes = [];
+        $resultado = $conexion->query("SELECT id, album, artista, precio, imagen FROM productos ORDER BY id");
+        if ($resultado) {
+            while ($fila = $resultado->fetch_assoc()) {
+                $albumes[] = $fila;
             }
-
-        } else {
-
-            echo "No se encontraron datos para los ID especificados.";
-
         }
-
         $conexion->close();
-
         ?>
 
-        <!-- =========================================
-                    PRODUCTOS
-        ========================================== -->
-
         <section class="contenedor">
-
-            <!-- Catálogo -->
-
             <div class="contenedor-items">
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[0]["album"] ?></span>
-
-                    <img src="img/albums/album1.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[0]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[0]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[1]["album"] ?></span>
-
-                    <img src="img/albums/album2.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[1]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[1]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[2]["album"] ?></span>
-
-                    <img src="img/albums/album3.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[2]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[2]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[3]["album"] ?></span>
-
-                    <img src="img/albums/album4.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[3]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[3]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[4]["album"] ?></span>
-
-                    <img src="img/albums/album5.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[4]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[4]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[5]["album"] ?></span>
-
-                    <img src="img/albums/album6.png"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[5]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[5]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[6]["album"] ?></span>
-
-                    <img src="img/albums/album7.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[6]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[6]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[7]["album"] ?></span>
-
-                    <img src="img/albums/album8.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[7]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[7]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[8]["album"] ?></span>
-
-                    <img src="img/albums/album9.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[8]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[8]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[9]["album"] ?></span>
-
-                    <img src="img/albums/album10.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[9]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[9]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[10]["album"] ?></span>
-
-                    <img src="img/albums/album11.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[10]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[10]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[11]["album"] ?></span>
-
-                    <img src="img/albums/album12.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[11]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[11]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[12]["album"] ?></span>
-
-                    <img src="img/albums/album13.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[12]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[12]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[13]["album"] ?></span>
-
-                    <img src="img/albums/album14.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[13]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[13]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
-                <div class="item">
-
-                    <span class="titulo-item"><?php echo $albumes[14]["album"] ?></span>
-
-                    <img src="img/albums/album15.jpg"
-                        alt=""
-                        class="img-item">
-
-                    <span class="artista-item"><?php echo $albumes[14]["artista"] ?></span>
-
-                    <span class="precio-item">
-                        <?php echo "$".$albumes[14]["precio"] ?>
-                    </span>
-
-                    <button class="boton-item">
-                        Agregar al Carrito
-                    </button>
-
-                </div>
-
+                <?php if (empty($albumes)): ?>
+                    <p>No hay álbumes registrados todavía.</p>
+                <?php else: ?>
+                    <?php foreach ($albumes as $album): ?>
+                        <?php
+                        $titulo = htmlspecialchars($album['album'], ENT_QUOTES, 'UTF-8');
+                        $artista = htmlspecialchars($album['artista'], ENT_QUOTES, 'UTF-8');
+                        $imagen = $album['imagen'];
+                        // Solo aceptar rutas relativas a la carpeta de portadas, no URLs arbitrarias.
+                        if (!is_string($imagen) || !preg_match('~^img/albums/[a-zA-Z0-9_-]+\\.(jpg|jpeg|png|webp)$~i', $imagen)) {
+                            $imagen = 'img/albums/sin-portada.svg';
+                        }
+                        $precioDisponible = $album['precio'] !== null;
+                        ?>
+                        <div class="item" data-producto-id="<?= (int)$album['id'] ?>">
+                            <span class="titulo-item"><?= $titulo ?></span>
+                            <img src="<?= htmlspecialchars($imagen, ENT_QUOTES, 'UTF-8') ?>"
+                                 alt="Portada de <?= $titulo ?>" class="img-item" loading="lazy">
+                            <span class="artista-item"><?= $artista ?></span>
+                            <span class="precio-item">
+                                <?= $precioDisponible ? '$' . number_format((float)$album['precio'], 2, '.', '') : 'Precio pendiente' ?>
+                            </span>
+                            <?php if ($precioDisponible): ?>
+                                <button class="boton-item">Agregar al Carrito</button>
+                            <?php else: ?>
+                                <button disabled title="Precio pendiente">No disponible</button>
+                            <?php endif; ?>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endif; ?>
             </div>
 
             <!-- =========================================
