@@ -45,3 +45,28 @@ Sustituye por información verdadera; el importe cero es solo un marcador de eje
 - Hacer copia de seguridad previa a cualquier importación en una base ya existente.
 
 El archivo usa `CREATE TABLE IF NOT EXISTS` para no sobrescribir tablas existentes, pero siempre conviene respaldar la base antes de importarlo.
+
+
+## Catálogo nuevo de 27 lanzamientos (noviembre de 2026)
+
+La usuaria eligió 27 discos/lanzamientos; están preparados en `database/catalogo_27.sql` con nombre y artista. Las canciones publicadas como sencillos, y las pistas pertenecientes a EP, se identifican en el nombre del producto para conservar la elección original (por ejemplo, `ZONE (Closer)`).
+
+**Si ya importaste el SQL inicial antes de incorporar la columna de imágenes**, en la raíz del proyecto ejecuta:
+
+```bash
+sudo mariadb < database/catalogo_27.sql
+```
+
+Esta migración crea `productos.imagen` como `VARCHAR(500)` (ruta relativa de archivo, no contenido binario), permite precios `NULL` y añade los 27 títulos sin crear duplicados por coincidencia exacta de título y artista. **Ejecutarla una vez por instalación**: el `ALTER TABLE ADD COLUMN` volverá a fallar si ya se ejecutó. Si creas una base NUEVA a partir del esquema actualizado, la columna ya existe; en ese caso omite el `ALTER TABLE` del archivo de catálogo antes de usarlo.
+
+Los nuevos productos quedan con `precio = NULL` e `imagen = NULL`: no se inventan precios ni se asignan portadas incorrectas. `productos.php` ahora obtiene todas las filas dinámicamente, muestra una imagen genérica mientras no haya portada y no permite añadir al carrito los productos sin precio.
+
+Para asociar una portada autorizada, copia el archivo dentro de `img/albums/` y actualiza su ruta, por ejemplo:
+
+```sql
+UPDATE productos SET imagen = 'img/albums/perfume.jpg' WHERE album = 'Perfume' AND artista = 'NCT DOJAEJUNG';
+```
+
+Solo se aceptan rutas simples dentro de `img/albums/` y extensiones `.jpg`, `.jpeg`, `.png`, `.webp` para las imágenes proporcionadas por la tienda. La página usa el SVG genérico cuando falta la ruta; no hace falta subir portadas de terceros al repositorio para importar el catálogo.
+
+**Revisión pendiente antes de desplegar:** se ha cambiado la visualización del catálogo, pero NO se ha completado un proceso de cobro real, las cuentas aún usan contraseñas en claro ni se han hecho pruebas de integración en el servidor de la usuaria. No desplegar esto directamente a producción.
