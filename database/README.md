@@ -5,7 +5,7 @@ Este esquema se **infiere del código de la rama main**, no de un volcado origin
 
 - `php/conexion.php`: nombre original de la base de datos: `lucid_dream`.
 - `login.php` y `sign-up.php`: tabla `usuarios`, columnas `user` y `password`.
-- `productos.php`: tabla `productos`, columnas `id`, `album`, `artista`, `precio`; necesita **15 registros** (el código usa `$albumes[0]` a `$albumes[14]`).
+- `productos.php`: catálogo dinámico de productos con `id`, `album`, `artista`, `precio` e `imagen`.
 - `php/registrar_ventas.php`: tabla `ventas`, columnas `id_producto`, `cantidad`, `precio_unitario`.
 - `ventas.php` muestra fecha/hora, producto, cantidad y precio; `fecha` se propone como columna adicional.
 - Las claves primarias, tipos, índices y relación de ventas a productos son **decisiones de reconstrucción**, no hechos confirmados del esquema perdido.
@@ -19,17 +19,27 @@ mariadb -u root -p < database/lucid_dream.sql
 
 En algunas instalaciones el administrador local utiliza `sudo mariadb`; también se puede importar el archivo mediante phpMyAdmin.
 
-## Importante: catálogo y registros
-Este script **solo crea tablas vacías**. No reconstruye usuarios, contraseñas, ventas ni los 15 discos perdidos. Antes de usar `productos.php`, inserta los productos reales con IDs 1–15, porque la página accede a las primeras 15 posiciones del arreglo sin comprobar que existan y asocia las imágenes fijas en ese orden.
+## Catálogo definitivo y registros
+El esquema `lucid_dream.sql` crea las tablas vacías. `catalogo_27.sql` inserta o actualiza los 27 álbumes por ID con las rutas JPEG elegidas y sustituye TABBER/CHANGMO por BamBam/ENHYPEN. Los precios existentes se conservan; los precios nuevos permanecen NULL hasta que se asignen.
 
-Ejemplo de formato **sin datos inventados**:
+El catálogo es dinámico y ya no está limitado a 15 productos. Las portadas deben existir como archivos locales en `img/albums/`, con nombres exactamente iguales a los del SQL.
 
-```sql
-INSERT INTO productos (id, album, artista, precio)
-VALUES (1, 'TÍTULO_REAL', 'ARTISTA_REAL', 0.00);
+**No volver a ejecutar el antiguo ALTER TABLE**: el esquema actualizado ya contiene la columna `imagen`. Respaldar antes de aplicar sobre una base con información importante, especialmente si sus IDs 1–27 corresponden a otros registros.
+
+Instalación nueva:
+
+```bash
+sudo mariadb < database/lucid_dream.sql
+sudo mariadb < database/catalogo_27.sql
 ```
 
-Sustituye por información verdadera; el importe cero es solo un marcador de ejemplo, no un precio sugerido.
+Instalación existente ya migrada:
+
+```bash
+sudo mariadb < database/catalogo_27.sql
+```
+
+Estos archivos no recrean usuarios ni ventas perdidas ni incluyen imágenes binarias.
 
 ## Seguridad: no publicar tal como está
 1. `sign-up.php` guarda contraseñas en texto plano y `login.php` las compara directamente. Migrar a `password_hash()` y `password_verify()`, consultas preparadas y sesiones antes de habilitar cuentas en producción. El tamaño VARCHAR(255) deja espacio para los hashes, pero **no corrige por sí solo** la lógica de PHP.
@@ -47,26 +57,3 @@ Sustituye por información verdadera; el importe cero es solo un marcador de eje
 El archivo usa `CREATE TABLE IF NOT EXISTS` para no sobrescribir tablas existentes, pero siempre conviene respaldar la base antes de importarlo.
 
 
-## Catálogo nuevo de 27 lanzamientos (noviembre de 2026)
-
-La usuaria eligió 27 discos/lanzamientos; están preparados en `database/catalogo_27.sql` con nombre y artista. Las canciones publicadas como sencillos, y las pistas pertenecientes a EP, se identifican en el nombre del producto para conservar la elección original (por ejemplo, `ZONE (Closer)`).
-
-**Si ya importaste el SQL inicial antes de incorporar la columna de imágenes**, en la raíz del proyecto ejecuta:
-
-```bash
-sudo mariadb < database/catalogo_27.sql
-```
-
-Esta migración crea `productos.imagen` como `VARCHAR(500)` (ruta relativa de archivo, no contenido binario), permite precios `NULL` y añade los 27 títulos sin crear duplicados por coincidencia exacta de título y artista. **Ejecutarla una vez por instalación**: el `ALTER TABLE ADD COLUMN` volverá a fallar si ya se ejecutó. Si creas una base NUEVA a partir del esquema actualizado, la columna ya existe; en ese caso omite el `ALTER TABLE` del archivo de catálogo antes de usarlo.
-
-Los nuevos productos quedan con `precio = NULL` e `imagen = NULL`: no se inventan precios ni se asignan portadas incorrectas. `productos.php` ahora obtiene todas las filas dinámicamente, muestra una imagen genérica mientras no haya portada y no permite añadir al carrito los productos sin precio.
-
-Para asociar una portada autorizada, copia el archivo dentro de `img/albums/` y actualiza su ruta, por ejemplo:
-
-```sql
-UPDATE productos SET imagen = 'img/albums/perfume.jpg' WHERE album = 'Perfume' AND artista = 'NCT DOJAEJUNG';
-```
-
-Solo se aceptan rutas simples dentro de `img/albums/` y extensiones `.jpg`, `.jpeg`, `.png`, `.webp` para las imágenes proporcionadas por la tienda. La página usa el SVG genérico cuando falta la ruta; no hace falta subir portadas de terceros al repositorio para importar el catálogo.
-
-**Revisión pendiente antes de desplegar:** se ha cambiado la visualización del catálogo, pero NO se ha completado un proceso de cobro real, las cuentas aún usan contraseñas en claro ni se han hecho pruebas de integración en el servidor de la usuaria. No desplegar esto directamente a producción.
