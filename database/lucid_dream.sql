@@ -20,9 +20,10 @@ CREATE TABLE IF NOT EXISTS productos (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   album VARCHAR(255) NOT NULL,
   artista VARCHAR(255) NOT NULL,
-  precio DECIMAL(10,2) NOT NULL,
+  precio DECIMAL(10,2) NULL DEFAULT NULL,
+  imagen VARCHAR(500) NULL DEFAULT NULL,
   PRIMARY KEY (id),
-  CONSTRAINT chk_productos_precio CHECK (precio >= 0)
+  CONSTRAINT chk_productos_precio CHECK (precio IS NULL OR precio >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS ventas (
