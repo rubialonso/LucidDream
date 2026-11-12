@@ -20,7 +20,7 @@ mariadb -u root -p < database/lucid_dream.sql
 En algunas instalaciones el administrador local utiliza `sudo mariadb`; también se puede importar el archivo mediante phpMyAdmin.
 
 ## Catálogo definitivo y registros
-El esquema `lucid_dream.sql` crea las tablas vacías. `catalogo_27.sql` inserta o actualiza los 27 álbumes por ID con las rutas JPEG elegidas y sustituye TABBER/CHANGMO por BamBam/ENHYPEN. Los precios existentes se conservan; los precios nuevos permanecen NULL hasta que se asignen.
+El esquema `lucid_dream.sql` crea las tablas vacías. `catalogo_27.sql` inserta o actualiza los 27 álbumes por ID con las rutas JPEG elegidas y sustituye TABBER/CHANGMO por BamBam/ENHYPEN. El catálogo incluye precios **ficticios de demostración en MXN** para los 27 álbumes. Al importar, también actualiza los precios existentes por ID; no son cotizaciones reales ni precios verificados.
 
 El catálogo es dinámico y ya no está limitado a 15 productos. Las portadas deben existir como archivos locales en `img/albums/`, con nombres exactamente iguales a los del SQL.
 
