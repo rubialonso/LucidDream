@@ -113,3 +113,43 @@
 .wrapper .account-link { display: flex; align-items: center; justify-content: center; background: #fff; color: #000; text-decoration: none; }
 .wrapper .logout-form { margin-top: 16px; }
 .wrapper .logout-button { color: #fff; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.65); }
+
+/* Actualización del correo electrónico de la cuenta */
+.wrapper .account-email-panel {
+  text-align: left;
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+}
+.wrapper .account-email-panel h2 {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+.wrapper .account-email-panel .account-description,
+.wrapper .account-email-note {
+  font-size: .9rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.wrapper .account-email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wrapper .account-email-form label { font-size: .95rem; }
+.wrapper .account-email-form input[type="email"] {
+  width: 100%;
+  min-height: 45px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 24px;
+  padding: 12px 16px;
+  background: rgba(0,0,0,.35);
+  color: #fff;
+}
+.wrapper .account-email-note { margin-top: 12px; opacity: .85; }
+.wrapper .account-email-notice {
+  font-size: .95rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
