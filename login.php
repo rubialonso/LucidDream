@@ -77,6 +77,7 @@ if (!empty($_SESSION['usuario_id'])) {
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/account.css?v=1">
 
     <!-- Material Symbols -->
     <link rel="stylesheet"
@@ -115,7 +116,7 @@ if (!empty($_SESSION['usuario_id'])) {
 
     <main>
 
-        <section class="login">
+        <section class="login<?= !empty($_SESSION['usuario_id']) ? ' account-page' : '' ?>">
 
             <div class="wrapper<?= !empty($_SESSION['usuario_id']) ? ' account-dashboard' : '' ?>">
 
