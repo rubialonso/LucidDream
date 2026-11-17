@@ -59,6 +59,21 @@ Utiliza el host, usuario, contraseña y puerto que Mailtrap te muestre en su sec
 
 Puedes usar un proveedor de correo con SMTP o Gmail con contraseña de aplicación (si está disponible para la cuenta y tiene verificación en dos pasos). El campo `from_email` debe estar autorizado por el proveedor SMTP. La conexión predeterminada es STARTTLS en puerto 587; para SMTPS en puerto 465 cambia `encryption` a `ssl`.
 
+## Diagnosticar SMTP antes de repetir un pedido
+
+Si el pedido se guarda pero el correo aparece como `fallido`, verifica la conexión sin generar otro pedido ni mostrar contraseñas:
+
+```bash
+git pull origin feature/pedidos-email
+php php/diagnosticar_smtp.php
+```
+
+El diagnóstico indica por separado si fallan la configuración, la conexión TCP, STARTTLS o las credenciales SMTP. Si se conectó correctamente, mostrará `[OK] Autenticación SMTP`.
+
+Con **Mailtrap Sandbox**, puedes probar `sandbox.smtp.mailtrap.io` y el puerto **2525** con cifrado `tls` (STARTTLS). Copia el usuario y contraseña **SMTP de la bandeja Sandbox**; no utilices la contraseña de tu cuenta de Mailtrap.
+
+La prueba no envía un correo. Tras corregir cualquier error, registra **un nuevo pedido simulado** para verificar el envío. Los pedidos anteriores se mantienen guardados, pero no se reenvían automáticamente.
+
 ## Probar el flujo
 
 1. Inicia Apache y MariaDB.
