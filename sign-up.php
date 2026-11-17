@@ -1,5 +1,52 @@
+<?php
+require_once __DIR__ . '/php/sesion.php';
+if (!empty($_SESSION['usuario_id'])) {
+    header('Location: login.php');
+    exit;
+}
+$errorRegistro = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim((string) ($_POST['user'] ?? ''));
+    $password = (string) ($_POST['contrasena'] ?? '');
+    if ($username === '' || $password === '') {
+        $errorRegistro = 'Completa todos los campos.';
+    } elseif (strlen($username) > 100) {
+        $errorRegistro = 'El nombre de usuario es demasiado largo.';
+    } elseif (strlen($password) < 8) {
+        $errorRegistro = 'La contraseña debe tener al menos 8 caracteres.';
+    } else {
+        require_once __DIR__ . '/php/conexion.php';
+        $stmt = $conexion->prepare('SELECT id FROM usuarios WHERE user = ? LIMIT 1');
+        $stmt->bind_param('s', $username);
+        $stmt->execute();
+        $existente = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        if ($existente) {
+            $errorRegistro = 'El nombre de usuario ya está en uso.';
+        } else {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = $conexion->prepare('INSERT INTO usuarios (user, password) VALUES (?, ?)');
+            $stmt->bind_param('ss', $username, $hash);
+            if ($stmt->execute()) {
+                $nuevoId = (int) $conexion->insert_id;
+                $stmt->close();
+                $conexion->close();
+                session_regenerate_id(true);
+                $_SESSION['usuario_id'] = $nuevoId;
+                $_SESSION['usuario_nombre'] = $username;
+                $_SESSION['ultimo_acceso'] = time();
+                header('Location: login.php');
+                exit;
+            }
+            $errorRegistro = 'No se pudo registrar el usuario.';
+            $stmt->close();
+        }
+        $conexion->close();
+    }
+}
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
 
@@ -40,52 +87,9 @@
                 REGISTRO DE USUARIO
     ========================================== -->
 
-    <?php
-
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-        include 'php/conexion.php';
-
-        $username = $conexion->real_escape_string($_POST['user']);
-        $password = $conexion->real_escape_string($_POST['contrasena']);
-
-        $sql = "SELECT * FROM usuarios WHERE user='$username'";
-        $result = $conexion->query($sql);
-
-        if ($result->num_rows > 0) {
-
-            echo "<div class='alert'>
-                    El nombre de usuario ya está en uso.
-                  </div>";
-
-        } else {
-
-            $sql = "INSERT INTO usuarios (user,password)
-                    VALUES('$username','$password')";
-
-            if ($conexion->query($sql)) {
-
-                echo "<div class='alert'>
-                        Registro exitoso.
-                        Ahora puedes
-                        <a href='login.php'>iniciar sesión</a>.
-                      </div>";
-
-            } else {
-
-                echo "<div class='alert'>
-                        Error al registrar usuario.
-                      </div>";
-
-            }
-
-        }
-
-        $conexion->close();
-
-    }
-
-    ?>
+    <?php if ($errorRegistro !== ''): ?>
+        <div class="alert" role="alert"><?= htmlspecialchars($errorRegistro, ENT_QUOTES, 'UTF-8') ?></div>
+    <?php endif; ?>
 
     <!-- =========================================
                     FORMULARIO
@@ -113,6 +117,8 @@
                         <input
                             type="password"
                             name="contrasena"
+                            minlength="8"
+                            autocomplete="new-password"
                             placeholder="Password"
                             id="contrasena"
                             required>
