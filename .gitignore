@@ -1,2 +1,6 @@
 # Credenciales locales de MariaDB
 /php/config.local.php
+
+# Claves SMTP y dependencias instaladas localmente
+/php/config.mail.local.php
+/vendor/
