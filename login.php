@@ -46,6 +46,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_SESSION['usuario_id'])) {
         $errorLogin = 'Usuario o contraseña incorrectos.';
     }
 }
+
+$correoActual = '';
+if (!empty($_SESSION['usuario_id'])) {
+    if (empty($_SESSION['csrf_email'])) {
+        $_SESSION['csrf_email'] = bin2hex(random_bytes(32));
+    }
+    require_once __DIR__ . '/php/conexion.php';
+    $stmtCorreo = $conexion->prepare('SELECT email FROM usuarios WHERE id = ? LIMIT 1');
+    $idCuenta = (int) $_SESSION['usuario_id'];
+    $stmtCorreo->bind_param('i', $idCuenta);
+    $stmtCorreo->execute();
+    $filaCorreo = $stmtCorreo->get_result()->fetch_assoc();
+    $stmtCorreo->close();
+    $conexion->close();
+    $correoActual = (string) ($filaCorreo['email'] ?? '');
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -107,6 +123,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_SESSION['usuario_id'])) {
                     <h1>Mi cuenta</h1>
                     <p class="account-welcome">¡Hola, <strong><?= htmlspecialchars((string) $_SESSION['usuario_nombre'], ENT_QUOTES, 'UTF-8') ?></strong>!</p>
                     <p class="account-description">Tu sesión está activa. Puedes salir de esta página y regresar sin iniciar sesión otra vez.</p>
+                    <div class="account-email-panel">
+                        <h2>Correo electrónico</h2>
+                        <p class="account-description">Aquí recibirás las confirmaciones de compras simuladas cuando activemos el envío de correos.</p>
+                        <?php if (isset($_GET['email_estado'])): ?>
+                            <?php
+                            $estadosEmail = [
+                                'guardado' => 'Correo guardado correctamente.',
+                                'invalido' => 'Ingresa un correo válido.',
+                                'duplicado' => 'Este correo ya está asociado a otra cuenta.',
+                                'error' => 'No se pudo actualizar el correo. Intenta nuevamente.'
+                            ];
+                            $mensajeEmail = $estadosEmail[(string) $_GET['email_estado']] ?? '';
+                            ?>
+                            <?php if ($mensajeEmail !== ''): ?>
+                                <p class="account-email-notice" role="status"><?= htmlspecialchars($mensajeEmail, ENT_QUOTES, 'UTF-8') ?></p>
+                            <?php endif; ?>
+                        <?php endif; ?>
+                        <form method="post" action="actualizar-email.php" class="account-email-form">
+                            <label for="email-perfil">Tu correo</label>
+                            <input type="email" id="email-perfil" name="email"
+                                value="<?= htmlspecialchars($correoActual, ENT_QUOTES, 'UTF-8') ?>"
+                                placeholder="correo@ejemplo.com" autocomplete="email" maxlength="254" required>
+                            <input type="hidden" name="csrf_email"
+                                value="<?= htmlspecialchars((string) $_SESSION['csrf_email'], ENT_QUOTES, 'UTF-8') ?>">
+                            <button type="submit" class="btn">Guardar correo</button>
+                        </form>
+                        <p class="account-email-note">El correo todavía no está verificado. No compartas datos personales sensibles en compras de prueba.</p>
+                    </div>
                     <a class="btn account-link" href="productos.php">Explorar productos</a>
                     <form action="logout.php" method="post" class="logout-form">
                         <input type="hidden" name="csrf_logout" value="<?= htmlspecialchars((string) $_SESSION['csrf_logout'], ENT_QUOTES, 'UTF-8') ?>">
