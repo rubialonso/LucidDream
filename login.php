@@ -1,5 +1,54 @@
+<?php
+require_once __DIR__ . '/php/sesion.php';
+
+$errorLogin = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_SESSION['usuario_id'])) {
+    $username = trim((string) ($_POST['user'] ?? ''));
+    $password = (string) ($_POST['contrasena'] ?? '');
+
+    if ($username === '' || $password === '') {
+        $errorLogin = 'Ingresa tu usuario y contraseña.';
+    } else {
+        require_once __DIR__ . '/php/conexion.php';
+        $stmt = $conexion->prepare('SELECT id, user, password FROM usuarios WHERE user = ? LIMIT 1');
+        if ($stmt) {
+            $stmt->bind_param('s', $username);
+            $stmt->execute();
+            $usuario = $stmt->get_result()->fetch_assoc();
+            $stmt->close();
+
+            if ($usuario) {
+                $hashGuardado = (string) $usuario['password'];
+                $esHash = !empty(password_get_info($hashGuardado)['algo']);
+                $valida = password_verify($password, $hashGuardado)
+                    || (!$esHash && hash_equals($hashGuardado, $password));
+                if ($valida) {
+                    if (!$esHash || password_needs_rehash($hashGuardado, PASSWORD_DEFAULT)) {
+                        $nuevoHash = password_hash($password, PASSWORD_DEFAULT);
+                        $update = $conexion->prepare('UPDATE usuarios SET password = ? WHERE id = ?');
+                        if ($update) {
+                            $update->bind_param('si', $nuevoHash, $usuario['id']);
+                            $update->execute();
+                            $update->close();
+                        }
+                    }
+                    session_regenerate_id(true);
+                    $_SESSION['usuario_id'] = (int) $usuario['id'];
+                    $_SESSION['usuario_nombre'] = (string) $usuario['user'];
+                    $_SESSION['ultimo_acceso'] = time();
+                    $conexion->close();
+                    header('Location: login.php');
+                    exit;
+                }
+            }
+        }
+        $conexion->close();
+        $errorLogin = 'Usuario o contraseña incorrectos.';
+    }
+}
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -38,42 +87,11 @@
                 VALIDACIÓN DE LOGIN
     ========================================== -->
 
-    <?php
-
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-        include "php/conexion.php";
-
-        $username = $conexion->real_escape_string($_POST["user"]);
-        $password = $conexion->real_escape_string($_POST["contrasena"]);
-
-        $sql = "SELECT * FROM usuarios
-                WHERE user='$username'
-                AND password='$password'";
-
-        $result = $conexion->query($sql);
-
-        if ($result->num_rows > 0) {
-
-            echo "
-            <div class='alert'>
-                Login exitoso.
-                Revisa las <a href='ventas.php'>ventas</a>.
-            </div>";
-
-        } else {
-
-            echo "
-            <div class='alert'>
-                Usuario o contraseña incorrectos.
-            </div>";
-
-        }
-
-        $conexion->close();
-    }
-
-    ?>
+    <?php if ($errorLogin !== ''): ?>
+        <div class="alert" role="alert"><?= htmlspecialchars($errorLogin, ENT_QUOTES, 'UTF-8') ?></div>
+    <?php elseif (isset($_GET['salio'])): ?>
+        <div class="alert" role="status">Cerraste sesión correctamente.</div>
+    <?php endif; ?>
 
     <!-- =========================================
                     LOGIN
@@ -85,6 +103,16 @@
 
             <div class="wrapper">
 
+                <?php if (!empty($_SESSION['usuario_id'])): ?>
+                    <h1>Mi cuenta</h1>
+                    <p class="account-welcome">¡Hola, <strong><?= htmlspecialchars((string) $_SESSION['usuario_nombre'], ENT_QUOTES, 'UTF-8') ?></strong>!</p>
+                    <p class="account-description">Tu sesión está activa. Puedes salir de esta página y regresar sin iniciar sesión otra vez.</p>
+                    <a class="btn account-link" href="productos.php">Explorar productos</a>
+                    <form action="logout.php" method="post" class="logout-form">
+                        <input type="hidden" name="csrf_logout" value="<?= htmlspecialchars((string) $_SESSION['csrf_logout'], ENT_QUOTES, 'UTF-8') ?>">
+                        <button type="submit" class="btn logout-button">Cerrar sesión</button>
+                    </form>
+                <?php else: ?>
                 <form action="login.php" method="post">
 
                     <h1>Login</h1>
@@ -134,6 +162,7 @@
                     </div>
 
                 </form>
+                <?php endif; ?>
 
             </div>
 
