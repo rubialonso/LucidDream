@@ -148,7 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <input
                             type="email"
                             name="email"
-                            placeholder="Correo electrónico"
+                            placeholder="Email"
                             value="<?= htmlspecialchars($correo, ENT_QUOTES, 'UTF-8') ?>"
                             autocomplete="email"
                             maxlength="254"
