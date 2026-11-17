@@ -20,14 +20,14 @@
             <li><a href="index.php">Inicio</a></li>
             <li><a href="productos.php">Productos</a></li>
             <li><a href="acercade.php">Acerca de</a></li>
-            <li><a href="login.php">Cuenta</a></li>
+            <li><a href="login.php"><?= !empty($_SESSION['usuario_id']) ? 'Mi cuenta' : 'Cuenta' ?></a></li>
         </ul>
 
         <ul>
             <li class="hideOnMobile"><a href="index.php">Inicio</a></li>
             <li class="hideOnMobile"><a href="productos.php">Productos</a></li>
             <li class="hideOnMobile"><a href="acercade.php">Acerca de</a></li>
-            <li class="hideOnMobile nav-cuenta-item"><a href="login.php" class="nav-cuenta">Cuenta</a></li>
+            <li class="hideOnMobile nav-cuenta-item"><a href="login.php" class="nav-cuenta"><?= !empty($_SESSION['usuario_id']) ? 'Mi cuenta' : 'Cuenta' ?></a></li>
 
             <li class="menu-button" onclick="showSidebar()">
                 <a href="#">
