@@ -45,16 +45,19 @@ function enviarCorreoPedido(array $pedido, array $detalles): string
         $nombre = $esc((string) $detalle['album']);
         $artista = $esc((string) $detalle['artista']);
         $cantidad = (int) $detalle['cantidad'];
+        $precioUnitario = $importe((string) $detalle['precio_unitario']);
         $subtotal = $importe((string) $detalle['subtotal']);
 
         $filas .= '<tr><td style="padding:12px 8px;border-bottom:1px solid #dedde3;">'
             . '<strong>' . $nombre . '</strong><br><span style="color:#666;">' . $artista . '</span></td>'
             . '<td style="padding:12px 8px;border-bottom:1px solid #dedde3;text-align:center;">' . $cantidad . '</td>'
             . '<td style="padding:12px 8px;border-bottom:1px solid #dedde3;text-align:right;white-space:nowrap;">'
+            . $precioUnitario . '</td>'
+            . '<td style="padding:12px 8px;border-bottom:1px solid #dedde3;text-align:right;white-space:nowrap;">'
             . $subtotal . '</td></tr>';
 
         $lineasTexto[] = (string) $detalle['album'] . ' — ' . (string) $detalle['artista']
-            . ' x' . $cantidad . ': ' . $subtotal;
+            . ' x' . $cantidad . ' a ' . $precioUnitario . ': ' . $subtotal;
     }
 
     $numero = (int) $pedido['id'];
@@ -73,7 +76,7 @@ function enviarCorreoPedido(array $pedido, array $detalles): string
         . '<strong>Esto es una simulación:</strong> no se realizó ningún cobro ni se enviará mercancía.</p>'
         . '<table style="width:100%;border-collapse:collapse;font-size:14px;">'
         . '<thead><tr><th style="text-align:left;padding:10px 8px;">Álbum</th>'
-        . '<th>Cant.</th><th style="text-align:right;">Subtotal</th></tr></thead>'
+        . '<th>Cant.</th><th style="text-align:right;">Precio</th><th style="text-align:right;">Subtotal</th></tr></thead>'
         . '<tbody>' . $filas . '</tbody></table>'
         . '<p style="text-align:right;font-size:19px;font-weight:bold;">Total: ' . $total . '</p>'
         . '<p style="color:#777;font-size:13px;">Gracias por explorar LucidDream.</p></div></div></body></html>';
