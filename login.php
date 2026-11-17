@@ -117,45 +117,101 @@ if (!empty($_SESSION['usuario_id'])) {
 
         <section class="login">
 
-            <div class="wrapper">
+            <div class="wrapper<?= !empty($_SESSION['usuario_id']) ? ' account-dashboard' : '' ?>">
 
                 <?php if (!empty($_SESSION['usuario_id'])): ?>
-                    <h1>Mi cuenta</h1>
-                    <p class="account-welcome">¡Hola, <strong><?= htmlspecialchars((string) $_SESSION['usuario_nombre'], ENT_QUOTES, 'UTF-8') ?></strong>!</p>
-                    <p class="account-description">Tu sesión está activa. Puedes salir de esta página y regresar sin iniciar sesión otra vez.</p>
-                    <div class="account-email-panel">
-                        <h2>Correo electrónico</h2>
-                        <p class="account-description">Aquí recibirás las confirmaciones de compras simuladas cuando activemos el envío de correos.</p>
-                        <?php if (isset($_GET['email_estado'])): ?>
-                            <?php
-                            $estadosEmail = [
-                                'guardado' => 'Correo guardado correctamente.',
-                                'invalido' => 'Ingresa un correo válido.',
-                                'duplicado' => 'Este correo ya está asociado a otra cuenta.',
-                                'error' => 'No se pudo actualizar el correo. Intenta nuevamente.'
-                            ];
-                            $mensajeEmail = $estadosEmail[(string) $_GET['email_estado']] ?? '';
-                            ?>
-                            <?php if ($mensajeEmail !== ''): ?>
-                                <p class="account-email-notice" role="status"><?= htmlspecialchars($mensajeEmail, ENT_QUOTES, 'UTF-8') ?></p>
-                            <?php endif; ?>
-                        <?php endif; ?>
-                        <form method="post" action="actualizar-email.php" class="account-email-form">
-                            <label for="email-perfil">Tu correo</label>
-                            <input type="email" id="email-perfil" name="email"
-                                value="<?= htmlspecialchars($correoActual, ENT_QUOTES, 'UTF-8') ?>"
-                                placeholder="correo@ejemplo.com" autocomplete="email" maxlength="254" required>
-                            <input type="hidden" name="csrf_email"
-                                value="<?= htmlspecialchars((string) $_SESSION['csrf_email'], ENT_QUOTES, 'UTF-8') ?>">
-                            <button type="submit" class="btn">Guardar correo</button>
-                        </form>
-                        <p class="account-email-note">El correo todavía no está verificado. No compartas datos personales sensibles en compras de prueba.</p>
+                    <div class="account-topbar">
+                        <span class="account-eyebrow">LUCID DREAM / MI CUENTA</span>
+                        <span class="account-session-status"><span class="account-status-dot" aria-hidden="true"></span> Sesión activa</span>
                     </div>
-                    <a class="btn account-link" href="productos.php">Explorar productos</a>
-                    <form action="logout.php" method="post" class="logout-form">
-                        <input type="hidden" name="csrf_logout" value="<?= htmlspecialchars((string) $_SESSION['csrf_logout'], ENT_QUOTES, 'UTF-8') ?>">
-                        <button type="submit" class="btn logout-button">Cerrar sesión</button>
-                    </form>
+
+                    <div class="account-profile-heading">
+                        <div class="account-avatar" aria-hidden="true">
+                            <span class="material-symbols-rounded">person</span>
+                        </div>
+                        <div class="account-heading-text">
+                            <p class="account-greeting">Tu espacio musical</p>
+                            <h1>Hola, <span><?= htmlspecialchars((string) $_SESSION['usuario_nombre'], ENT_QUOTES, 'UTF-8') ?></span>.</h1>
+                            <p class="account-subtitle">Administra tus datos y sigue explorando tus álbumes favoritos.</p>
+                        </div>
+                    </div>
+
+                    <div class="account-content-grid">
+                        <section class="account-details-card" aria-labelledby="account-details-title">
+                            <div class="account-section-heading">
+                                <span class="material-symbols-rounded" aria-hidden="true">manage_accounts</span>
+                                <div>
+                                    <h2 id="account-details-title">Datos de tu cuenta</h2>
+                                    <p>Información personal</p>
+                                </div>
+                            </div>
+
+                            <div class="account-user-row">
+                                <span>Nombre de usuario</span>
+                                <strong><?= htmlspecialchars((string) $_SESSION['usuario_nombre'], ENT_QUOTES, 'UTF-8') ?></strong>
+                            </div>
+
+                            <div class="account-email-panel">
+                                <div class="account-email-heading">
+                                    <label for="email-perfil">Correo electrónico</label>
+                                    <span class="account-email-state"><?= $correoActual !== '' ? 'Sin verificar' : 'Pendiente' ?></span>
+                                </div>
+                                <?php if (isset($_GET['email_estado'])): ?>
+                                    <?php
+                                    $estadosEmail = [
+                                        'guardado' => 'Correo guardado correctamente.',
+                                        'invalido' => 'Ingresa un correo válido.',
+                                        'duplicado' => 'Este correo ya está asociado a otra cuenta.',
+                                        'error' => 'No se pudo actualizar el correo. Intenta nuevamente.'
+                                    ];
+                                    $mensajeEmail = $estadosEmail[(string) $_GET['email_estado']] ?? '';
+                                    ?>
+                                    <?php if ($mensajeEmail !== ''): ?>
+                                        <p class="account-email-notice" role="status"><?= htmlspecialchars($mensajeEmail, ENT_QUOTES, 'UTF-8') ?></p>
+                                    <?php endif; ?>
+                                <?php endif; ?>
+
+                                <form method="post" action="actualizar-email.php" class="account-email-form">
+                                    <div class="account-email-field">
+                                        <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+                                        <input type="email" id="email-perfil" name="email"
+                                            value="<?= htmlspecialchars($correoActual, ENT_QUOTES, 'UTF-8') ?>"
+                                            placeholder="tunombre@correo.com" autocomplete="email" maxlength="254" required>
+                                    </div>
+                                    <input type="hidden" name="csrf_email"
+                                        value="<?= htmlspecialchars((string) $_SESSION['csrf_email'], ENT_QUOTES, 'UTF-8') ?>">
+                                    <button type="submit" class="btn account-save-button">Guardar cambios</button>
+                                </form>
+                                <p class="account-email-help">Usaremos este correo para los recibos de compras simuladas cuando habilitemos esa función.</p>
+                            </div>
+                        </section>
+
+                        <aside class="account-discover-card" aria-labelledby="account-discover-title">
+                            <span class="material-symbols-rounded account-discover-icon" aria-hidden="true">album</span>
+                            <p class="account-card-kicker">SIGUE DESCUBRIENDO</p>
+                            <h2 id="account-discover-title">Tu próxima joyita musical te espera.</h2>
+                            <p>Explora los discos disponibles y encuentra algo nuevo para tu colección.</p>
+                            <a href="productos.php" class="account-explore-link">
+                                Ver catálogo
+                                <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                            </a>
+                            <div class="account-upcoming">
+                                <span class="material-symbols-rounded" aria-hidden="true">receipt_long</span>
+                                <p><strong>Próximamente</strong> Confirmaciones e historial de compras simuladas.</p>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <div class="account-footer">
+                        <p>¿Terminaste por ahora?</p>
+                        <form action="logout.php" method="post" class="logout-form">
+                            <input type="hidden" name="csrf_logout" value="<?= htmlspecialchars((string) $_SESSION['csrf_logout'], ENT_QUOTES, 'UTF-8') ?>">
+                            <button type="submit" class="account-logout-button">
+                                <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    </div>
                 <?php else: ?>
                 <form action="login.php" method="post">
 
