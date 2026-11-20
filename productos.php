@@ -1,6 +1,11 @@
-<?php require_once __DIR__ . '/php/sesion.php'; ?>
+<?php
+require_once __DIR__ . '/php/sesion.php';
+if (empty($_SESSION['csrf_pedido'])) {
+    $_SESSION['csrf_pedido'] = bin2hex(random_bytes(32));
+}
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
 
@@ -9,6 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Lucid Dream | Productos</title>
+    <meta name="csrf-pedido" content="<?= htmlspecialchars((string) $_SESSION['csrf_pedido'], ENT_QUOTES, 'UTF-8') ?>">
 
     <!-- Links a Estilos -->
     <link rel="stylesheet" href="css/base.css">
@@ -64,6 +70,7 @@
         $conexion->close();
         ?>
 
+        <div id="mensaje-pedido" class="mensaje-pedido" role="status" aria-live="polite" hidden></div>
         <section class="contenedor">
             <div class="contenedor-items">
                 <?php if (empty($albumes)): ?>
@@ -122,18 +129,19 @@
 
                         <span class="carrito-precio-total">
 
-                            $120.000,00
+                            $0.00
 
                         </span>
 
                     </div>
 
-                    <button class="btn-pagar">
+                    <button class="btn-pagar" type="button" disabled>
 
-                        Pagar
+                        Confirmar pedido simulado
                         <i class="fa-solid fa-bag-shopping"></i>
 
                     </button>
+                    <p class="carrito-aviso">Pedido de demostración: no se cobra dinero ni se envían productos.</p>
 
                 </div>
 
@@ -153,7 +161,7 @@
     ========================================== -->
 
     <script src="js/functions.js"></script>
-    <script src="js/carrito.js"></script>
+    <script src="js/carrito.js?v=2"></script>
 
 </body>
 

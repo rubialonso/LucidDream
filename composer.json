@@ -1,0 +1,11 @@
+{
+  "name": "luciddream/tienda",
+  "description": "Tienda musical de demostración",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-mysqli": "*",
+    "ext-json": "*",
+    "phpmailer/phpmailer": "^7.0"
+  }
+}

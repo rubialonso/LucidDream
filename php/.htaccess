@@ -1,0 +1,4 @@
+# Evita mostrar configuraciones locales si Apache está configurado.
+<FilesMatch "^(config\.local|config\.mail\.local)\.php$">
+    Require all denied
+</FilesMatch>
