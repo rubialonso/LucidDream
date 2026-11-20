@@ -1,0 +1,490 @@
+/* ==========================================================
+   LUCID DREAM | MI CUENTA
+   Estilo glassmorphism alineado con login
+   ========================================================== */
+
+.login.account-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px 70px;
+  background-image: linear-gradient(100deg, #000, #00000020), url('../img/login.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Contenedor principal */
+.login.account-page .wrapper.account-dashboard {
+  width: min(920px, 100%);
+  padding: 34px 38px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+
+/* Reset local para evitar herencias raras */
+.account-dashboard * {
+  box-sizing: border-box;
+}
+
+/* Topbar */
+.account-dashboard .account-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.account-dashboard .account-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.account-dashboard .account-session-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.85rem;
+  color: #e8ffe8;
+}
+
+.account-dashboard .account-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a8ffbf;
+  display: inline-block;
+}
+
+/* Encabezado principal */
+.account-dashboard .account-profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.account-dashboard .account-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.account-dashboard .account-avatar .material-symbols-rounded {
+  font-size: 38px;
+  color: white;
+}
+
+.account-dashboard .account-heading-text {
+  min-width: 0;
+}
+
+.account-dashboard .account-greeting {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.login.account-page .account-dashboard h1 {
+  margin: 0 0 8px;
+  font-family: 'Gallery', 'Open Sans', sans-serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.05;
+  text-align: left;
+  color: #fff;
+}
+
+.login.account-page .account-dashboard h1 span {
+  font-family: inherit;
+  font-size: inherit;
+  color: #fff;
+}
+
+.account-dashboard .account-subtitle {
+  margin: 0;
+  max-width: 640px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Bloques apilados */
+.account-dashboard .account-content-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Tarjetas glass */
+.account-dashboard .account-details-card,
+.account-dashboard .account-discover-card {
+  width: 100%;
+  padding: 24px 26px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Encabezado de sección */
+.account-dashboard .account-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.account-dashboard .account-section-heading > .material-symbols-rounded,
+.account-dashboard .account-discover-icon {
+  color: white;
+}
+
+.account-dashboard .account-section-heading h2,
+.account-dashboard .account-discover-card h2 {
+  margin: 0;
+  font-family: 'Gallery', 'Open Sans', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: white;
+}
+
+.account-dashboard .account-section-heading p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* Información del usuario */
+.account-dashboard .account-user-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.account-dashboard .account-user-row span {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.account-dashboard .account-user-row strong {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+}
+
+/* Correo */
+.account-dashboard .account-email-panel {
+  margin-top: 6px;
+}
+
+.account-dashboard .account-email-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.account-dashboard .account-email-heading label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+}
+
+.account-dashboard .account-email-state {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.account-dashboard .account-email-notice {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.account-dashboard .account-email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-dashboard .account-email-field {
+  position: relative;
+  width: 100%;
+}
+
+.account-dashboard .account-email-field > .material-symbols-rounded {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+}
+
+.login.account-page .account-dashboard .account-email-field input[type="email"] {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px 0 48px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 0.96rem;
+  outline: none;
+  text-align: left;
+}
+
+.login.account-page .account-dashboard .account-email-field input[type="email"]::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.login.account-page .account-dashboard .account-email-field input[type="email"]:focus {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.login.account-page .account-dashboard .account-save-button {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: #f1f1f1;
+  color: black;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.12);
+}
+
+.login.account-page .account-dashboard .account-save-button:hover {
+  background: #ffffff;
+}
+
+.account-dashboard .account-email-help {
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Tarjeta secundaria */
+.account-dashboard .account-discover-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account-dashboard .account-discover-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 24px;
+}
+
+.account-dashboard .account-card-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.account-dashboard .account-discover-card > p:not(.account-card-kicker) {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.account-dashboard .account-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 2px;
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.account-dashboard .account-explore-link:hover {
+  text-decoration: underline;
+}
+
+.account-dashboard .account-explore-link .material-symbols-rounded {
+  font-size: 20px;
+  color: inherit;
+}
+
+.account-dashboard .account-upcoming {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.account-dashboard .account-upcoming > .material-symbols-rounded {
+  font-size: 22px;
+  color: white;
+}
+
+.account-dashboard .account-upcoming p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.account-dashboard .account-upcoming strong {
+  color: white;
+  font-weight: 600;
+}
+
+/* Footer */
+.account-dashboard .account-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.account-dashboard .account-footer > p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.account-dashboard .logout-form {
+  margin: 0;
+}
+
+.login.account-page .account-dashboard .account-logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 170px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 0.96rem;
+  cursor: pointer;
+}
+
+.login.account-page .account-dashboard .account-logout-button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.account-dashboard .account-logout-button .material-symbols-rounded {
+  color: inherit;
+  font-size: 20px;
+}
+
+/* Focus */
+.account-dashboard a:focus-visible,
+.account-dashboard button:focus-visible,
+.account-dashboard input:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login.account-page .wrapper.account-dashboard {
+    padding: 28px 22px;
+  }
+
+  .account-dashboard .account-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .account-dashboard .account-profile-heading {
+    align-items: flex-start;
+  }
+
+  .account-dashboard .account-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .login.account-page .account-dashboard .account-logout-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .login.account-page {
+    padding: 24px 12px 44px;
+  }
+
+  .login.account-page .wrapper.account-dashboard {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+
+  .account-dashboard .account-profile-heading {
+    gap: 14px;
+  }
+
+  .account-dashboard .account-avatar {
+    width: 58px;
+    height: 58px;
+  }
+
+  .account-dashboard .account-details-card,
+  .account-dashboard .account-discover-card {
+    padding: 20px 16px;
+  }
+
+  .login.account-page .account-dashboard h1 {
+    font-size: 2rem;
+  }
+}

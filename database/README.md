@@ -57,3 +57,21 @@ Estos archivos no recrean usuarios ni ventas perdidas ni incluyen imágenes bina
 El archivo usa `CREATE TABLE IF NOT EXISTS` para no sobrescribir tablas existentes, pero siempre conviene respaldar la base antes de importarlo.
 
 
+
+## Correos electrónicos en cuentas
+
+Para instalaciones nuevas, `database/lucid_dream.sql` ya define `usuarios.email` como una columna opcional con índice único.
+
+Para instalaciones existentes, **haz una copia de seguridad** antes de ejecutar una sola vez la migración:
+
+```bash
+mariadb -u root -p < database/migracion_email_usuarios.sql
+```
+
+También puedes importar ese SQL desde phpMyAdmin. No ejecutes la migración por segunda vez cuando ya exista la columna email.
+
+- El registro de usuarios nuevos solicita username, correo y contraseña; comprueba formato y duplicados, y cifra la contraseña con `password_hash`.
+- Los usuarios anteriores siguen existiendo: su email permanece `NULL` hasta que lo completen desde **Mi cuenta**.
+- La actualización de email requiere sesión activa, formulario POST y token CSRF.
+- **No hay verificación de la propiedad del correo** todavía. No emplear esta dirección como prueba de identidad ni para recuperación de contraseñas hasta implementar verificación.
+- **Aún no se envían mensajes de compra.** El siguiente paso es integrar compras simuladas, SMTP y una plantilla clara que indique que no hubo cobros reales.

@@ -5,31 +5,56 @@ if (!empty($_SESSION['usuario_id'])) {
     exit;
 }
 $errorRegistro = '';
+$correo = trim((string) ($_POST['email'] ?? ''));
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim((string) ($_POST['user'] ?? ''));
+    $correo = strtolower($correo);
     $password = (string) ($_POST['contrasena'] ?? '');
-    if ($username === '' || $password === '') {
+
+    if ($username === '' || $correo === '' || $password === '') {
         $errorRegistro = 'Completa todos los campos.';
     } elseif (strlen($username) > 100) {
         $errorRegistro = 'El nombre de usuario es demasiado largo.';
+    } elseif (strlen($correo) > 254 || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+        $errorRegistro = 'Ingresa un correo electrónico válido.';
     } elseif (strlen($password) < 8) {
         $errorRegistro = 'La contraseña debe tener al menos 8 caracteres.';
     } else {
         require_once __DIR__ . '/php/conexion.php';
-        $stmt = $conexion->prepare('SELECT id FROM usuarios WHERE user = ? LIMIT 1');
-        $stmt->bind_param('s', $username);
+
+        $stmt = $conexion->prepare('SELECT id FROM usuarios WHERE user = ? OR email = ? LIMIT 1');
+        $stmt->bind_param('ss', $username, $correo);
         $stmt->execute();
         $existente = $stmt->get_result()->fetch_assoc();
         $stmt->close();
+
         if ($existente) {
-            $errorRegistro = 'El nombre de usuario ya está en uso.';
+            $errorRegistro = 'El nombre de usuario o correo electrónico ya está registrado.';
         } else {
-            $hash = password_hash($password, PASSWORD_DEFAULT);
-            $stmt = $conexion->prepare('INSERT INTO usuarios (user, password) VALUES (?, ?)');
-            $stmt->bind_param('ss', $username, $hash);
-            if ($stmt->execute()) {
-                $nuevoId = (int) $conexion->insert_id;
-                $stmt->close();
+            $registrado = false;
+            $nuevoId = 0;
+            $insertar = null;
+
+            try {
+                $hash = password_hash($password, PASSWORD_DEFAULT);
+                $insertar = $conexion->prepare('INSERT INTO usuarios (user, email, password) VALUES (?, ?, ?)');
+                $insertar->bind_param('sss', $username, $correo, $hash);
+                $registrado = $insertar->execute();
+                if ($registrado) {
+                    $nuevoId = (int) $conexion->insert_id;
+                }
+            } catch (mysqli_sql_exception $e) {
+                $errorRegistro = (int) $e->getCode() === 1062
+                    ? 'El nombre de usuario o correo electrónico ya está registrado.'
+                    : 'No se pudo registrar el usuario.';
+            } finally {
+                if ($insertar !== null) {
+                    $insertar->close();
+                }
+            }
+
+            if ($registrado) {
                 $conexion->close();
                 session_regenerate_id(true);
                 $_SESSION['usuario_id'] = $nuevoId;
@@ -38,9 +63,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: login.php');
                 exit;
             }
-            $errorRegistro = 'No se pudo registrar el usuario.';
-            $stmt->close();
+
+            if ($errorRegistro === '') {
+                $errorRegistro = 'No se pudo registrar el usuario.';
+            }
         }
+
         $conexion->close();
     }
 }
@@ -109,7 +137,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <input
                             type="text"
                             name="user"
+                            autocomplete="username"
+                            maxlength="100"
+                            value="<?= htmlspecialchars((string) ($_POST['user'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                             placeholder="Username"
+                            required>
+                    </div>
+
+                    <div class="input-box">
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Email"
+                            value="<?= htmlspecialchars($correo, ENT_QUOTES, 'UTF-8') ?>"
+                            autocomplete="email"
+                            maxlength="254"
                             required>
                     </div>
 
