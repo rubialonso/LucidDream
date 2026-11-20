@@ -107,3 +107,9 @@
   color: #fff;
   font-size: 1.2rem;
 }
+/* Perfil y cierre de sesión */
+.wrapper .account-welcome { margin: 24px 0 12px; font-size: 1.2rem; line-height: 1.5; overflow-wrap: anywhere; }
+.wrapper .account-description { font-size: 1rem; line-height: 1.5; margin-bottom: 24px; }
+.wrapper .account-link { display: flex; align-items: center; justify-content: center; background: #fff; color: #000; text-decoration: none; }
+.wrapper .logout-form { margin-top: 16px; }
+.wrapper .logout-button { color: #fff; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.65); }
