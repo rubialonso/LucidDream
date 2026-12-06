@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 // Sesión persistente por hasta siete días de inactividad.
+require_once __DIR__ . '/config.php';
+
 const LUCIDDREAM_SESSION_LIFETIME = 604800;
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -12,7 +14,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
         'lifetime' => LUCIDDREAM_SESSION_LIFETIME,
         'path' => '/',
-        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'secure' => luciddream_es_https(),
         'httponly' => true,
         'samesite' => 'Lax',
     ]);

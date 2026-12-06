@@ -8,15 +8,11 @@ declare(strict_types=1);
  */
 function enviarCorreoPedido(array $pedido, array $detalles): string
 {
-    $configPath = __DIR__ . '/config.mail.local.php';
+    require_once __DIR__ . '/config.php';
     $autoload = dirname(__DIR__) . '/vendor/autoload.php';
 
-    if (!is_file($configPath) || !is_file($autoload)) {
-        return 'pendiente';
-    }
-
-    $config = require $configPath;
-    if (!is_array($config)) {
+    $config = luciddream_config_correo();
+    if ($config === null || !is_file($autoload)) {
         return 'pendiente';
     }
 

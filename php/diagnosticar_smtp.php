@@ -20,13 +20,14 @@ function fallarDiagnostico(string $mensaje, string $sugerencia): never
     exit(1);
 }
 
-$archivoConfig = __DIR__ . '/config.mail.local.php';
+require_once __DIR__ . '/config.php';
 $autoload = dirname(__DIR__) . '/vendor/autoload.php';
 
-if (!is_file($archivoConfig)) {
+$config = luciddream_config_correo();
+if ($config === null) {
     fallarDiagnostico(
-        'No existe php/config.mail.local.php.',
-        'Copia php/config.mail.local.example.php y completa tu configuración privada.'
+        'No hay configuración SMTP.',
+        'Copia php/config.mail.local.example.php como php/config.mail.local.php, o define las variables SMTP_*.'
     );
 }
 if (!is_file($autoload)) {
@@ -42,10 +43,6 @@ if (!extension_loaded('openssl')) {
     );
 }
 
-$config = require $archivoConfig;
-if (!is_array($config)) {
-    fallarDiagnostico('La configuración no devuelve un array.', 'Revisa php/config.mail.local.php.');
-}
 foreach (['host', 'username', 'password', 'from_email'] as $campo) {
     if (!isset($config[$campo]) || !is_string($config[$campo])
         || trim($config[$campo]) === '') {
