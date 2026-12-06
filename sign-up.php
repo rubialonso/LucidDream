@@ -1,5 +1,80 @@
+<?php
+require_once __DIR__ . '/php/sesion.php';
+if (!empty($_SESSION['usuario_id'])) {
+    header('Location: login.php');
+    exit;
+}
+$errorRegistro = '';
+$correo = trim((string) ($_POST['email'] ?? ''));
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim((string) ($_POST['user'] ?? ''));
+    $correo = strtolower($correo);
+    $password = (string) ($_POST['contrasena'] ?? '');
+
+    if ($username === '' || $correo === '' || $password === '') {
+        $errorRegistro = 'Completa todos los campos.';
+    } elseif (strlen($username) > 100) {
+        $errorRegistro = 'El nombre de usuario es demasiado largo.';
+    } elseif (strlen($correo) > 254 || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+        $errorRegistro = 'Ingresa un correo electrónico válido.';
+    } elseif (strlen($password) < 8) {
+        $errorRegistro = 'La contraseña debe tener al menos 8 caracteres.';
+    } else {
+        require_once __DIR__ . '/php/conexion.php';
+
+        $stmt = $conexion->prepare('SELECT id FROM usuarios WHERE user = ? OR email = ? LIMIT 1');
+        $stmt->bind_param('ss', $username, $correo);
+        $stmt->execute();
+        $existente = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        if ($existente) {
+            $errorRegistro = 'El nombre de usuario o correo electrónico ya está registrado.';
+        } else {
+            $registrado = false;
+            $nuevoId = 0;
+            $insertar = null;
+
+            try {
+                $hash = password_hash($password, PASSWORD_DEFAULT);
+                $insertar = $conexion->prepare('INSERT INTO usuarios (user, email, password) VALUES (?, ?, ?)');
+                $insertar->bind_param('sss', $username, $correo, $hash);
+                $registrado = $insertar->execute();
+                if ($registrado) {
+                    $nuevoId = (int) $conexion->insert_id;
+                }
+            } catch (mysqli_sql_exception $e) {
+                $errorRegistro = (int) $e->getCode() === 1062
+                    ? 'El nombre de usuario o correo electrónico ya está registrado.'
+                    : 'No se pudo registrar el usuario.';
+            } finally {
+                if ($insertar !== null) {
+                    $insertar->close();
+                }
+            }
+
+            if ($registrado) {
+                $conexion->close();
+                session_regenerate_id(true);
+                $_SESSION['usuario_id'] = $nuevoId;
+                $_SESSION['usuario_nombre'] = $username;
+                $_SESSION['ultimo_acceso'] = time();
+                header('Location: login.php');
+                exit;
+            }
+
+            if ($errorRegistro === '') {
+                $errorRegistro = 'No se pudo registrar el usuario.';
+            }
+        }
+
+        $conexion->close();
+    }
+}
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
 
@@ -40,52 +115,9 @@
                 REGISTRO DE USUARIO
     ========================================== -->
 
-    <?php
-
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-        include 'php/conexion.php';
-
-        $username = $conexion->real_escape_string($_POST['user']);
-        $password = $conexion->real_escape_string($_POST['contrasena']);
-
-        $sql = "SELECT * FROM usuarios WHERE user='$username'";
-        $result = $conexion->query($sql);
-
-        if ($result->num_rows > 0) {
-
-            echo "<div class='alert'>
-                    El nombre de usuario ya está en uso.
-                  </div>";
-
-        } else {
-
-            $sql = "INSERT INTO usuarios (user,password)
-                    VALUES('$username','$password')";
-
-            if ($conexion->query($sql)) {
-
-                echo "<div class='alert'>
-                        Registro exitoso.
-                        Ahora puedes
-                        <a href='login.php'>iniciar sesión</a>.
-                      </div>";
-
-            } else {
-
-                echo "<div class='alert'>
-                        Error al registrar usuario.
-                      </div>";
-
-            }
-
-        }
-
-        $conexion->close();
-
-    }
-
-    ?>
+    <?php if ($errorRegistro !== ''): ?>
+        <div class="alert" role="alert"><?= htmlspecialchars($errorRegistro, ENT_QUOTES, 'UTF-8') ?></div>
+    <?php endif; ?>
 
     <!-- =========================================
                     FORMULARIO
@@ -105,7 +137,21 @@
                         <input
                             type="text"
                             name="user"
+                            autocomplete="username"
+                            maxlength="100"
+                            value="<?= htmlspecialchars((string) ($_POST['user'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                             placeholder="Username"
+                            required>
+                    </div>
+
+                    <div class="input-box">
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Email"
+                            value="<?= htmlspecialchars($correo, ENT_QUOTES, 'UTF-8') ?>"
+                            autocomplete="email"
+                            maxlength="254"
                             required>
                     </div>
 
@@ -113,6 +159,8 @@
                         <input
                             type="password"
                             name="contrasena"
+                            minlength="8"
+                            autocomplete="new-password"
                             placeholder="Password"
                             id="contrasena"
                             required>

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/php/sesion.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 

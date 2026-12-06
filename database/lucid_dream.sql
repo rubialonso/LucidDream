@@ -11,9 +11,11 @@ USE lucid_dream;
 CREATE TABLE IF NOT EXISTS usuarios (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `user` VARCHAR(100) NOT NULL,
+  email VARCHAR(254) NULL DEFAULT NULL,
   `password` VARCHAR(255) NOT NULL,
   PRIMARY KEY (id),
-  UNIQUE KEY uq_usuarios_user (`user`)
+  UNIQUE KEY uq_usuarios_user (`user`),
+  UNIQUE KEY uq_usuarios_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS productos (
