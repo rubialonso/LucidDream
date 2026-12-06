@@ -1,228 +1,232 @@
-//Variable que mantiene el estado visible del carrito
-var carritoVisible = false;
+// Carrito de compras simuladas de LucidDream (los precios definitivos se calculan en PHP).
+let pagoEnCurso = false;
+let clavePedidoPendiente = null;
 
-//Espermos que todos los elementos de la pàgina cargen para ejecutar el script
-if(document.readyState == 'loading'){
-    document.addEventListener('DOMContentLoaded', ready)
-}else{
-    ready();
-}
+const formatoMoneda = new Intl.NumberFormat('es-MX', {
+    style: 'currency',
+    currency: 'MXN'
+});
 
-function ready(){
+document.addEventListener('DOMContentLoaded', prepararCarrito);
 
-    //Agregremos funcionalidad a los botones eliminar del carrito
-    var botonesEliminarItem = document.getElementsByClassName('btn-eliminar');
-    for(var i=0;i<botonesEliminarItem.length; i++){
-        var button = botonesEliminarItem[i];
-        button.addEventListener('click',eliminarItemCarrito);
-    }
+function prepararCarrito() {
+    const productos = document.querySelector('.contenedor-items');
+    const carrito = document.querySelector('.carrito-items');
+    const pagar = document.querySelector('.btn-pagar');
+    if (!productos || !carrito || !pagar) return;
 
-    //Agrego funcionalidad al boton sumar cantidad
-    var botonesSumarCantidad = document.getElementsByClassName('sumar-cantidad');
-    for(var i=0;i<botonesSumarCantidad.length; i++){
-        var button = botonesSumarCantidad[i];
-        button.addEventListener('click',sumarCantidad);
-    }
+    productos.addEventListener('click', (evento) => {
+        const boton = evento.target.closest('.boton-item');
+        if (boton) {
+            const tarjeta = boton.closest('.item');
+            if (tarjeta) agregarAlCarrito(tarjeta);
+        }
+    });
 
-     //Agrego funcionalidad al buton restar cantidad
-    var botonesRestarCantidad = document.getElementsByClassName('restar-cantidad');
-    for(var i=0;i<botonesRestarCantidad.length; i++){
-        var button = botonesRestarCantidad[i];
-        button.addEventListener('click',restarCantidad);
-    }
+    carrito.addEventListener('click', (evento) => {
+        const fila = evento.target.closest('.carrito-item');
+        if (!fila || pagoEnCurso) return;
 
-    //Agregamos funcionalidad al boton Agregar al carrito
-    var botonesAgregarAlCarrito = document.getElementsByClassName('boton-item');
-    for(var i=0; i<botonesAgregarAlCarrito.length;i++){
-        var button = botonesAgregarAlCarrito[i];
-        button.addEventListener('click', agregarAlCarritoClicked);
-    }
-
-    //Agregamos funcionalidad al botón comprar
-    document.getElementsByClassName('btn-pagar')[0].addEventListener('click',pagarClicked)
-}
-// Ejecutamos hacer el pago y con ello el registro de ventas
-function pagarClicked() {
-    // Obtener elementos del carrito
-    var carritoItems = document.getElementsByClassName('carrito-item');
-    var ventas = JSON.parse(localStorage.getItem('ventas')) || [];
-
-    // Recopilar datos de ventas del carrito
-    for (var i = 0; i < carritoItems.length; i++) {
-        var item = carritoItems[i];
-        var titulo = item.getElementsByClassName('carrito-item-titulo')[0].innerText;
-        var cantidad = parseInt(item.getElementsByClassName('carrito-item-cantidad')[0].value);
-        var precio = parseFloat(item.getElementsByClassName('carrito-item-precio')[0].innerText.replace('$', '').replace(',', ''));
-
-        // Obtener fecha y hora actuales
-        var fecha = new Date().toLocaleString();
-
-        // Añadir venta a la lista
-        ventas.push({ fecha, titulo, cantidad, precio_unitario: precio });
-    }
-
-    // Guardar ventas en localStorage
-    localStorage.setItem('ventas', JSON.stringify(ventas));
-
-    // Limpiar el carrito
-    var carritoItemsContainer = document.getElementsByClassName('carrito-items')[0];
-    while (carritoItemsContainer.hasChildNodes()) {
-        carritoItemsContainer.removeChild(carritoItemsContainer.firstChild);
-    }
-    
-    // Actualizar el total del carrito y ocultarlo
-    actualizarTotalCarrito();
-    ocultarCarrito();
-
-    // Mensaje de agradecimiento
-    alert("Gracias por la compra - LucidDreamTeam");
-
-}
-
-
-
-//Funciòn que controla el boton clickeado de agregar al carrito
-function agregarAlCarritoClicked(event){
-    var button = event.target;
-    var item = button.parentElement;
-    var titulo = item.getElementsByClassName('titulo-item')[0].innerText;
-    var precio = item.getElementsByClassName('precio-item')[0].innerText;
-    var imagenSrc = item.getElementsByClassName('img-item')[0].src;
-    console.log(imagenSrc);
-
-    agregarItemAlCarrito(titulo, precio, imagenSrc);
-
-    hacerVisibleCarrito();
-}
-
-//Funcion que hace visible el carrito
-function hacerVisibleCarrito(){
-    carritoVisible = true;
-    var carrito = document.getElementsByClassName('carrito')[0];
-    carrito.style.marginRight = '0';
-    carrito.style.opacity = '1';
-
-    var items =document.getElementsByClassName('contenedor-items')[0];
-    items.style.width = '60%';
-}
-
-//Funciòn que agrega un item al carrito
-function agregarItemAlCarrito(titulo, precio, imagenSrc){
-    var item = document.createElement('div');
-    item.classList.add = ('item');
-    var itemsCarrito = document.getElementsByClassName('carrito-items')[0];
-
-    //controlamos que el item que intenta ingresar no se encuentre en el carrito
-    var nombresItemsCarrito = itemsCarrito.getElementsByClassName('carrito-item-titulo');
-    for(var i=0;i < nombresItemsCarrito.length;i++){
-        if(nombresItemsCarrito[i].innerText==titulo){
-            alert("El item ya se encuentra en el carrito");
+        if (evento.target.closest('.btn-eliminar')) {
+            fila.remove();
+            clavePedidoPendiente = null;
+            actualizarTotalCarrito();
+            ocultarCarrito();
             return;
+        }
+
+        const campo = fila.querySelector('.carrito-item-cantidad');
+        if (evento.target.closest('.sumar-cantidad')) {
+            campo.value = Math.min(25, Number(campo.value) + 1);
+        } else if (evento.target.closest('.restar-cantidad')) {
+            campo.value = Math.max(1, Number(campo.value) - 1);
+        } else {
+            return;
+        }
+
+        clavePedidoPendiente = null;
+        actualizarTotalCarrito();
+    });
+
+    pagar.addEventListener('click', pagarClicked);
+    actualizarTotalCarrito();
+}
+
+function agregarAlCarrito(tarjeta) {
+    if (pagoEnCurso) return;
+
+    const id = Number(tarjeta.dataset.productoId);
+    const titulo = tarjeta.querySelector('.titulo-item')?.textContent.trim();
+    const precioTexto = tarjeta.querySelector('.precio-item')?.textContent.trim();
+    const imagen = tarjeta.querySelector('.img-item')?.src;
+    if (!Number.isInteger(id) || id < 1 || !titulo || !precioTexto) return;
+
+    const contenedor = document.querySelector('.carrito-items');
+    const existente = [...contenedor.querySelectorAll('.carrito-item')]
+        .find((fila) => Number(fila.dataset.productoId) === id);
+
+    if (existente) {
+        const campo = existente.querySelector('.carrito-item-cantidad');
+        if (Number(campo.value) >= 25) {
+            mostrarMensajePedido('Máximo 25 unidades por álbum.', true);
+            return;
+        }
+        campo.value = Number(campo.value) + 1;
+    } else {
+        const fila = document.createElement('div');
+        fila.className = 'carrito-item';
+        fila.dataset.productoId = String(id);
+
+        // Solo HTML estático. Datos del álbum con textContent para prevenir inyección.
+        fila.innerHTML =
+            '<img class="carrito-item-imagen" width="74" alt="">' +
+            '<div class="carrito-item-detalles">' +
+              '<span class="carrito-item-titulo"></span>' +
+              '<div class="selector-cantidad">' +
+                '<button type="button" class="restar-cantidad" aria-label="Disminuir cantidad">' +
+                  '<i class="fa-solid fa-minus" aria-hidden="true"></i></button>' +
+                '<input type="number" min="1" max="25" value="1" class="carrito-item-cantidad" readonly aria-label="Cantidad">' +
+                '<button type="button" class="sumar-cantidad" aria-label="Aumentar cantidad">' +
+                  '<i class="fa-solid fa-plus" aria-hidden="true"></i></button>' +
+              '</div>' +
+              '<span class="carrito-item-precio"></span>' +
+            '</div>' +
+            '<button type="button" class="btn-eliminar" aria-label="Quitar del carrito">' +
+              '<i class="fa-solid fa-trash" aria-hidden="true"></i></button>';
+
+        fila.querySelector('img').src = imagen;
+        fila.querySelector('img').alt = 'Portada de ' + titulo;
+        fila.querySelector('.carrito-item-titulo').textContent = titulo;
+        fila.querySelector('.carrito-item-precio').textContent = precioTexto;
+        contenedor.appendChild(fila);
+    }
+
+    clavePedidoPendiente = null;
+    mostrarCarrito();
+    actualizarTotalCarrito();
+    const estado = document.getElementById('mensaje-pedido');
+    if (estado) estado.hidden = true;
+}
+
+function mostrarCarrito() {
+    const panel = document.querySelector('.carrito');
+    const productos = document.querySelector('.contenedor-items');
+    if (!panel || !productos) return;
+    panel.style.marginRight = '0';
+    panel.style.opacity = '1';
+    productos.style.width = '60%';
+}
+
+function ocultarCarrito() {
+    const contenedor = document.querySelector('.carrito-items');
+    if (contenedor && contenedor.querySelectorAll('.carrito-item').length > 0) return;
+    const panel = document.querySelector('.carrito');
+    const productos = document.querySelector('.contenedor-items');
+    if (!panel || !productos) return;
+    panel.style.marginRight = '-100%';
+    panel.style.opacity = '0';
+    productos.style.width = '100%';
+}
+
+function actualizarTotalCarrito() {
+    let total = 0;
+    const filas = [...document.querySelectorAll('.carrito-items .carrito-item')];
+
+    for (const fila of filas) {
+        const texto = fila.querySelector('.carrito-item-precio').textContent;
+        const precio = Number(texto.replace(/[^\d.-]/g, ''));
+        const cantidad = Number(fila.querySelector('.carrito-item-cantidad').value);
+        if (Number.isFinite(precio) && Number.isFinite(cantidad)) {
+            total += precio * cantidad;
         }
     }
 
-    var itemCarritoContenido = `
-        <div class="carrito-item">
-            <img src="${imagenSrc}" width="80px" alt="">
-            <div class="carrito-item-detalles">
-                <span class="carrito-item-titulo">${titulo}</span>
-                <div class="selector-cantidad">
-                    <i class="fa-solid fa-minus restar-cantidad"></i>
-                    <input type="text" value="1" class="carrito-item-cantidad" disabled>
-                    <i class="fa-solid fa-plus sumar-cantidad"></i>
-                </div>
-                <span class="carrito-item-precio">${precio}</span>
-            </div>
-            <button class="btn-eliminar">
-                <i class="fa-solid fa-trash"></i>
-            </button>
-        </div>
-    `
-    item.innerHTML = itemCarritoContenido;
-    itemsCarrito.append(item);
-
-    //Agregamos la funcionalidad eliminar al nuevo item
-     item.getElementsByClassName('btn-eliminar')[0].addEventListener('click', eliminarItemCarrito);
-
-    //Agregmos al funcionalidad restar cantidad del nuevo item
-    var botonRestarCantidad = item.getElementsByClassName('restar-cantidad')[0];
-    botonRestarCantidad.addEventListener('click',restarCantidad);
-
-    //Agregamos la funcionalidad sumar cantidad del nuevo item
-    var botonSumarCantidad = item.getElementsByClassName('sumar-cantidad')[0];
-    botonSumarCantidad.addEventListener('click',sumarCantidad);
-
-    //Actualizamos total
-    actualizarTotalCarrito();
+    const campo = document.querySelector('.carrito-precio-total');
+    if (campo) campo.textContent = formatoMoneda.format(total);
+    const boton = document.querySelector('.btn-pagar');
+    if (boton) boton.disabled = pagoEnCurso || filas.length === 0;
 }
-//Aumento en uno la cantidad del elemento seleccionado
-function sumarCantidad(event){
-    var buttonClicked = event.target;
-    var selector = buttonClicked.parentElement;
-    console.log(selector.getElementsByClassName('carrito-item-cantidad')[0].value);
-    var cantidadActual = selector.getElementsByClassName('carrito-item-cantidad')[0].value;
-    cantidadActual++;
-    selector.getElementsByClassName('carrito-item-cantidad')[0].value = cantidadActual;
-    actualizarTotalCarrito();
+
+function mostrarMensajePedido(texto, error = false) {
+    const estado = document.getElementById('mensaje-pedido');
+    if (!estado) {
+        alert(texto);
+        return;
+    }
+    estado.textContent = texto;
+    estado.classList.toggle('error', error);
+    estado.hidden = false;
+    estado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
-//Resto en uno la cantidad del elemento seleccionado
-function restarCantidad(event){
-    var buttonClicked = event.target;
-    var selector = buttonClicked.parentElement;
-    console.log(selector.getElementsByClassName('carrito-item-cantidad')[0].value);
-    var cantidadActual = selector.getElementsByClassName('carrito-item-cantidad')[0].value;
-    cantidadActual--;
-    if(cantidadActual>=1){
-        selector.getElementsByClassName('carrito-item-cantidad')[0].value = cantidadActual;
+
+async function pagarClicked() {
+    if (pagoEnCurso) return;
+    const filas = [...document.querySelectorAll('.carrito-items .carrito-item')];
+    if (filas.length === 0) return;
+
+    const token = document.querySelector('meta[name="csrf-pedido"]')?.content;
+    if (!token) {
+        mostrarMensajePedido('Actualiza la página antes de confirmar el pedido.', true);
+        return;
+    }
+    if (!window.crypto?.randomUUID) {
+        mostrarMensajePedido('Tu navegador no admite pedidos seguros de demostración.', true);
+        return;
+    }
+
+    const items = filas.map((fila) => ({
+        id: Number(fila.dataset.productoId),
+        cantidad: Number(fila.querySelector('.carrito-item-cantidad').value)
+    }));
+    clavePedidoPendiente ??= window.crypto.randomUUID();
+
+    const boton = document.querySelector('.btn-pagar');
+    const contenidoBoton = boton.innerHTML;
+    pagoEnCurso = true;
+    boton.disabled = true;
+    boton.textContent = 'Registrando pedido...';
+
+    try {
+        const respuesta = await fetch('php/registrar_pedido.php', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': token
+            },
+            body: JSON.stringify({ clave: clavePedidoPendiente, items })
+        });
+        const datos = await respuesta.json().catch(() => null);
+        if (!respuesta.ok || !datos?.ok) {
+            throw new Error(datos?.mensaje || 'No se pudo confirmar el pedido.');
+        }
+
+        const numero = datos.pedido_id;
+        const total = formatoMoneda.format(Number(datos.total));
+        let mensaje = 'Pedido simulado #' + numero + ' registrado por ' + total +
+            '. No se realizó ningún cobro.';
+
+        if (datos.correo === 'enviado') {
+            mensaje += ' Se envió la confirmación por correo.';
+        } else if (datos.correo === 'pendiente') {
+            mensaje += ' Correo pendiente: falta configurar PHPMailer o SMTP.';
+        } else {
+            mensaje += ' No fue posible enviar el correo; el pedido sí quedó guardado.';
+        }
+        if (datos.repetido) {
+            mensaje += ' Esta solicitud ya existía: no se duplicó el pedido.';
+        }
+
+        document.querySelector('.carrito-items').replaceChildren();
+        clavePedidoPendiente = null;
+        mostrarMensajePedido(mensaje);
+        ocultarCarrito();
+    } catch (error) {
+        mostrarMensajePedido(error.message || 'Error de conexión. Comprueba el pedido antes de reintentar.', true);
+        // Mantener la clave para evitar duplicados si el servidor sí guardó el pedido.
+    } finally {
+        pagoEnCurso = false;
+        boton.innerHTML = contenidoBoton;
         actualizarTotalCarrito();
     }
 }
-
-//Elimino el item seleccionado del carrito
-function eliminarItemCarrito(event){
-    var buttonClicked = event.target;
-    buttonClicked.parentElement.parentElement.remove();
-    //Actualizamos el total del carrito
-    actualizarTotalCarrito();
-
-    //la siguiente funciòn controla si hay elementos en el carrito
-    //Si no hay elimino el carrito
-    ocultarCarrito();
-}
-//Funciòn que controla si hay elementos en el carrito. Si no hay oculto el carrito.
-function ocultarCarrito(){
-    var carritoItems = document.getElementsByClassName('carrito-items')[0];
-    if(carritoItems.childElementCount==0){
-        var carrito = document.getElementsByClassName('carrito')[0];
-        carrito.style.marginRight = '-100%';
-        carrito.style.opacity = '0';
-        carritoVisible = false;
-
-        var items =document.getElementsByClassName('contenedor-items')[0];
-        items.style.width = '100%';
-    }
-}
-//Actualizamos el total de Carrito
-function actualizarTotalCarrito(){
-    //seleccionamos el contenedor carrito
-    var carritoContenedor = document.getElementsByClassName('carrito')[0];
-    var carritoItems = carritoContenedor.getElementsByClassName('carrito-item');
-    var total = 0;
-    //recorremos cada elemento del carrito para actualizar el total
-    for(var i=0; i< carritoItems.length;i++){
-        var item = carritoItems[i];
-        var precioElemento = item.getElementsByClassName('carrito-item-precio')[0];
-        var precio = parseFloat(precioElemento.innerText.replace('$','').replace(',',''));
-        var cantidadItem = item.getElementsByClassName('carrito-item-cantidad')[0];
-        var cantidad = parseInt(cantidadItem.value);
-        total = total + (precio * cantidad);
-    }
-    total = Math.round(total * 100) / 100; // Redondeamos el total a dos decimales
-
-    // Asignamos el total al elemento sin ninguna concatenación
-    document.getElementsByClassName('carrito-precio-total')[0].innerText = '$' + total;
-
-}
-
-
-

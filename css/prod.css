@@ -209,3 +209,94 @@
         width: 100%;
     }
   }
+
+/* =======================================================
+   Pedido de demostración: estado y controles del carrito
+   ======================================================= */
+.mensaje-pedido {
+    max-width: 1150px;
+    margin: 22px auto 0;
+    padding: 16px 20px;
+    color: #f5f0fc;
+    background: rgba(45, 34, 57, .86);
+    border: 1px solid rgba(234, 216, 255, .34);
+    border-radius: 12px;
+    line-height: 1.55;
+    text-align: left;
+}
+.mensaje-pedido[hidden] { display: none; }
+.mensaje-pedido.error {
+    background: rgba(89, 42, 42, .78);
+    border-color: rgba(255, 190, 190, .5);
+}
+.carrito .selector-cantidad {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+}
+.carrito .selector-cantidad button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+.carrito .selector-cantidad button i {
+    border: 0;
+    pointer-events: none;
+}
+.carrito .carrito-item .btn-eliminar {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .5);
+}
+.carrito .carrito-item .btn-eliminar i {
+    color: inherit;
+}
+.carrito .carrito-item .carrito-item-titulo {
+    padding-right: 35px;
+    overflow-wrap: anywhere;
+}
+.carrito .carrito-item .carrito-item-cantidad {
+    width: 43px;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+.carrito .carrito-item .carrito-item-cantidad::-webkit-inner-spin-button,
+.carrito .carrito-item .carrito-item-cantidad::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.carrito .carrito-total .btn-pagar:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+.carrito .carrito-aviso {
+    margin-top: 12px;
+    color: #ccc;
+    font-size: .8rem;
+    line-height: 1.5;
+    text-align: center;
+}
+@media (max-width: 800px) {
+    .contenedor {
+        flex-direction: column;
+        gap: 16px;
+    }
+    .contenedor .contenedor-items {
+        width: 100% !important;
+    }
+    .contenedor .carrito {
+        width: 100%;
+        position: static !important;
+    }
+    .carrito .carrito-item .carrito-item-imagen {
+        max-width: 65px;
+        height: auto;
+    }
+    .mensaje-pedido {
+        margin: 20px 12px 0;
+    }
+}

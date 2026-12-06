@@ -183,7 +183,7 @@ if (!empty($_SESSION['usuario_id'])) {
                                         value="<?= htmlspecialchars((string) $_SESSION['csrf_email'], ENT_QUOTES, 'UTF-8') ?>">
                                     <button type="submit" class="btn account-save-button">Guardar cambios</button>
                                 </form>
-                                <p class="account-email-help">Usaremos este correo para los recibos de compras simuladas cuando habilitemos esa función.</p>
+                                <p class="account-email-help">Usaremos este correo para enviarte las confirmaciones de tus pedidos simulados.</p>
                             </div>
                         </section>
 
@@ -198,7 +198,7 @@ if (!empty($_SESSION['usuario_id'])) {
                             </a>
                             <div class="account-upcoming">
                                 <span class="material-symbols-rounded" aria-hidden="true">receipt_long</span>
-                                <p><strong>Próximamente</strong> Confirmaciones e historial de compras simuladas.</p>
+                                <p><strong>Próximamente</strong> Confirmación por correo para pedidos de prueba. Próximamente, historial de pedidos.</p>
                             </div>
                         </aside>
                     </div>

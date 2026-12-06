@@ -1,5 +1,7 @@
 # Base de datos reconstruida de LucidDream
 
+> **Actualización:** para los pedidos simulados con correo SMTP, sigue [PEDIDOS_SIMULADOS.md](PEDIDOS_SIMULADOS.md). Las secciones de abajo describen la recuperación histórica del proyecto; parte del estado antiguo del carrito y la autenticación ya cambió con las ramas de sesiones y pedidos.
+
 ## Origen y alcance
 Este esquema se **infiere del código de la rama main**, no de un volcado original de MySQL.
 
