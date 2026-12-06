@@ -77,7 +77,7 @@ if (!empty($_SESSION['usuario_id'])) {
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/forms.css">
-    <link rel="stylesheet" href="css/account.css?v=1">
+    <link rel="stylesheet" href="css/account.css?v=3">
 
     <!-- Material Symbols -->
     <link rel="stylesheet"
@@ -198,8 +198,13 @@ if (!empty($_SESSION['usuario_id'])) {
                             </a>
                             <div class="account-upcoming">
                                 <span class="material-symbols-rounded" aria-hidden="true">receipt_long</span>
-                                <p><strong>Próximamente</strong> Confirmación por correo para pedidos de prueba. Próximamente, historial de pedidos.</p>
+                                <p><strong>Mis pedidos</strong> Revisa el historial y el detalle de tus pedidos simulados.</p>
                             </div>
+                            <a href="mis-pedidos.php" class="account-orders-button">
+                                <span class="material-symbols-rounded" aria-hidden="true">shopping_bag</span>
+                                Ver mis pedidos
+                                <span class="material-symbols-rounded account-orders-arrow" aria-hidden="true">arrow_forward</span>
+                            </a>
                         </aside>
                     </div>
 
