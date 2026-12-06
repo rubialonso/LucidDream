@@ -48,6 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_SESSION['usuario_id'])) {
 }
 
 $correoActual = '';
+$esAdmin = false;
 if (!empty($_SESSION['usuario_id'])) {
     if (empty($_SESSION['csrf_email'])) {
         $_SESSION['csrf_email'] = bin2hex(random_bytes(32));
@@ -59,6 +60,8 @@ if (!empty($_SESSION['usuario_id'])) {
     $stmtCorreo->execute();
     $filaCorreo = $stmtCorreo->get_result()->fetch_assoc();
     $stmtCorreo->close();
+    require_once __DIR__ . '/php/admin.php';
+    $esAdmin = es_admin($conexion, $idCuenta);
     $conexion->close();
     $correoActual = (string) ($filaCorreo['email'] ?? '');
 }
@@ -78,6 +81,7 @@ if (!empty($_SESSION['usuario_id'])) {
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/forms.css">
     <link rel="stylesheet" href="css/account.css?v=3">
+    <link rel="stylesheet" href="css/admin.css?v=1">
 
     <!-- Material Symbols -->
     <link rel="stylesheet"
@@ -136,6 +140,14 @@ if (!empty($_SESSION['usuario_id'])) {
                             <p class="account-subtitle">Administra tus datos y sigue explorando tus álbumes favoritos.</p>
                         </div>
                     </div>
+
+                    <?php if ($esAdmin): ?>
+                        <a href="admin.php" class="account-admin-button">
+                            <span class="material-symbols-rounded" aria-hidden="true">admin_panel_settings</span>
+                            Panel de administración
+                            <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                        </a>
+                    <?php endif; ?>
 
                     <div class="account-content-grid">
                         <section class="account-details-card" aria-labelledby="account-details-title">

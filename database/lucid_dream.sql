@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `user` VARCHAR(100) NOT NULL,
   email VARCHAR(254) NULL DEFAULT NULL,
+  rol ENUM('cliente','admin') NOT NULL DEFAULT 'cliente',
   `password` VARCHAR(255) NOT NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uq_usuarios_user (`user`),

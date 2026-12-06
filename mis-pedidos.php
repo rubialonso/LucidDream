@@ -7,87 +7,27 @@ if (empty($_SESSION['usuario_id'])) {
 }
 
 require_once __DIR__ . '/php/conexion.php';
+require_once __DIR__ . '/php/formato.php';
+require_once __DIR__ . '/php/pedidos.php';
 $usuarioId = (int) $_SESSION['usuario_id'];
 $pedidos = [];
 $errorPedidos = false;
 
 try {
     // Solo los pedidos del usuario con sesión iniciada.
-    $stmt = $conexion->prepare(
-        'SELECT id, email, total, estado_correo, fecha
-           FROM pedidos
-          WHERE usuario_id = ?
-          ORDER BY fecha DESC, id DESC'
-    );
-    $stmt->bind_param('i', $usuarioId);
-    $stmt->execute();
-    $resultado = $stmt->get_result();
-    while ($fila = $resultado->fetch_assoc()) {
-        $fila['detalles'] = [];
-        $pedidos[(int) $fila['id']] = $fila;
-    }
-    $stmt->close();
-
-    if ($pedidos) {
-        // Detalles de todos los pedidos del usuario en una sola consulta.
-        $stmtDetalles = $conexion->prepare(
-            'SELECT d.pedido_id, d.album, d.artista, d.cantidad, d.precio_unitario, d.subtotal, p.imagen
-               FROM pedido_detalles d
-               JOIN pedidos pe ON pe.id = d.pedido_id
-               LEFT JOIN productos p ON p.id = d.id_producto
-              WHERE pe.usuario_id = ?
-              ORDER BY d.pedido_id DESC, d.id ASC'
-        );
-        $stmtDetalles->bind_param('i', $usuarioId);
-        $stmtDetalles->execute();
-        $resultadoDetalles = $stmtDetalles->get_result();
-        while ($detalle = $resultadoDetalles->fetch_assoc()) {
-            $idPedido = (int) $detalle['pedido_id'];
-            if (isset($pedidos[$idPedido])) {
-                $pedidos[$idPedido]['detalles'][] = $detalle;
-            }
-        }
-        $stmtDetalles->close();
-    }
+    $pedidos = obtener_pedidos($conexion, 'p.usuario_id = ?', 'i', [$usuarioId], 1000);
 } catch (mysqli_sql_exception $e) {
     error_log('LucidDream: error al consultar pedidos: ' . $e->getMessage());
     $errorPedidos = true;
-    $pedidos = [];
 } finally {
     $conexion->close();
 }
-
-function e(string $texto): string
-{
-    return htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
-}
-
-function moneda($valor): string
-{
-    return '$' . number_format((float) $valor, 2, '.', ',');
-}
-
-function portada($imagen): string
-{
-    if (!is_string($imagen) || !preg_match('~^img/albums/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$~i', $imagen)) {
-        return 'img/albums/sin-portada.svg';
-    }
-    return $imagen;
-}
-
-$estadosCorreo = [
-    'enviado' => 'Correo enviado',
-    'pendiente' => 'Correo pendiente',
-    'fallido' => 'Correo no enviado',
-];
 
 $totalUnidades = 0;
 $totalGastado = 0.0;
 foreach ($pedidos as $pedido) {
     $totalGastado += (float) $pedido['total'];
-    foreach ($pedido['detalles'] as $detalle) {
-        $totalUnidades += (int) $detalle['cantidad'];
-    }
+    $totalUnidades += $pedido['unidades'];
 }
 ?>
 <!DOCTYPE html>
@@ -181,47 +121,8 @@ foreach ($pedidos as $pedido) {
                     </div>
 
                     <div class="orders-list">
-                        <?php foreach ($pedidos as $idPedido => $pedido): ?>
-                            <?php
-                            $estado = (string) $pedido['estado_correo'];
-                            $fecha = date('d/m/Y H:i', strtotime((string) $pedido['fecha']));
-                            $unidades = array_sum(array_map(static fn($d) => (int) $d['cantidad'], $pedido['detalles']));
-                            ?>
-                            <details class="order-card">
-                                <summary>
-                                    <div class="order-main">
-                                        <strong>Pedido #<?= (int) $idPedido ?></strong>
-                                        <span><?= e($fecha) ?> · <?= $unidades ?> <?= $unidades === 1 ? 'álbum' : 'álbumes' ?></span>
-                                    </div>
-                                    <div class="order-side">
-                                        <span class="order-status order-status-<?= e($estado) ?>">
-                                            <?= e($estadosCorreo[$estado] ?? $estado) ?>
-                                        </span>
-                                        <strong class="order-total"><?= e(moneda($pedido['total'])) ?></strong>
-                                        <span class="material-symbols-rounded order-chevron" aria-hidden="true">expand_more</span>
-                                    </div>
-                                </summary>
-
-                                <ul class="order-items">
-                                    <?php foreach ($pedido['detalles'] as $detalle): ?>
-                                        <li>
-                                            <img src="<?= e(portada($detalle['imagen'])) ?>"
-                                                alt="Portada de <?= e((string) $detalle['album']) ?>"
-                                                width="56" height="56" loading="lazy">
-                                            <div class="order-item-info">
-                                                <strong><?= e((string) $detalle['album']) ?></strong>
-                                                <span><?= e((string) $detalle['artista']) ?></span>
-                                            </div>
-                                            <div class="order-item-price">
-                                                <span><?= (int) $detalle['cantidad'] ?> × <?= e(moneda($detalle['precio_unitario'])) ?></span>
-                                                <strong><?= e(moneda($detalle['subtotal'])) ?></strong>
-                                            </div>
-                                        </li>
-                                    <?php endforeach; ?>
-                                </ul>
-
-                                <p class="order-email">Correo del pedido: <?= e((string) $pedido['email']) ?></p>
-                            </details>
+                        <?php foreach ($pedidos as $pedido): ?>
+                            <?php include 'includes/pedido-card.php'; ?>
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
