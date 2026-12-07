@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/acerca.css">
 
     <!-- Material Symbols -->
     <link rel="stylesheet"
@@ -43,85 +44,71 @@
         <?php include 'includes/banner.php'; ?>
         <?php echo banner("banner-ad", "ACERCA DE"); ?>
 
-        <!-- Tarjetas -->
+        <div class="about-page">
 
-        <section class="cards-section">
+        <!-- Principios -->
+        <section class="about-panel">
 
-            <div class="card">
+            <span class="about-tag">Nuestra esencia</span>
 
-                <h3>Team</h3>
+            <h2 class="about-statement">
+                Lucid Dream nace de una idea simple:
+                <span>la música se disfruta más</span>
+                cuando es fácil de encontrar.
+                Conectamos a cada fan con lo que ama escuchar.
+            </h2>
 
-                <p>Carmen Rubí Alonso Ortiz</p>
-                <p>Karina Celeste Hernández Pérez</p>
-                <p>Andre Karim Quiñonez Juárez</p>
-                <p>Daniel Yaaziel Ramos Aguilera</p>
-                <p>Mónica del Rocío Gutiérrez Rodríguez</p>
+            <div class="about-grid">
 
-            </div>
+                <article class="about-card">
+                    <div class="about-icon"><span class="material-symbols-rounded">flag</span></div>
+                    <h3>Misión</h3>
+                    <p>
+                        Ofrecer un acceso fácil y directo a una amplia
+                        variedad de álbumes de todos los géneros y orígenes.
+                    </p>
+                </article>
 
-            <div class="card">
+                <article class="about-card">
+                    <div class="about-icon"><span class="material-symbols-rounded">visibility</span></div>
+                    <h3>Visión</h3>
+                    <p>
+                        Ser la plataforma líder en música, con una experiencia
+                        de compra única y emocionante para cada fan.
+                    </p>
+                </article>
 
-                <h3>Visión</h3>
-
-                <p>
-                    Ser la plataforma líder en la distribución de música,
-                    conectando a los fans con sus artistas favoritos mediante
-                    una experiencia de compra única y emocionante.
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <h3>Playlist</h3>
-
-                <iframe
-                    style="border-radius:12px"
-                    src="https://open.spotify.com/embed/playlist/4TiaAuHPvQVOIhELPOJ8dJ?utm_source=generator"
-                    width="90%"
-                    height="200"
-                    frameborder="0"
-                    allowfullscreen=""
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    loading="lazy">
-                </iframe>
-
-            </div>
-
-            <div class="card">
-
-                <h3>Misión</h3>
-
-                <p>
-                    Ofrecer a los amantes de la música un acceso fácil y
-                    directo a una amplia variedad de álbumes de artistas
-                    de todos los géneros y orígenes.
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <h3>Conócenos mejor</h3>
-
-                <p>
-                    Estudiantes de Ingeniería de Software de la
-                    Universidad Autónoma de Zacatecas.
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <h3>Gracias</h3>
-
-                <p>
-                    Apreciamos tu preferencia por Lucid Dream.
-                </p>
+                <article class="about-card">
+                    <div class="about-icon"><span class="material-symbols-rounded">favorite</span></div>
+                    <h3>Valores</h3>
+                    <p>
+                        Pasión por la música, honestidad, calidad en el
+                        servicio y respeto por quienes nos eligen.
+                    </p>
+                </article>
 
             </div>
 
         </section>
+
+        <!-- Compromiso -->
+        <section class="about-closing">
+
+            <span class="about-tag about-tag--dark">Nuestro compromiso</span>
+
+            <h2 class="about-statement about-statement--light">
+                Productos originales, envíos confiables
+                <span>y atención cercana en cada pedido.</span>
+            </h2>
+
+            <a href="productos.php" class="about-button">
+                Ver productos
+                <span class="material-symbols-rounded">arrow_forward</span>
+            </a>
+
+        </section>
+
+        </div>
 
     </main>
 

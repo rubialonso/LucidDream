@@ -143,7 +143,7 @@ if (empty($_SESSION['csrf_pedido'])) {
 
                     <button class="btn-pagar" type="button" disabled>
 
-                        Confirmar pedido simulado
+                        Confirmar Pedido
                         <i class="fa-solid fa-bag-shopping"></i>
 
                     </button>
@@ -156,6 +156,57 @@ if (empty($_SESSION['csrf_pedido'])) {
         </section>
 
     </main>
+
+    <!-- =========================================
+            VENTANA DE PEDIDO CONFIRMADO
+    ========================================== -->
+
+    <div class="modal-pedido" id="modal-pedido" hidden>
+        <div class="modal-pedido-fondo" data-cerrar-modal></div>
+        <section class="modal-pedido-caja" role="dialog" aria-modal="true" aria-labelledby="modal-pedido-titulo">
+            <button type="button" class="modal-pedido-cerrar" data-cerrar-modal aria-label="Cerrar">
+                <i class='bx bx-x'></i>
+            </button>
+            <header class="modal-pedido-encabezado">
+                <span class="modal-pedido-marca">LUCID DREAM</span>
+                <span class="modal-pedido-sub">Confirmar Pedido</span>
+            </header>
+            <div class="modal-pedido-cuerpo">
+                <div class="modal-pedido-check" aria-hidden="true"><i class='bx bx-check'></i></div>
+                <h2 id="modal-pedido-titulo">¡Gracias por tu compra, <span data-campo="usuario"></span>!</h2>
+                <p class="modal-pedido-agradecimiento">
+                    Nos hace muy felices que formes parte de Lucid Dream.
+                    Esperamos que estos álbumes acompañen muchos de tus momentos.
+                </p>
+                <p class="modal-pedido-numero">Tu pedido <strong>#<span data-campo="numero"></span></strong> fue registrado.</p>
+                <p class="modal-pedido-correo">
+                    <i class='bx bx-envelope'></i>
+                    <span>Te enviamos una confirmación a <strong data-campo="email"></strong>.</span>
+                </p>
+                <p class="modal-pedido-aviso">
+                    <strong>Esto es una simulación:</strong> no se realizó ningún cobro ni se enviará mercancía.
+                </p>
+                <div class="modal-pedido-tabla-wrap">
+                    <table class="modal-pedido-tabla">
+                        <thead>
+                            <tr>
+                                <th>Álbum</th>
+                                <th>Cant.</th>
+                                <th>Precio</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody data-campo="detalles"></tbody>
+                    </table>
+                </div>
+                <p class="modal-pedido-total">Total: <strong data-campo="total"></strong></p>
+                <div class="modal-pedido-acciones">
+                    <button type="button" class="modal-pedido-boton" data-cerrar-modal>Seguir explorando</button>
+                    <a href="mis-pedidos.php" class="modal-pedido-enlace">Ver mis pedidos</a>
+                </div>
+            </div>
+        </section>
+    </div>
     <!-- =========================================
                     FOOTER
     ========================================== -->
@@ -167,7 +218,7 @@ if (empty($_SESSION['csrf_pedido'])) {
     ========================================== -->
 
     <script src="js/functions.js"></script>
-    <script src="js/carrito.js?v=2"></script>
+    <script src="js/carrito.js?v=3"></script>
 
 </body>
 

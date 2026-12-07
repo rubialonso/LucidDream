@@ -208,26 +208,12 @@ async function pagarClicked() {
             throw new Error(datos?.mensaje || 'No se pudo confirmar el pedido.');
         }
 
-        const numero = datos.pedido_id;
-        const total = formatoMoneda.format(Number(datos.total));
-        let mensaje = 'Pedido simulado #' + numero + ' registrado por ' + total +
-            '. No se realizó ningún cobro.';
-
-        if (datos.correo === 'enviado') {
-            mensaje += ' Se envió la confirmación por correo.';
-        } else if (datos.correo === 'pendiente') {
-            mensaje += ' Correo pendiente: falta configurar PHPMailer o SMTP.';
-        } else {
-            mensaje += ' No fue posible enviar el correo; el pedido sí quedó guardado.';
-        }
-        if (datos.repetido) {
-            mensaje += ' Esta solicitud ya existía: no se duplicó el pedido.';
-        }
-
         document.querySelector('.carrito-items').replaceChildren();
         clavePedidoPendiente = null;
-        mostrarMensajePedido(mensaje);
+        const estado = document.getElementById('mensaje-pedido');
+        if (estado) estado.hidden = true;
         ocultarCarrito();
+        mostrarModalPedido(datos);
     } catch (error) {
         mostrarMensajePedido(error.message || 'Error de conexión. Comprueba el pedido antes de reintentar.', true);
         // Mantener la clave para evitar duplicados si el servidor sí guardó el pedido.
@@ -236,4 +222,74 @@ async function pagarClicked() {
         boton.innerHTML = contenidoBoton;
         actualizarTotalCarrito();
     }
+}
+
+/* ---------- Ventana de pedido confirmado ---------- */
+
+let focoAntesDelModal = null;
+
+function mostrarModalPedido(datos) {
+    const modal = document.getElementById('modal-pedido');
+    if (!modal) {
+        mostrarMensajePedido('Pedido simulado #' + datos.pedido_id + ' registrado por ' +
+            formatoMoneda.format(Number(datos.total)) + '. Gracias por tu compra.');
+        return;
+    }
+    const campo = (nombre) => modal.querySelector('[data-campo="' + nombre + '"]');
+
+    // Solo textContent: los datos vienen de la base y nunca se insertan como HTML.
+    campo('usuario').textContent = datos.usuario || '';
+    campo('numero').textContent = datos.pedido_id;
+    campo('email').textContent = datos.email || 'tu correo';
+    campo('total').textContent = formatoMoneda.format(Number(datos.total)) + ' MXN';
+
+    const filas = (Array.isArray(datos.detalles) ? datos.detalles : []).map((detalle) => {
+        const fila = document.createElement('tr');
+        const album = document.createElement('td');
+        const nombre = document.createElement('strong');
+        nombre.textContent = detalle.album;
+        const artista = document.createElement('span');
+        artista.textContent = detalle.artista;
+        album.append(nombre, artista);
+
+        const celda = (texto, clase) => {
+            const td = document.createElement('td');
+            td.textContent = texto;
+            if (clase) td.className = clase;
+            return td;
+        };
+        fila.append(
+            album,
+            celda(detalle.cantidad, 'centro'),
+            celda(formatoMoneda.format(Number(detalle.precio_unitario)), 'num'),
+            celda(formatoMoneda.format(Number(detalle.subtotal)), 'num')
+        );
+        return fila;
+    });
+    campo('detalles').replaceChildren(...filas);
+
+    focoAntesDelModal = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-abierto');
+    requestAnimationFrame(() => modal.classList.add('abierto'));
+    modal.querySelector('.modal-pedido-boton')?.focus();
+
+    if (!modal.dataset.listo) {
+        modal.dataset.listo = '1';
+        modal.addEventListener('click', (evento) => {
+            if (evento.target.closest('[data-cerrar-modal]')) cerrarModalPedido();
+        });
+        document.addEventListener('keydown', (evento) => {
+            if (evento.key === 'Escape' && !modal.hidden) cerrarModalPedido();
+        });
+    }
+}
+
+function cerrarModalPedido() {
+    const modal = document.getElementById('modal-pedido');
+    if (!modal || modal.hidden) return;
+    modal.classList.remove('abierto');
+    document.body.classList.remove('modal-abierto');
+    setTimeout(() => { modal.hidden = true; }, 250);
+    focoAntesDelModal?.focus?.();
 }

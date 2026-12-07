@@ -23,7 +23,10 @@ function dineroDesdeCentavos(int $centavos): string
 
 function buscarPedidoPorClave(mysqli $db, string $clave): ?array
 {
-    $stmt = $db->prepare('SELECT id, usuario_id, total, estado_correo FROM pedidos WHERE clave_solicitud = ? LIMIT 1');
+    $stmt = $db->prepare(
+        'SELECT p.id, p.usuario_id, p.total, p.estado_correo, p.email, u.user AS usuario'
+        . ' FROM pedidos p JOIN usuarios u ON u.id = p.usuario_id WHERE p.clave_solicitud = ? LIMIT 1'
+    );
     $stmt->bind_param('s', $clave);
     $stmt->execute();
     $fila = $stmt->get_result()->fetch_assoc();
@@ -31,15 +34,39 @@ function buscarPedidoPorClave(mysqli $db, string $clave): ?array
     return $fila ?: null;
 }
 
-function respuestaExistente(array $pedido, int $usuarioId): never
+/** Líneas del pedido con los mismos datos que lleva el correo de confirmación. */
+function detallesParaCliente(array $detalles): array
+{
+    return array_map(static fn (array $d): array => [
+        'album' => (string) $d['album'],
+        'artista' => (string) $d['artista'],
+        'cantidad' => (int) $d['cantidad'],
+        'precio_unitario' => (string) $d['precio_unitario'],
+        'subtotal' => (string) $d['subtotal'],
+    ], $detalles);
+}
+
+function respuestaExistente(mysqli $db, array $pedido, int $usuarioId): never
 {
     if ((int) $pedido['usuario_id'] !== $usuarioId) {
         respuestaPedido(409, 'La solicitud no es válida.');
     }
+    $pedidoId = (int) $pedido['id'];
+    $stmt = $db->prepare(
+        'SELECT album, artista, cantidad, precio_unitario, subtotal FROM pedido_detalles WHERE pedido_id = ? ORDER BY id'
+    );
+    $stmt->bind_param('i', $pedidoId);
+    $stmt->execute();
+    $detalles = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    $stmt->close();
+
     respuestaPedido(200, 'El pedido ya estaba registrado; no se duplicó.', [
-        'pedido_id' => (int) $pedido['id'],
+        'pedido_id' => $pedidoId,
         'total' => (string) $pedido['total'],
         'correo' => (string) $pedido['estado_correo'],
+        'usuario' => (string) $pedido['usuario'],
+        'email' => (string) $pedido['email'],
+        'detalles' => detallesParaCliente($detalles),
         'repetido' => true,
     ]);
 }
@@ -125,7 +152,7 @@ try {
 
     $existente = buscarPedidoPorClave($db, $clave);
     if ($existente !== null) {
-        respuestaExistente($existente, $idUsuario);
+        respuestaExistente($db, $existente, $idUsuario);
     }
 
     if (time() - (int) ($_SESSION['ultimo_pedido_at'] ?? 0) < 10) {
@@ -214,7 +241,7 @@ try {
     if ($db instanceof mysqli && (int) $error->getCode() === 1062) {
         $existente = buscarPedidoPorClave($db, $clave);
         if ($existente !== null) {
-            respuestaExistente($existente, $idUsuario);
+            respuestaExistente($db, $existente, $idUsuario);
         }
     }
 
@@ -250,5 +277,8 @@ respuestaPedido(201, 'Pedido simulado registrado correctamente.', [
     'pedido_id' => $pedidoId,
     'total' => $totalTexto,
     'correo' => $estadoCorreo,
+    'usuario' => $nombreUsuario,
+    'email' => $emailUsuario,
+    'detalles' => detallesParaCliente($detallePedido),
     'repetido' => false,
 ]);

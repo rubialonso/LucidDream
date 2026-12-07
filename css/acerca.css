@@ -1,0 +1,200 @@
+/* ==========================================================
+   LUCID DREAM | ACERCA DE
+   Estilo glassmorphism alineado con login / mi cuenta
+   ========================================================== */
+
+/* Fondo negro, igual que el resto del sitio */
+.about-page {
+  padding: 60px 20px 80px;
+  background: #000;
+}
+
+.about-panel,
+.about-closing {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Texto corrido en Open Sans; títulos en Gallery como en el index */
+.about-tag,
+.about-card p,
+.about-button {
+  font-family: 'Open Sans', sans-serif;
+}
+
+.about-statement span {
+  font-family: inherit;
+}
+
+/* Panel de vidrio */
+.about-panel {
+  padding: 64px 40px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Etiqueta */
+.about-tag {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Frase principal */
+.about-statement {
+  max-width: 660px;
+  margin: 28px 0 40px;
+  font-family: 'Gallery';
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.about-statement span {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Tarjetas */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 270px;
+  padding: 28px;
+  border-radius: 18px;
+  background: rgba(17, 17, 17, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-4px);
+  background: rgba(30, 30, 30, 0.9);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Cuadro del icono */
+.about-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.about-icon .material-symbols-rounded {
+  display: block;
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+  line-height: 24px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.about-card h3 {
+  margin-top: auto;
+  padding-top: 40px;
+  font-family: 'Gallery';
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #f1f1f1;
+}
+
+.about-card p {
+  margin-top: 8px;
+  max-width: 260px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Cierre */
+.about-closing {
+  padding: 64px 40px 0;
+}
+
+.about-closing .about-statement {
+  margin-bottom: 32px;
+}
+
+.about-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap 0.3s ease, background 0.3s ease;
+}
+
+.about-button .material-symbols-rounded {
+  font-size: 20px;
+  color: #fff;
+}
+
+.about-button:hover {
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .about-page {
+    padding: 32px 16px 56px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-card {
+    min-height: 0;
+  }
+
+  .about-card p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-panel {
+    padding: 44px 20px;
+    border-radius: 18px;
+  }
+
+  .about-closing {
+    padding: 44px 8px 0;
+  }
+}
