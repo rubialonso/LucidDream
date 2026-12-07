@@ -86,6 +86,10 @@ nav .menu-button-hide{
   top: 0;
   right: 0;
   width: 200px;
+  height: 100vh;
+  overflow-y: auto;
+  /* Por encima del contenido (tarjetas con backdrop-filter, carrito flotante) */
+  z-index: 1000;
   background-color: black;
   box-shadow: -10px 0 10px rgba(0, 0, 0, 0.1);
   list-style: none;
