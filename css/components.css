@@ -1,5 +1,6 @@
 iframe{
-  margin: 5%;
+  margin: 5% 0;
+  max-width: 100%;
 }
 
 /*Banner*/
@@ -8,8 +9,10 @@ iframe{
 }
 .content-banner h1{
   font-family: 'Gallery';
-  font-size:10rem;
+  font-size: clamp(2.5rem, 11vw, 10rem);
+  line-height: 1.1;
   color: white;
+  overflow-wrap: anywhere;
 }
 .banner{
   background-image: linear-gradient(100deg, #000, #00000020), url('../img/vinilo.jpg');
@@ -39,11 +42,9 @@ iframe{
 }
 .container {
   max-width: 1410px;
-  width: 95%;
-  align-items: center;
-  margin-left: 60px;
+  margin: 0 auto 100px;
+  padding: 0 60px;
   background-color: black;
-  margin-bottom: 100px;
 }
 .slider-wrapper {
   position: relative;
@@ -249,23 +250,18 @@ iframe{
     height: 20rem;
   }
   .content-banner {
-    margin: 0 10%;
+    margin: 0 6%;
   }
-  .content-banner h1{
-    font-size: 5rem;
+  /* iOS/Android no soportan bien background-attachment: fixed */
+  .banner, .banner-ad, .banner-prod, .banner-ventas{
+    background-attachment: scroll;
   }
   .container {
-    max-width: 900px;
-    width: 100%;
-    align-items: center;
-    margin-left: 20px;
-    background-color: black;
-    margin-bottom: 100px;
+    padding: 0 20px;
+    margin-bottom: 60px;
   }
   .slider-wrapper {
-    position: relative;
-    width: 95%;
-    margin: 0;
+    width: 100%;
   }
   .slider-wrapper .slide-button {
     display: none !important;
@@ -281,9 +277,14 @@ iframe{
   .slider-scrollbar .scrollbar-thumb {
     width: 20%;
   }
+  .section-informacion{
+    min-height: auto;
+    padding: 0 16px 40px;
+  }
   .skewed {
     display: block;
-    width: 70%;
+    width: 100%;
+    max-width: 560px;
   }
   .section-informacion p{
     font-size: 15px;
@@ -315,5 +316,19 @@ iframe{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+}
+
+@media(max-width: 600px){
+  .cards-section {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .card iframe {
+    width: 100%;
   }
 }

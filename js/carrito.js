@@ -112,6 +112,7 @@ function mostrarCarrito() {
     const panel = document.querySelector('.carrito');
     const productos = document.querySelector('.contenedor-items');
     if (!panel || !productos) return;
+    panel.classList.add('visible');
     panel.style.marginRight = '0';
     panel.style.opacity = '1';
     productos.style.width = '60%';
@@ -123,6 +124,7 @@ function ocultarCarrito() {
     const panel = document.querySelector('.carrito');
     const productos = document.querySelector('.contenedor-items');
     if (!panel || !productos) return;
+    panel.classList.remove('visible');
     panel.style.marginRight = '-100%';
     panel.style.opacity = '0';
     productos.style.width = '100%';
@@ -143,6 +145,11 @@ function actualizarTotalCarrito() {
 
     const campo = document.querySelector('.carrito-precio-total');
     if (campo) campo.textContent = formatoMoneda.format(total);
+    const flotante = document.querySelector('.carrito-flotante');
+    if (flotante) {
+        flotante.hidden = filas.length === 0;
+        flotante.querySelector('.carrito-flotante-total').textContent = formatoMoneda.format(total);
+    }
     const boton = document.querySelector('.btn-pagar');
     if (boton) boton.disabled = pagoEnCurso || filas.length === 0;
 }

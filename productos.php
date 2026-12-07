@@ -109,6 +109,12 @@ if (empty($_SESSION['csrf_pedido'])) {
                         CARRITO
             ========================================== -->
 
+            <a href="#carrito" class="carrito-flotante" hidden>
+                <i class='bx bx-cart'></i>
+                <span>Ver carrito</span>
+                <strong class="carrito-flotante-total">$0.00</strong>
+            </a>
+
             <aside class="carrito" id="carrito">
 
                 <div class="header-carrito">
