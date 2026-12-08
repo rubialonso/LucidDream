@@ -15,7 +15,7 @@ function es_admin(mysqli $conexion, int $usuarioId): bool
         $stmt->close();
         return ($fila['rol'] ?? '') === 'admin';
     } catch (mysqli_sql_exception $e) {
-        // Sin la migración database/migracion_admin.sql no existe la columna rol.
+        // Si la base no tiene la columna rol, nadie es administrador.
         return false;
     }
 }

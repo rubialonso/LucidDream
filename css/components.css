@@ -145,8 +145,7 @@ iframe{
   align-items: center;
   flex-direction: column;
 }
-/* Antes era un `p{}` global sin anidar (pisaba el p base de base.css).
-   Se corrige anidándolo para que solo afecte a esta sección. */
+/* Solo afecta a los párrafos de esta sección */
 .section-informacion p{
   font-size: 18px;
   line-height: 23px;

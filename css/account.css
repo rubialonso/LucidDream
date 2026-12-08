@@ -28,7 +28,7 @@
   text-align: left;
 }
 
-/* Reset local para evitar herencias raras */
+/* Todo el panel usa box-sizing: border-box */
 .account-dashboard * {
   box-sizing: border-box;
 }

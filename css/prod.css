@@ -74,7 +74,7 @@
     position: sticky !important;
     top: 0;
     transition: .3s;
-    /* Estilos para ocultar */
+    /* Oculto fuera de pantalla hasta que se abre */
     margin-right: -100%;
     opacity: 0;
 }

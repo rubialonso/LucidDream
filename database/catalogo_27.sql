@@ -1,10 +1,8 @@
 -- Catálogo definitivo de LucidDream, 27 álbumes y rutas JPEG.
 -- Requiere la tabla productos creada por database/lucid_dream.sql
--- Compatible con la base local reconstruida anteriormente.
 -- PRECIOS DE DEMOSTRACIÓN en MXN: valores ficticios para pruebas, NO cotizaciones reales.
 -- No incluye bytes de imágenes: copiar archivos JPEG a img/albums/.
--- ADVERTENCIA: Los IDs 1-27 se reservan para este catálogo; no usar
--- sobre una base con productos distintos o ventas históricas sin revisión previa.
+-- ADVERTENCIA: los IDs 1-27 se reservan para este catálogo; no usar sobre una base que ya tenga otros productos con esos IDs.
 
 USE lucid_dream;
 
