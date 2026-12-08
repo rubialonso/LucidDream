@@ -101,7 +101,7 @@ Un reintento con la misma clave evita crear un pedido duplicado. El sistema **no
 - Se requiere sesión y token CSRF. Máximo 20 álbumes distintos, 25 unidades por álbum y 100 unidades por pedido.
 - El correo debe estar asociado al usuario que inició sesión; no se puede elegir libremente un destinatario durante el pago.
 - Las credenciales SMTP no deben subirse al repositorio. No actives el envío con usuarios externos sin verificar primero el correo electrónico.
-- `php/registrar_ventas.php` (endpoint anterior sin autenticación) está deshabilitado. `ventas.php` sigue mostrando un historial legado desde `localStorage`; los nuevos pedidos se almacenan en las tablas `pedidos` y `pedido_detalles`.
+- El endpoint anterior `php/registrar_ventas.php` y la página `ventas.php` (historial en `localStorage`) se eliminaron; los pedidos se almacenan en las tablas `pedidos` y `pedido_detalles`.
 - No se implementan pasarela de pago, inventario, envío físico ni reintentos automáticos de correo.
 
 ## Diagnóstico

@@ -8,8 +8,7 @@ Este esquema se **infiere del código de la rama main**, no de un volcado origin
 - `php/conexion.php`: nombre original de la base de datos: `lucid_dream`.
 - `login.php` y `sign-up.php`: tabla `usuarios`, columnas `user` y `password`.
 - `productos.php`: catálogo dinámico de productos con `id`, `album`, `artista`, `precio` e `imagen`.
-- `php/registrar_ventas.php`: tabla `ventas`, columnas `id_producto`, `cantidad`, `precio_unitario`.
-- `ventas.php` muestra fecha/hora, producto, cantidad y precio; `fecha` se propone como columna adicional.
+- El antiguo `php/registrar_ventas.php` (ya eliminado): tabla `ventas`, columnas `id_producto`, `cantidad`, `precio_unitario`; `fecha` se propuso como columna adicional.
 - Las claves primarias, tipos, índices y relación de ventas a productos son **decisiones de reconstrucción**, no hechos confirmados del esquema perdido.
 
 ## Instalar en MariaDB/MySQL
@@ -43,18 +42,16 @@ sudo mariadb < database/catalogo_27.sql
 
 Estos archivos no recrean usuarios ni ventas perdidas ni incluyen imágenes binarias.
 
-## Seguridad: no publicar tal como está
-1. `sign-up.php` guarda contraseñas en texto plano y `login.php` las compara directamente. Migrar a `password_hash()` y `password_verify()`, consultas preparadas y sesiones antes de habilitar cuentas en producción. El tamaño VARCHAR(255) deja espacio para los hashes, pero **no corrige por sí solo** la lógica de PHP.
-2. `ventas.php` no exige autenticación y el inicio de sesión no crea una sesión para proteger rutas.
-3. `js/carrito.js` guarda compras en `localStorage`, no en MySQL. `php/registrar_ventas.php` intenta insertar en MySQL, pero la interfaz no llama a ese endpoint; además utiliza `include 'php/conexion.php'` desde la carpeta `php/`, una ruta que debe corregirse a `__DIR__ . '/conexion.php'`. Los precios y cantidades deben validarse del lado del servidor; nunca confiar en importes enviados por el navegador.
-4. `php/conexion.php` emplea `root`. Crear un usuario dedicado con los permisos mínimos y configurar las credenciales fuera del repositorio; rotar cualquier credencial que hubiera quedado expuesta.
-5. Actualizar PHP y revisar la versión **efectiva del servidor web** antes de desplegar. No se ha confirmado la causa por la que el hosting deshabilitó el sitio.
+## Seguridad
+Los problemas detectados durante la reconstrucción ya se corrigieron:
 
-## Qué falta para una recuperación funcional
-- Conseguir los títulos/artistas/precios reales (o volver a capturarlos) y cargar los 15 registros.
-- Probar en una instalación local de PHP/MariaDB.
-- Integrar registro de ventas real y autenticación segura.
-- Hacer copia de seguridad previa a cualquier importación en una base ya existente.
+1. Las contraseñas se guardan con `password_hash()` y se verifican con `password_verify()`; todas las consultas usan sentencias preparadas.
+2. Las páginas privadas exigen sesión (`php/sesion.php`) y el panel de administración exige `usuarios.rol = 'admin'`.
+3. Los pedidos se registran en `pedidos` y `pedido_detalles` mediante `php/registrar_pedido.php`, con sesión, token CSRF y precios recalculados en el servidor. El endpoint antiguo `php/registrar_ventas.php`, `ventas.php` y el historial en `localStorage` se eliminaron.
+4. Las credenciales están en `php/config.local.php` (ver `php/config.local.example.php`), fuera de Git. La aplicación debe usar un usuario dedicado de MariaDB, no `root`; rotar cualquier credencial que hubiera quedado expuesta.
+5. Actualizar PHP y revisar la versión **efectiva del servidor web** antes de desplegar.
+
+La tabla `ventas` se conserva solo como historial; la interfaz ya no la usa.
 
 El archivo usa `CREATE TABLE IF NOT EXISTS` para no sobrescribir tablas existentes, pero siempre conviene respaldar la base antes de importarlo.
 

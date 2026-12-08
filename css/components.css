@@ -230,16 +230,6 @@ iframe{
   color: #a3a3a3;
 }
 
-/* Tabla de ventas */
-#tabla-ventas {
-  margin-top: 35px;
-  border: 2px solid #fff;
-  width: 100%;
-}
-#tabla-ventas th{
-  border: 1px solid #fff;
-}
-
 /* Responsive */
 @media(max-width: 800px){
   .vinilos-text h2{
@@ -253,7 +243,7 @@ iframe{
     margin: 0 6%;
   }
   /* iOS/Android no soportan bien background-attachment: fixed */
-  .banner, .banner-ad, .banner-prod, .banner-ventas{
+  .banner, .banner-ad, .banner-prod{
     background-attachment: scroll;
   }
   .container {
