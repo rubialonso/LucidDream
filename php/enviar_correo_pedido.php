@@ -118,7 +118,7 @@ function enviarCorreoPedido(array $pedido, array $detalles): string
         $mailer->send();
 
         return 'enviado';
-    } catch (\Throwable $error) {
+    } catch (\Throwable) {
         // Evitar exponer datos o claves del servidor SMTP al navegador.
         error_log('LucidDream: error al enviar confirmación del pedido #' . $numero);
         return 'fallido';

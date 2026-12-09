@@ -84,7 +84,7 @@
   border-radius: 10px;
   overflow: hidden;
   margin-bottom: auto;
-  position: sticky !important;
+  position: sticky;
   top: 0;
   transition: .3s;
   /* Oculto fuera de pantalla hasta que se abre */
@@ -121,7 +121,9 @@
 }
 
 .carrito .carrito-item .selector-cantidad {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   margin-right: 25px;
 }
 
@@ -283,12 +285,6 @@
   border-color: rgba(255, 190, 190, .5);
 }
 
-.carrito .selector-cantidad {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 5px;
-}
-
 .carrito .selector-cantidad button {
   width: 32px;
   height: 32px;
@@ -334,7 +330,7 @@
   }
   .contenedor .carrito {
     width: 100%;
-    position: static !important;
+    position: static;
   }
   .carrito .carrito-item .carrito-item-imagen {
     max-width: 65px;
@@ -535,7 +531,7 @@ body.modal-abierto {
 
 .modal-pedido-agradecimiento {
   text-align: center;
-  color: #555 !important;
+  color: #555;
   margin-bottom: 18px;
 }
 
@@ -666,7 +662,7 @@ body.modal-abierto {
 .modal-pedido-boton {
   border: none;
   background: #16121c;
-  color: #fff !important;
+  color: #fff;
 }
 
 .modal-pedido-boton:hover {
