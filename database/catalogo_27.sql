@@ -2,7 +2,8 @@
 -- Requiere la tabla productos creada por database/lucid_dream.sql
 -- PRECIOS DE DEMOSTRACIÓN en MXN: valores ficticios para pruebas, NO cotizaciones reales.
 -- No incluye bytes de imágenes: copiar archivos JPEG a img/albums/.
--- ADVERTENCIA: los IDs 1-27 se reservan para este catálogo; no usar sobre una base que ya tenga otros productos con esos IDs.
+-- ADVERTENCIA: los IDs 1-27 se reservan para este catálogo; no usar sobre una base
+-- que ya tenga otros productos con esos IDs.
 
 USE lucid_dream;
 

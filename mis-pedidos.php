@@ -57,15 +57,15 @@ foreach ($pedidos as $pedido) {
 
 <body>
 
-    <!-- =========================================
-                    HEADER Y NAVBAR
-    ========================================== -->
+    <!-- ==========================================
+         HEADER Y NAVBAR
+         ========================================== -->
 
     <?php include 'includes/nav.php'; ?>
 
-    <!-- =========================================
-                    MIS PEDIDOS
-    ========================================== -->
+    <!-- ==========================================
+         MIS PEDIDOS
+         ========================================== -->
 
     <main>
 
@@ -88,20 +88,30 @@ foreach ($pedidos as $pedido) {
                     <div class="account-heading-text">
                         <p class="account-greeting">Historial de compras</p>
                         <h1>Mis <span>pedidos</span>.</h1>
-                        <p class="account-subtitle">Consulta los pedidos simulados que has realizado. No se realizó ningún cobro real.</p>
+                        <p class="account-subtitle">
+                            Consulta los pedidos simulados que has realizado.
+                            No se realizó ningún cobro real.
+                        </p>
                     </div>
                 </div>
 
                 <?php if ($errorPedidos): ?>
-                    <p class="account-email-notice" role="alert">No fue posible cargar tus pedidos. Intenta nuevamente más tarde.</p>
+                    <p class="account-email-notice" role="alert">
+                        No fue posible cargar tus pedidos. Intenta nuevamente más tarde.
+                    </p>
                 <?php elseif (!$pedidos): ?>
                     <section class="account-discover-card orders-empty">
-                        <span class="material-symbols-rounded account-discover-icon" aria-hidden="true">shopping_bag</span>
+                        <span class="material-symbols-rounded account-discover-icon"
+                            aria-hidden="true">shopping_bag</span>
                         <h2>Aún no tienes pedidos.</h2>
-                        <p>Cuando confirmes un pedido desde el catálogo, aparecerá aquí con su detalle.</p>
+                        <p>
+                            Cuando confirmes un pedido desde el catálogo,
+                            aparecerá aquí con su detalle.
+                        </p>
                         <a href="productos.php" class="account-explore-link">
                             Ver catálogo
-                            <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                            <span class="material-symbols-rounded"
+                                aria-hidden="true">arrow_forward</span>
                         </a>
                     </section>
                 <?php else: ?>
@@ -133,9 +143,9 @@ foreach ($pedidos as $pedido) {
 
     </main>
 
-    <!-- =========================================
-                    FOOTER
-    ========================================== -->
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
 
     <?php include 'includes/footer.php'; ?>
 

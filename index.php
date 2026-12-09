@@ -32,15 +32,15 @@
 
 <body>
 
-      <!-- =========================================
-                    HEADER Y NAVBAR
-    ========================================== -->
+    <!-- ==========================================
+         HEADER Y NAVBAR
+         ========================================== -->
 
     <?php include 'includes/nav.php'; ?>
 
-    <!-- =========================================
-                    CONTENIDO
-    ========================================== -->
+    <!-- ==========================================
+         CONTENIDO
+         ========================================== -->
 
     <main>
 
@@ -107,7 +107,8 @@
                     <h2>Tu Música, Tu Estilo</h2>
 
                     <p>
-                        Explora nuestra colección de discos que abarca una variedad de géneros musicales.
+                        Explora nuestra colección de discos que abarca una variedad
+                        de géneros musicales.
                         Cada género, cada estilo, en un solo lugar.
                         <br>
                         ¡Descubre tu próximo disco favorito hoy mismo!
@@ -134,9 +135,11 @@
                     <h2>Nuestro Equipo Confiable</h2>
 
                     <p>
-                        Detrás de cada disco que encuentras en nuestra tienda hay un equipo apasionado y dedicado.
+                        Detrás de cada disco que encuentras en nuestra tienda hay un equipo
+                        apasionado y dedicado.
                         <br>
-                        Nos enorgullece seleccionar cuidadosamente cada álbum para ofrecer la mejor calidad.
+                        Nos enorgullece seleccionar cuidadosamente cada álbum para ofrecer
+                        la mejor calidad.
                     </p>
                 </div>
 
@@ -165,9 +168,9 @@
 
     </main>
 
-    <!-- =========================================
-                    FOOTER
-    ========================================== -->
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
 
     <?php include 'includes/footer.php'; ?>
 

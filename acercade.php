@@ -28,15 +28,15 @@
 
 <body>
 
-     <!-- =========================================
-                    HEADER Y NAVBAR
-    ========================================== -->
+    <!-- ==========================================
+         HEADER Y NAVBAR
+         ========================================== -->
 
     <?php include 'includes/nav.php'; ?>
 
-    <!-- =========================================
-                    CONTENIDO
-    ========================================== -->
+    <!-- ==========================================
+         CONTENIDO
+         ========================================== -->
 
     <main>
 
@@ -61,7 +61,9 @@
             <div class="about-grid">
 
                 <article class="about-card">
-                    <div class="about-icon"><span class="material-symbols-rounded">flag</span></div>
+                    <div class="about-icon">
+                        <span class="material-symbols-rounded">flag</span>
+                    </div>
                     <h3>Misión</h3>
                     <p>
                         Ofrecer un acceso fácil y directo a una amplia
@@ -70,7 +72,9 @@
                 </article>
 
                 <article class="about-card">
-                    <div class="about-icon"><span class="material-symbols-rounded">visibility</span></div>
+                    <div class="about-icon">
+                        <span class="material-symbols-rounded">visibility</span>
+                    </div>
                     <h3>Visión</h3>
                     <p>
                         Ser la plataforma líder en música, con una experiencia
@@ -79,7 +83,9 @@
                 </article>
 
                 <article class="about-card">
-                    <div class="about-icon"><span class="material-symbols-rounded">favorite</span></div>
+                    <div class="about-icon">
+                        <span class="material-symbols-rounded">favorite</span>
+                    </div>
                     <h3>Valores</h3>
                     <p>
                         Pasión por la música, honestidad, calidad en el
@@ -112,9 +118,9 @@
 
     </main>
 
-    <!-- =========================================
-                    FOOTER
-    ========================================== -->
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
 
     <?php include 'includes/footer.php'; ?>
 

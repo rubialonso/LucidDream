@@ -7,7 +7,9 @@ if (!is_readable($configFile)) {
     exit('La base de datos no está configurada.');
 }
 $config = require $configFile;
-if (!is_array($config) || !isset($config['host'], $config['user'], $config['password'], $config['database'])) {
+$completa = is_array($config)
+    && isset($config['host'], $config['user'], $config['password'], $config['database']);
+if (!$completa) {
     error_log('LucidDream: configuración local de base de datos incompleta.');
     http_response_code(500);
     exit('La base de datos no está configurada correctamente.');

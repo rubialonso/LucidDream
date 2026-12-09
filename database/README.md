@@ -9,8 +9,12 @@ sudo mariadb < database/lucid_dream.sql
 sudo mariadb < database/catalogo_27.sql
 ```
 
-- `lucid_dream.sql` crea la base `lucid_dream` y las tablas vacías (`usuarios`, `productos`, `pedidos`, `pedido_detalles`). Usa `CREATE TABLE IF NOT EXISTS`, así que no sobrescribe tablas existentes.
-- `catalogo_27.sql` inserta o actualiza los 27 álbumes por ID. Los precios son **ficticios, de demostración, en MXN**. Las portadas deben existir en `img/albums/` con el mismo nombre que en el SQL.
+- `lucid_dream.sql` crea la base `lucid_dream` y las tablas vacías (`usuarios`,
+  `productos`, `pedidos`, `pedido_detalles`). Usa `CREATE TABLE IF NOT EXISTS`,
+  así que no sobrescribe tablas existentes.
+- `catalogo_27.sql` inserta o actualiza los 27 álbumes por ID. Los precios son
+  **ficticios, de demostración, en MXN**. Las portadas deben existir en
+  `img/albums/` con el mismo nombre que en el SQL.
 
 También se pueden importar ambos archivos desde phpMyAdmin.
 
@@ -23,10 +27,12 @@ composer install
 ```
 
 - `config.local.php`: credenciales de MariaDB. Usar un usuario dedicado, no `root`.
-- `config.mail.local.php`: datos SMTP para el correo de confirmación (por ejemplo, Mailtrap Sandbox para pruebas).
+- `config.mail.local.php`: datos SMTP para el correo de confirmación (por ejemplo,
+  Mailtrap Sandbox para pruebas).
 - `composer install` descarga PHPMailer en `vendor/`.
 
-Los archivos `*.local.php` y `vendor/` están fuera de Git, y `php/.htaccess` bloquea el acceso HTTP directo a `php/`.
+Los archivos `*.local.php` y `vendor/` están fuera de Git, y `php/.htaccess`
+bloquea el acceso HTTP directo a `php/`.
 
 ## Administrador
 
@@ -45,7 +51,8 @@ Los pedidos **no cobran dinero ni generan envíos reales**. Al confirmar el carr
 1. Se requiere sesión iniciada, correo asociado a la cuenta y token CSRF.
 2. El navegador envía solo IDs y cantidades; PHP recalcula los precios desde MariaDB.
 3. El pedido se guarda en `pedidos` y `pedido_detalles` dentro de una transacción.
-4. Se intenta enviar el correo con PHPMailer; el resultado queda en `pedidos.estado_correo` (`pendiente`, `enviado` o `fallido`).
+4. Se intenta enviar el correo con PHPMailer; el resultado queda en
+   `pedidos.estado_correo` (`pendiente`, `enviado` o `fallido`).
 
 Límites: 20 álbumes distintos, 25 unidades por álbum y 100 unidades por pedido.
 

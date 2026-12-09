@@ -10,9 +10,11 @@ $unidadesPedido = (int) $pedido['unidades'];
             <strong>Pedido #<?= (int) $pedido['id'] ?></strong>
             <span>
                 <?php if (!empty($mostrarUsuario)): ?>
-                    <a href="admin.php?seccion=usuarios&amp;id=<?= (int) $pedido['usuario_id'] ?>" class="order-user-link"><?= e($pedido['usuario']) ?></a> ·
+                    <a href="admin.php?seccion=usuarios&amp;id=<?= (int) $pedido['usuario_id'] ?>"
+                        class="order-user-link"><?= e($pedido['usuario']) ?></a> ·
                 <?php endif; ?>
-                <?= e(fecha_corta($pedido['fecha'])) ?> · <?= $unidadesPedido ?> <?= $unidadesPedido === 1 ? 'álbum' : 'álbumes' ?>
+                <?= e(fecha_corta($pedido['fecha'])) ?> ·
+                <?= $unidadesPedido ?> <?= $unidadesPedido === 1 ? 'álbum' : 'álbumes' ?>
             </span>
         </div>
         <div class="order-side">
@@ -20,7 +22,8 @@ $unidadesPedido = (int) $pedido['unidades'];
                 <?= e(ESTADOS_CORREO[$estadoPedido] ?? $estadoPedido) ?>
             </span>
             <strong class="order-total"><?= e(moneda($pedido['total'])) ?></strong>
-            <span class="material-symbols-rounded order-chevron" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-rounded order-chevron"
+                aria-hidden="true">expand_more</span>
         </div>
     </summary>
 
@@ -35,7 +38,10 @@ $unidadesPedido = (int) $pedido['unidades'];
                     <span><?= e($detalle['artista']) ?></span>
                 </div>
                 <div class="order-item-price">
-                    <span><?= (int) $detalle['cantidad'] ?> × <?= e(moneda($detalle['precio_unitario'])) ?></span>
+                    <span>
+                        <?= (int) $detalle['cantidad'] ?> ×
+                        <?= e(moneda($detalle['precio_unitario'])) ?>
+                    </span>
                     <strong><?= e(moneda($detalle['subtotal'])) ?></strong>
                 </div>
             </li>

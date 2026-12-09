@@ -4,7 +4,11 @@ require_once __DIR__ . '/php/sesion.php';
 $recibido = (string) ($_POST['csrf_logout'] ?? '');
 $esperado = (string) ($_SESSION['csrf_logout'] ?? '');
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $esperado === '' || !hash_equals($esperado, $recibido)) {
+$valido = $_SERVER['REQUEST_METHOD'] === 'POST'
+    && $esperado !== ''
+    && hash_equals($esperado, $recibido);
+
+if (!$valido) {
     http_response_code(403);
     exit('Solicitud no válida.');
 }

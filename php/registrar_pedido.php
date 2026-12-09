@@ -25,7 +25,8 @@ function buscarPedidoPorClave(mysqli $db, string $clave): ?array
 {
     $stmt = $db->prepare(
         'SELECT p.id, p.usuario_id, p.total, p.estado_correo, p.email, u.user AS usuario'
-        . ' FROM pedidos p JOIN usuarios u ON u.id = p.usuario_id WHERE p.clave_solicitud = ? LIMIT 1'
+        . ' FROM pedidos p JOIN usuarios u ON u.id = p.usuario_id'
+        . ' WHERE p.clave_solicitud = ? LIMIT 1'
     );
     $stmt->bind_param('s', $clave);
     $stmt->execute();
@@ -53,7 +54,8 @@ function respuestaExistente(mysqli $db, array $pedido, int $usuarioId): never
     }
     $pedidoId = (int) $pedido['id'];
     $stmt = $db->prepare(
-        'SELECT album, artista, cantidad, precio_unitario, subtotal FROM pedido_detalles WHERE pedido_id = ? ORDER BY id'
+        'SELECT album, artista, cantidad, precio_unitario, subtotal'
+        . ' FROM pedido_detalles WHERE pedido_id = ? ORDER BY id'
     );
     $stmt->bind_param('i', $pedidoId);
     $stmt->execute();
@@ -163,7 +165,9 @@ try {
     $transaccion = true;
 
     $centavosTotal = 0;
-    $stmtProducto = $db->prepare('SELECT id, album, artista, precio FROM productos WHERE id = ? LIMIT 1');
+    $stmtProducto = $db->prepare(
+        'SELECT id, album, artista, precio FROM productos WHERE id = ? LIMIT 1'
+    );
     foreach ($productosSolicitados as $idProducto => $cantidad) {
         $stmtProducto->bind_param('i', $idProducto);
         $stmtProducto->execute();
@@ -211,7 +215,8 @@ try {
     $stmtPedido->close();
 
     $stmtLinea = $db->prepare(
-        'INSERT INTO pedido_detalles (pedido_id, id_producto, album, artista, cantidad, precio_unitario, subtotal)'
+        'INSERT INTO pedido_detalles'
+        . ' (pedido_id, id_producto, album, artista, cantidad, precio_unitario, subtotal)'
         . ' VALUES (?, ?, ?, ?, ?, ?, ?)'
     );
     foreach ($detallePedido as $detalle) {
@@ -223,7 +228,14 @@ try {
         $subtotal = $detalle['subtotal'];
 
         $stmtLinea->bind_param(
-            'iississ', $pedidoId, $idProducto, $album, $artista, $cantidad, $precioUnitario, $subtotal
+            'iississ',
+            $pedidoId,
+            $idProducto,
+            $album,
+            $artista,
+            $cantidad,
+            $precioUnitario,
+            $subtotal
         );
         $stmtLinea->execute();
     }
@@ -254,7 +266,10 @@ $estadoCorreo = 'pendiente';
 try {
     require_once __DIR__ . '/enviar_correo_pedido.php';
     $estadoCorreo = enviarCorreoPedido([
-        'id' => $pedidoId, 'usuario' => $nombreUsuario, 'email' => $emailUsuario, 'total' => $totalTexto
+        'id' => $pedidoId,
+        'usuario' => $nombreUsuario,
+        'email' => $emailUsuario,
+        'total' => $totalTexto,
     ], $detallePedido);
 } catch (Throwable $error) {
     $estadoCorreo = 'fallido';

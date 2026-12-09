@@ -44,14 +44,26 @@ $usuarioDetalleId = max(0, (int) ($_GET['id'] ?? 0));
 
 function url_admin(array $cambios = []): string
 {
-    $base = array_intersect_key($_GET, array_flip(['seccion', 'periodo', 'estado', 'orden', 'q']));
-    $parametros = array_filter(array_merge($base, $cambios), static fn($v) => $v !== null && $v !== '');
+    $claves = ['seccion', 'periodo', 'estado', 'orden', 'q'];
+    $base = array_intersect_key($_GET, array_flip($claves));
+    $parametros = array_filter(
+        array_merge($base, $cambios),
+        static fn($v) => $v !== null && $v !== ''
+    );
     return 'admin.php' . ($parametros ? '?' . http_build_query($parametros) : '');
+}
+
+// Clase extra para la pestaña o el filtro seleccionado.
+function activo(bool $seleccionado): string
+{
+    return $seleccionado ? ' is-active' : '';
 }
 
 function top_albumes(mysqli $conexion, string $condicionPeriodo, string $orden, int $limite): array
 {
-    $ordenSql = $orden === 'ingresos' ? 'ingresos DESC, unidades DESC' : 'unidades DESC, ingresos DESC';
+    $ordenSql = $orden === 'ingresos'
+        ? 'ingresos DESC, unidades DESC'
+        : 'unidades DESC, ingresos DESC';
     $sql = "SELECT pr.id, pr.album, pr.artista, pr.imagen,
                    COALESCE(v.unidades, 0) AS unidades,
                    COALESCE(v.ingresos, 0) AS ingresos,
@@ -94,9 +106,11 @@ try {
                JOIN pedidos p ON p.id = d.pedido_id
               WHERE $condicionPeriodo"
         )->fetch_row()[0];
-        $datos['usuarios'] = (int) $conexion->query('SELECT COUNT(*) FROM usuarios')->fetch_row()[0];
+        $datos['usuarios'] = (int) $conexion->query('SELECT COUNT(*) FROM usuarios')
+            ->fetch_row()[0];
         $datos['fallidos'] = (int) $conexion->query(
-            "SELECT COUNT(*) FROM pedidos p WHERE p.estado_correo <> 'enviado' AND $condicionPeriodo"
+            "SELECT COUNT(*) FROM pedidos p
+              WHERE p.estado_correo <> 'enviado' AND $condicionPeriodo"
         )->fetch_row()[0];
 
         // Ventas por día de los últimos 14 días (independiente del filtro).
@@ -169,11 +183,15 @@ try {
             $params = [$estadoFiltro];
         }
         $datos['pedidos'] = obtener_pedidos($conexion, $condicion, $tipos, $params, 200);
-        $datos['total'] = array_sum(array_map(static fn($p) => (float) $p['total'], $datos['pedidos']));
+        $datos['total'] = array_sum(array_column($datos['pedidos'], 'total'));
     } elseif ($seccion === 'albumes') {
         $albumes = top_albumes($conexion, $condicionPeriodo, $orden, 0);
-        $datos['vendidos'] = array_values(array_filter($albumes, static fn($a) => (int) $a['unidades'] > 0));
-        $datos['sin_ventas'] = array_values(array_filter($albumes, static fn($a) => (int) $a['unidades'] === 0));
+        $datos['vendidos'] = array_values(
+            array_filter($albumes, static fn($a) => (int) $a['unidades'] > 0)
+        );
+        $datos['sin_ventas'] = array_values(
+            array_filter($albumes, static fn($a) => (int) $a['unidades'] === 0)
+        );
     }
 } catch (mysqli_sql_exception $e) {
     error_log('LucidDream: error en el panel de administración: ' . $e->getMessage());
@@ -213,15 +231,15 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
 
 <body>
 
-    <!-- =========================================
-                    HEADER Y NAVBAR
-    ========================================== -->
+    <!-- ==========================================
+         HEADER Y NAVBAR
+         ========================================== -->
 
     <?php include 'includes/nav.php'; ?>
 
-    <!-- =========================================
-                PANEL DE ADMINISTRACIÓN
-    ========================================== -->
+    <!-- ==========================================
+         PANEL DE ADMINISTRACIÓN
+         ========================================== -->
 
     <main>
 
@@ -244,16 +262,24 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                     <div class="account-heading-text">
                         <p class="account-greeting">Panel de administración</p>
                         <h1><span><?= e($secciones[$seccion][0]) ?></span></h1>
-                        <p class="account-subtitle">Datos de pedidos simulados. No representan cobros reales.</p>
+                        <p class="account-subtitle">
+                            Datos de pedidos simulados. No representan cobros reales.
+                        </p>
                     </div>
                 </div>
 
                 <nav class="admin-tabs" aria-label="Secciones del panel">
                     <?php foreach ($secciones as $clave => [$nombre, $icono]): ?>
-                        <a href="<?= e(url_admin(['seccion' => $clave, 'q' => null, 'estado' => null, 'orden' => null])) ?>"
-                            class="admin-tab<?= $clave === $seccion ? ' is-active' : '' ?>"
+                        <?php
+                        $urlSeccion = url_admin(
+                            ['seccion' => $clave, 'q' => null, 'estado' => null, 'orden' => null]
+                        );
+                        ?>
+                        <a href="<?= e($urlSeccion) ?>"
+                            class="admin-tab<?= activo($clave === $seccion) ?>"
                             <?= $clave === $seccion ? 'aria-current="page"' : '' ?>>
-                            <span class="material-symbols-rounded" aria-hidden="true"><?= e($icono) ?></span>
+                            <span class="material-symbols-rounded"
+                                aria-hidden="true"><?= e($icono) ?></span>
                             <?= e($nombre) ?>
                         </a>
                     <?php endforeach; ?>
@@ -263,13 +289,18 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                     <div class="admin-filters" role="group" aria-label="Periodo">
                         <?php foreach ($periodos as $clave => [$nombre]): ?>
                             <a href="<?= e(url_admin(['periodo' => $clave])) ?>"
-                                class="admin-chip<?= $clave === $periodo ? ' is-active' : '' ?>"><?= e($nombre) ?></a>
+                                class="admin-chip<?= activo($clave === $periodo) ?>">
+                                <?= e($nombre) ?>
+                            </a>
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($error): ?>
-                    <p class="account-email-notice" role="alert">No fue posible cargar la información. Revisa el registro de errores de PHP.</p>
+                    <p class="account-email-notice" role="alert">
+                        No fue posible cargar la información.
+                        Revisa el registro de errores de PHP.
+                    </p>
 
                 <?php elseif ($seccion === 'resumen'): ?>
                     <?php
@@ -277,37 +308,68 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                     $numPedidos = (int) $kpi['pedidos'];
                     $ticket = $numPedidos > 0 ? (float) $kpi['total'] / $numPedidos : 0;
                     $maxDia = max(array_column($datos['grafica'], 'total')) ?: 1;
+                    $fallidos = $datos['fallidos'];
+                    $textoFallidos = $fallidos . ($fallidos === 1 ? ' pedido' : ' pedidos');
+                    $urlFallidos = url_admin(['seccion' => 'pedidos', 'estado' => 'fallido']);
                     ?>
                     <div class="orders-summary admin-kpis">
-                        <div><span>Total vendido</span><strong><?= e(moneda($kpi['total'])) ?></strong></div>
-                        <div><span>Pedidos</span><strong><?= $numPedidos ?></strong></div>
-                        <div><span>Ticket promedio</span><strong><?= e(moneda($ticket)) ?></strong></div>
-                        <div><span>Álbumes vendidos</span><strong><?= $datos['unidades'] ?></strong></div>
-                        <div><span>Usuarios registrados</span><strong><?= $datos['usuarios'] ?></strong></div>
-                        <div><span>Compradores</span><strong><?= (int) $kpi['compradores'] ?></strong></div>
+                        <div>
+                            <span>Total vendido</span>
+                            <strong><?= e(moneda($kpi['total'])) ?></strong>
+                        </div>
+                        <div>
+                            <span>Pedidos</span>
+                            <strong><?= $numPedidos ?></strong>
+                        </div>
+                        <div>
+                            <span>Ticket promedio</span>
+                            <strong><?= e(moneda($ticket)) ?></strong>
+                        </div>
+                        <div>
+                            <span>Álbumes vendidos</span>
+                            <strong><?= $datos['unidades'] ?></strong>
+                        </div>
+                        <div>
+                            <span>Usuarios registrados</span>
+                            <strong><?= $datos['usuarios'] ?></strong>
+                        </div>
+                        <div>
+                            <span>Compradores</span>
+                            <strong><?= (int) $kpi['compradores'] ?></strong>
+                        </div>
                     </div>
 
-                    <?php if ($datos['fallidos'] > 0): ?>
-                        <a class="admin-alert" href="<?= e(url_admin(['seccion' => 'pedidos', 'estado' => 'fallido'])) ?>">
+                    <?php if ($fallidos > 0): ?>
+                        <a class="admin-alert" href="<?= e($urlFallidos) ?>">
                             <span class="material-symbols-rounded" aria-hidden="true">warning</span>
-                            <?= $datos['fallidos'] ?> <?= $datos['fallidos'] === 1 ? 'pedido sin' : 'pedidos sin' ?> correo enviado en este periodo.
+                            <?= $textoFallidos ?> sin correo enviado en este periodo.
                         </a>
                     <?php endif; ?>
 
                     <section class="account-details-card admin-card">
                         <div class="account-section-heading">
-                            <span class="material-symbols-rounded" aria-hidden="true">bar_chart</span>
+                            <span class="material-symbols-rounded"
+                                aria-hidden="true">bar_chart</span>
                             <div>
                                 <h2>Ventas por día</h2>
                                 <p>Últimos 14 días</p>
                             </div>
                         </div>
-                        <div class="admin-chart" role="img" aria-label="Gráfica de ventas de los últimos 14 días">
+                        <div class="admin-chart" role="img"
+                            aria-label="Gráfica de ventas de los últimos 14 días">
                             <?php foreach ($datos['grafica'] as $dia): ?>
-                                <?php $altura = $dia['total'] > 0 ? max(4, round($dia['total'] / $maxDia * 100)) : 0; ?>
-                                <div class="admin-chart-col" title="<?= e(date('d/m', strtotime($dia['dia']))) ?>: <?= e(moneda($dia['total'])) ?> (<?= $dia['pedidos'] ?> pedidos)">
-                                    <div class="admin-chart-bar" style="height: <?= (int) $altura ?>%"></div>
-                                    <span><?= e(date('d', strtotime($dia['dia']))) ?></span>
+                                <?php
+                                $altura = $dia['total'] > 0
+                                    ? max(4, round($dia['total'] / $maxDia * 100))
+                                    : 0;
+                                $fecha = strtotime($dia['dia']);
+                                $titulo = date('d/m', $fecha) . ': ' . moneda($dia['total'])
+                                    . ' (' . $dia['pedidos'] . ' pedidos)';
+                                ?>
+                                <div class="admin-chart-col" title="<?= e($titulo) ?>">
+                                    <div class="admin-chart-bar"
+                                        style="height: <?= (int) $altura ?>%"></div>
+                                    <span><?= e(date('d', $fecha)) ?></span>
                                 </div>
                             <?php endforeach; ?>
                         </div>
@@ -316,7 +378,8 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                     <div class="admin-columns">
                         <section class="account-details-card admin-card">
                             <div class="account-section-heading">
-                                <span class="material-symbols-rounded" aria-hidden="true">schedule</span>
+                                <span class="material-symbols-rounded"
+                                    aria-hidden="true">schedule</span>
                                 <div><h2>Pedidos recientes</h2></div>
                             </div>
                             <?php if (!$datos['recientes']): ?>
@@ -326,22 +389,29 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                                     <?php foreach ($datos['recientes'] as $pedido): ?>
                                         <li>
                                             <div>
-                                                <strong>#<?= (int) $pedido['id'] ?> · <?= e($pedido['usuario']) ?></strong>
+                                                <strong>
+                                                    #<?= (int) $pedido['id'] ?> ·
+                                                    <?= e($pedido['usuario']) ?>
+                                                </strong>
                                                 <span><?= e(fecha_corta($pedido['fecha'])) ?></span>
                                             </div>
                                             <strong><?= e(moneda($pedido['total'])) ?></strong>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
-                                <a class="account-explore-link" href="<?= e(url_admin(['seccion' => 'pedidos'])) ?>">
-                                    Ver todas las ventas <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                                <a class="account-explore-link"
+                                    href="<?= e(url_admin(['seccion' => 'pedidos'])) ?>">
+                                    Ver todas las ventas
+                                    <span class="material-symbols-rounded"
+                                        aria-hidden="true">arrow_forward</span>
                                 </a>
                             <?php endif; ?>
                         </section>
 
                         <section class="account-details-card admin-card">
                             <div class="account-section-heading">
-                                <span class="material-symbols-rounded" aria-hidden="true">trophy</span>
+                                <span class="material-symbols-rounded"
+                                    aria-hidden="true">trophy</span>
                                 <div><h2>Más vendidos</h2></div>
                             </div>
                             <?php if (!$datos['top']): ?>
@@ -351,7 +421,8 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                                     <?php foreach ($datos['top'] as $i => $album): ?>
                                         <li>
                                             <span class="admin-rank"><?= $i + 1 ?></span>
-                                            <img src="<?= e(portada($album['imagen'])) ?>" alt="" width="40" height="40" loading="lazy">
+                                            <img src="<?= e(portada($album['imagen'])) ?>" alt=""
+                                                width="40" height="40" loading="lazy">
                                             <div>
                                                 <strong><?= e($album['album']) ?></strong>
                                                 <span><?= e($album['artista']) ?></span>
@@ -360,16 +431,21 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
-                                <a class="account-explore-link" href="<?= e(url_admin(['seccion' => 'albumes'])) ?>">
-                                    Ver ranking completo <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                                <a class="account-explore-link"
+                                    href="<?= e(url_admin(['seccion' => 'albumes'])) ?>">
+                                    Ver ranking completo
+                                    <span class="material-symbols-rounded"
+                                        aria-hidden="true">arrow_forward</span>
                                 </a>
                             <?php endif; ?>
                         </section>
                     </div>
 
                 <?php elseif ($seccion === 'usuarios' && $usuarioDetalleId > 0): ?>
-                    <a class="account-explore-link admin-back" href="<?= e(url_admin(['seccion' => 'usuarios'])) ?>">
-                        <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Todos los usuarios
+                    <a class="account-explore-link admin-back"
+                        href="<?= e(url_admin(['seccion' => 'usuarios'])) ?>">
+                        <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+                        Todos los usuarios
                     </a>
                     <?php if (!$datos['usuario']): ?>
                         <p class="admin-empty">El usuario no existe.</p>
@@ -377,18 +453,30 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                         <?php $u = $datos['usuario']; ?>
                         <section class="account-details-card admin-card admin-user-card">
                             <div class="account-section-heading">
-                                <span class="material-symbols-rounded" aria-hidden="true">person</span>
+                                <span class="material-symbols-rounded"
+                                    aria-hidden="true">person</span>
                                 <div>
                                     <h2><?= e($u['user']) ?>
-                                        <?php if ($u['rol'] === 'admin'): ?><span class="admin-badge">Admin</span><?php endif; ?>
+                                        <?php if ($u['rol'] === 'admin'): ?>
+                                            <span class="admin-badge">Admin</span>
+                                        <?php endif; ?>
                                     </h2>
-                                    <p><?= $u['email'] !== null ? e($u['email']) : 'Sin correo' ?></p>
+                                    <p><?= e($u['email'] ?? 'Sin correo') ?></p>
                                 </div>
                             </div>
                             <div class="orders-summary">
-                                <div><span>Pedidos</span><strong><?= (int) $u['pedidos'] ?></strong></div>
-                                <div><span>Total gastado</span><strong><?= e(moneda($u['gastado'])) ?></strong></div>
-                                <div><span>ID</span><strong>#<?= (int) $u['id'] ?></strong></div>
+                                <div>
+                                    <span>Pedidos</span>
+                                    <strong><?= (int) $u['pedidos'] ?></strong>
+                                </div>
+                                <div>
+                                    <span>Total gastado</span>
+                                    <strong><?= e(moneda($u['gastado'])) ?></strong>
+                                </div>
+                                <div>
+                                    <span>ID</span>
+                                    <strong>#<?= (int) $u['id'] ?></strong>
+                                </div>
                             </div>
                         </section>
                         <?php if (!$datos['pedidos']): ?>
@@ -408,7 +496,8 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                         <div class="account-email-field">
                             <span class="material-symbols-rounded" aria-hidden="true">search</span>
                             <input type="search" name="q" value="<?= e($busqueda) ?>"
-                                placeholder="Buscar por usuario o correo" maxlength="100" aria-label="Buscar usuarios">
+                                placeholder="Buscar por usuario o correo" maxlength="100"
+                                aria-label="Buscar usuarios">
                         </div>
                         <button type="submit" class="admin-button">Buscar</button>
                     </form>
@@ -429,15 +518,28 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                                 </thead>
                                 <tbody>
                                     <?php foreach ($datos['usuarios'] as $u): ?>
+                                        <?php
+                                        $url = url_admin([
+                                            'seccion' => 'usuarios',
+                                            'q' => null,
+                                            'id' => (int) $u['id'],
+                                        ]);
+                                        ?>
                                         <tr>
                                             <td>
-                                                <a href="<?= e(url_admin(['seccion' => 'usuarios', 'q' => null, 'id' => (int) $u['id']])) ?>"><?= e($u['user']) ?></a>
-                                                <?php if ($u['rol'] === 'admin'): ?><span class="admin-badge">Admin</span><?php endif; ?>
+                                                <a href="<?= e($url) ?>"><?= e($u['user']) ?></a>
+                                                <?php if ($u['rol'] === 'admin'): ?>
+                                                    <span class="admin-badge">Admin</span>
+                                                <?php endif; ?>
                                             </td>
-                                            <td class="<?= $u['email'] === null ? 'muted' : '' ?>"><?= $u['email'] !== null ? e($u['email']) : 'Sin correo' ?></td>
+                                            <td class="<?= $u['email'] === null ? 'muted' : '' ?>">
+                                                <?= e($u['email'] ?? 'Sin correo') ?>
+                                            </td>
                                             <td class="num"><?= (int) $u['pedidos'] ?></td>
                                             <td class="num"><?= e(moneda($u['gastado'])) ?></td>
-                                            <td class="<?= $u['ultimo'] === null ? 'muted' : '' ?>"><?= $u['ultimo'] !== null ? e(fecha_corta($u['ultimo'])) : '—' ?></td>
+                                            <td class="<?= $u['ultimo'] === null ? 'muted' : '' ?>">
+                                                <?= e(fecha_corta($u['ultimo']) ?: '—') ?>
+                                            </td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>
@@ -447,10 +549,15 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
 
                 <?php elseif ($seccion === 'pedidos'): ?>
                     <div class="admin-filters" role="group" aria-label="Estado del correo">
-                        <a href="<?= e(url_admin(['estado' => null])) ?>" class="admin-chip<?= $estadoFiltro === '' ? ' is-active' : '' ?>">Todos los estados</a>
+                        <a href="<?= e(url_admin(['estado' => null])) ?>"
+                            class="admin-chip<?= activo($estadoFiltro === '') ?>">
+                            Todos los estados
+                        </a>
                         <?php foreach (ESTADOS_CORREO as $clave => $nombre): ?>
                             <a href="<?= e(url_admin(['estado' => $clave])) ?>"
-                                class="admin-chip<?= $clave === $estadoFiltro ? ' is-active' : '' ?>"><?= e($nombre) ?></a>
+                                class="admin-chip<?= activo($clave === $estadoFiltro) ?>">
+                                <?= e($nombre) ?>
+                            </a>
                         <?php endforeach; ?>
                     </div>
 
@@ -458,8 +565,11 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                         <p class="admin-empty">No hay pedidos con estos filtros.</p>
                     <?php else: ?>
                         <p class="admin-count">
-                            <?= count($datos['pedidos']) ?> pedidos · <?= e(moneda($datos['total'])) ?>
-                            <?php if (count($datos['pedidos']) >= 200): ?>(se muestran los 200 más recientes)<?php endif; ?>
+                            <?= count($datos['pedidos']) ?> pedidos ·
+                            <?= e(moneda($datos['total'])) ?>
+                            <?php if (count($datos['pedidos']) >= 200): ?>
+                                (se muestran los 200 más recientes)
+                            <?php endif; ?>
                         </p>
                         <div class="orders-list">
                             <?php $mostrarUsuario = true; ?>
@@ -471,8 +581,14 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
 
                 <?php elseif ($seccion === 'albumes'): ?>
                     <div class="admin-filters" role="group" aria-label="Ordenar por">
-                        <a href="<?= e(url_admin(['orden' => null])) ?>" class="admin-chip<?= $orden === 'unidades' ? ' is-active' : '' ?>">Por unidades</a>
-                        <a href="<?= e(url_admin(['orden' => 'ingresos'])) ?>" class="admin-chip<?= $orden === 'ingresos' ? ' is-active' : '' ?>">Por ingresos</a>
+                        <a href="<?= e(url_admin(['orden' => null])) ?>"
+                            class="admin-chip<?= activo($orden === 'unidades') ?>">
+                            Por unidades
+                        </a>
+                        <a href="<?= e(url_admin(['orden' => 'ingresos'])) ?>"
+                            class="admin-chip<?= activo($orden === 'ingresos') ?>">
+                            Por ingresos
+                        </a>
                     </div>
 
                     <?php if (!$datos['vendidos']): ?>
@@ -481,13 +597,24 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                         <?php $maxValor = (float) $datos['vendidos'][0][$orden] ?: 1; ?>
                         <ol class="admin-ranking">
                             <?php foreach ($datos['vendidos'] as $i => $album): ?>
+                                <?php
+                                $ancho = (int) round((float) $album[$orden] / $maxValor * 100);
+                                $veces = (int) $album['pedidos'];
+                                $enPedidos = $veces . ($veces === 1 ? ' pedido' : ' pedidos');
+                                ?>
                                 <li class="<?= $i < 3 ? 'is-podium' : '' ?>">
                                     <span class="admin-rank"><?= $i + 1 ?></span>
-                                    <img src="<?= e(portada($album['imagen'])) ?>" alt="Portada de <?= e($album['album']) ?>" width="56" height="56" loading="lazy">
+                                    <img src="<?= e(portada($album['imagen'])) ?>"
+                                        alt="Portada de <?= e($album['album']) ?>"
+                                        width="56" height="56" loading="lazy">
                                     <div class="admin-ranking-info">
                                         <strong><?= e($album['album']) ?></strong>
-                                        <span><?= e($album['artista']) ?> · en <?= (int) $album['pedidos'] ?> <?= (int) $album['pedidos'] === 1 ? 'pedido' : 'pedidos' ?></span>
-                                        <div class="admin-ranking-bar"><div style="width: <?= (int) round((float) $album[$orden] / $maxValor * 100) ?>%"></div></div>
+                                        <span>
+                                            <?= e($album['artista']) ?> · en <?= $enPedidos ?>
+                                        </span>
+                                        <div class="admin-ranking-bar">
+                                            <div style="width: <?= $ancho ?>%"></div>
+                                        </div>
                                     </div>
                                     <div class="admin-ranking-values">
                                         <strong><?= (int) $album['unidades'] ?> u.</strong>
@@ -501,15 +628,22 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
                     <?php if ($datos['sin_ventas']): ?>
                         <section class="account-details-card admin-card admin-no-sales">
                             <div class="account-section-heading">
-                                <span class="material-symbols-rounded" aria-hidden="true">inventory_2</span>
+                                <span class="material-symbols-rounded"
+                                    aria-hidden="true">inventory_2</span>
                                 <div>
                                     <h2>Sin ventas</h2>
-                                    <p><?= count($datos['sin_ventas']) ?> álbumes sin ventas en este periodo</p>
+                                    <p>
+                                        <?= count($datos['sin_ventas']) ?> álbumes sin ventas
+                                        en este periodo
+                                    </p>
                                 </div>
                             </div>
                             <ul class="admin-chip-list">
                                 <?php foreach ($datos['sin_ventas'] as $album): ?>
-                                    <li><?= e($album['album']) ?> <span>· <?= e($album['artista']) ?></span></li>
+                                    <li>
+                                        <?= e($album['album']) ?>
+                                        <span>· <?= e($album['artista']) ?></span>
+                                    </li>
                                 <?php endforeach; ?>
                             </ul>
                         </section>
@@ -522,9 +656,9 @@ $mostrarFiltroPeriodo = in_array($seccion, ['resumen', 'pedidos', 'albumes'], tr
 
     </main>
 
-    <!-- =========================================
-                    FOOTER
-    ========================================== -->
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
 
     <?php include 'includes/footer.php'; ?>
 

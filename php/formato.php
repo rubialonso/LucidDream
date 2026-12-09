@@ -15,7 +15,8 @@ function moneda($valor): string
 
 function portada($imagen): string
 {
-    if (!is_string($imagen) || !preg_match('~^img/albums/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$~i', $imagen)) {
+    $patron = '~^img/albums/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$~i';
+    if (!is_string($imagen) || !preg_match($patron, $imagen)) {
         return 'img/albums/sin-portada.svg';
     }
     return $imagen;

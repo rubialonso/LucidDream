@@ -1,5 +1,10 @@
-/*Header + Navbar */
-header{
+/* ==========================================================
+   LUCID DREAM | LAYOUT
+   Header, navbar, footer y menú móvil
+   ========================================================== */
+
+/* Header */
+header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -7,41 +12,47 @@ header{
   height: 80px;
   padding: 0 20px;
 }
-header, aside, footer{
+
+header, aside, footer {
   background-color: black;
 }
-.logo{
+
+.logo {
   width: 80px;
   height: 80px;
 }
-.logo_text{
- font-family: 'Gallery';
- color: white;
- font-size: 2rem;
+
+.logo_text {
+  font-family: 'Gallery';
+  color: white;
+  font-size: 2rem;
 }
 
-/*Navbar*/
-nav{
+/* Navbar */
+nav {
   background-color: transparent;
   height: 100%;
 }
-nav ul:not(.sidebar){
+
+nav ul:not(.sidebar) {
   height: 100%;
   list-style: none;
   display: flex;
   justify-content: flex-end;
   align-items: center;
 }
-.sidebar{
+
+.sidebar {
   list-style: none;
 }
-nav li{
+
+nav li {
   height: 50px;
   display: flex;
   align-items: center;
 }
 
-nav a{
+nav a {
   height: auto;
   padding: 10px 26px;
   text-decoration: none;
@@ -50,13 +61,14 @@ nav a{
   color: #fff;
   border-radius: 30px;
 }
-nav a:hover{
+
+nav a:hover {
   transition: 0.5s;
   background-color: #262626;
 }
 
 /* Botón "Cuenta" resaltado en el nav principal */
-nav > ul:not(.sidebar) .nav-cuenta{
+nav > ul:not(.sidebar) .nav-cuenta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -68,20 +80,22 @@ nav > ul:not(.sidebar) .nav-cuenta{
   border-radius: 30px;
   box-sizing: border-box;
 }
-nav > ul:not(.sidebar) .nav-cuenta:hover{
+
+nav > ul:not(.sidebar) .nav-cuenta:hover {
   background-color: rgba(255, 255, 255, 0.12);
   border-color: #fff;
 }
 
 /* Icono hamburguesa */
-nav > ul:not(.sidebar) .menu-button svg path{
+nav > ul:not(.sidebar) .menu-button svg path {
   fill: #fff;
 }
 
-nav .menu-button-hide{
+nav .menu-button-hide {
   fill: #fff;
 }
-.sidebar{
+
+.sidebar {
   position: fixed;
   top: 0;
   right: 0;
@@ -98,18 +112,21 @@ nav .menu-button-hide{
   align-items: flex-start;
   justify-content: flex-start;
 }
-.sidebar li{
+
+.sidebar li {
   width: 100%;
 }
-.sidebar a{
+
+.sidebar a {
   width: 100%;
 }
-.menu-button{
+
+.menu-button {
   display: none;
 }
 
-/*Footer*/
-footer{
+/* Footer */
+footer {
   position: relative;
   bottom: 0;
   left: 0;
@@ -121,85 +138,96 @@ footer{
   padding-top: 40px;
   color: #fff;
 }
-.footer-content{
+
+.footer-content {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   text-align: center;
 }
-.footer-content h3{
+
+.footer-content h3 {
   font-size: 1.8rem;
   font-weight: 400;
   font-family: 'Gallery';
   line-height: 3rem;
 }
-.footer-content p{
+
+.footer-content p {
   max-width: 500px;
   margin: 10px auto;
   line-height: 28px;
   font-size: 14px;
 }
-.socials{
+
+.socials {
   list-style: none;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 1rem 0 3rem 0;
 }
-.socials li{
+
+.socials li {
   margin: 0 10px;
 }
-.socials a{
+
+.socials a {
   text-decoration: none;
   color: #fff;
 }
-.socials a i{
+
+.socials a i {
   font-size: 1.1rem;
   transition: color .4s ease;
 }
-.socials a:hover i{
+
+.socials a:hover i {
   color: aqua;
 }
-.footer-bottom{
+
+.footer-bottom {
   background: #000;
   width: 100%;
   padding: 20px 0;
   text-align: center;
 }
-.footer-bottom p{
+
+.footer-bottom p {
   font-size: 14px;
   word-spacing: 2px;
   text-transform: capitalize;
 }
-.footer-bottom span{
+
+.footer-bottom span {
   text-transform: uppercase;
   opacity: .4;
   font-weight: 200;
 }
 
 /* Responsive: menú móvil (nav/sidebar) */
-@media(max-width: 800px){
-  .hideOnMobile{
+@media (max-width: 800px) {
+  .hideOnMobile {
     display: none;
   }
-  .menu-button{
+  .menu-button {
     display: block;
   }
-  nav a:hover{
-  background-color: transparent;
+  nav a:hover {
+    background-color: transparent;
   }
 }
 
-@media(max-width: 400px){
-  .logo_text{
+@media (max-width: 400px) {
+  .logo_text {
     font-size: 1.6rem;
   }
-  .sidebar{
+  .sidebar {
     width: 100%;
     background-color: black;
   }
-  nav a:hover{
-  background-color: transparent;
+  nav a:hover {
+    background-color: transparent;
   }
 }

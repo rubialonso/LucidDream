@@ -85,7 +85,8 @@ function agregarAlCarrito(tarjeta) {
               '<div class="selector-cantidad">' +
                 '<button type="button" class="restar-cantidad" aria-label="Disminuir cantidad">' +
                   '<i class="fa-solid fa-minus" aria-hidden="true"></i></button>' +
-                '<input type="number" min="1" max="25" value="1" class="carrito-item-cantidad" readonly aria-label="Cantidad">' +
+                '<input type="number" min="1" max="25" value="1" class="carrito-item-cantidad"' +
+                  ' readonly aria-label="Cantidad">' +
                 '<button type="button" class="sumar-cantidad" aria-label="Aumentar cantidad">' +
                   '<i class="fa-solid fa-plus" aria-hidden="true"></i></button>' +
               '</div>' +
@@ -215,7 +216,9 @@ async function pagarClicked() {
         ocultarCarrito();
         mostrarModalPedido(datos);
     } catch (error) {
-        mostrarMensajePedido(error.message || 'Error de conexión. Comprueba el pedido antes de reintentar.', true);
+        const mensaje = error.message
+            || 'Error de conexión. Comprueba el pedido antes de reintentar.';
+        mostrarMensajePedido(mensaje, true);
         // Mantener la clave para evitar duplicados si el servidor sí guardó el pedido.
     } finally {
         pagoEnCurso = false;

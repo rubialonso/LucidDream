@@ -2,8 +2,13 @@
 // Consulta de pedidos con sus detalles. $condicion debe ser SQL fijo escrito
 // en el código (nunca datos del usuario); los valores van en $params.
 
-function obtener_pedidos(mysqli $conexion, string $condicion = '1 = 1', string $tipos = '', array $params = [], int $limite = 200): array
-{
+function obtener_pedidos(
+    mysqli $conexion,
+    string $condicion = '1 = 1',
+    string $tipos = '',
+    array $params = [],
+    int $limite = 200
+): array {
     $limite = max(1, min($limite, 1000));
     $stmt = $conexion->prepare(
         "SELECT p.id, p.usuario_id, u.user AS usuario, p.email, p.total, p.estado_correo, p.fecha
@@ -32,7 +37,8 @@ function obtener_pedidos(mysqli $conexion, string $condicion = '1 = 1', string $
     $ids = array_keys($pedidos);
     $marcadores = implode(',', array_fill(0, count($ids), '?'));
     $stmtDetalles = $conexion->prepare(
-        "SELECT d.pedido_id, d.album, d.artista, d.cantidad, d.precio_unitario, d.subtotal, pr.imagen
+        "SELECT d.pedido_id, d.album, d.artista, d.cantidad, d.precio_unitario,
+                d.subtotal, pr.imagen
            FROM pedido_detalles d
            LEFT JOIN productos pr ON pr.id = d.id_producto
           WHERE d.pedido_id IN ($marcadores)

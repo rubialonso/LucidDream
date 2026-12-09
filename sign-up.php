@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/php/sesion.php';
+require_once __DIR__ . '/php/formato.php';
+
 if (!empty($_SESSION['usuario_id'])) {
     header('Location: login.php');
     exit;
@@ -38,7 +40,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             try {
                 $hash = password_hash($password, PASSWORD_DEFAULT);
-                $insertar = $conexion->prepare('INSERT INTO usuarios (user, email, password) VALUES (?, ?, ?)');
+                $insertar = $conexion->prepare(
+                    'INSERT INTO usuarios (user, email, password) VALUES (?, ?, ?)'
+                );
                 $insertar->bind_param('sss', $username, $correo, $hash);
                 $registrado = $insertar->execute();
                 if ($registrado) {
@@ -105,23 +109,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body>
 
-     <!-- =========================================
-                    HEADER Y NAVBAR
-    ========================================== -->
+    <!-- ==========================================
+         HEADER Y NAVBAR
+         ========================================== -->
 
     <?php include 'includes/nav.php'; ?>
 
-    <!-- =========================================
-                REGISTRO DE USUARIO
-    ========================================== -->
+    <!-- ==========================================
+         MENSAJES
+         ========================================== -->
 
     <?php if ($errorRegistro !== ''): ?>
-        <div class="alert" role="alert"><?= htmlspecialchars($errorRegistro, ENT_QUOTES, 'UTF-8') ?></div>
+        <div class="alert" role="alert"><?= e($errorRegistro) ?></div>
     <?php endif; ?>
 
-    <!-- =========================================
-                    FORMULARIO
-    ========================================== -->
+    <!-- ==========================================
+         REGISTRO
+         ========================================== -->
 
     <main>
 
@@ -139,7 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             name="user"
                             autocomplete="username"
                             maxlength="100"
-                            value="<?= htmlspecialchars((string) ($_POST['user'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                            value="<?= e($_POST['user'] ?? '') ?>"
                             placeholder="Username"
                             required>
                     </div>
@@ -149,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             type="email"
                             name="email"
                             placeholder="Email"
-                            value="<?= htmlspecialchars($correo, ENT_QUOTES, 'UTF-8') ?>"
+                            value="<?= e($correo) ?>"
                             autocomplete="email"
                             maxlength="254"
                             required>
@@ -165,7 +169,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             id="contrasena"
                             required>
 
-                            <i class='bx bx-hide toggle-password' onclick="togglePassword('contrasena', this)"></i>
+                        <i class='bx bx-hide toggle-password'
+                            onclick="togglePassword('contrasena', this)"></i>
                     </div>
 
                     <button class="btn" type="submit">
@@ -187,9 +192,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     </main>
 
-    <!-- =========================================
-                    FOOTER
-    ========================================== -->
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
 
     <?php include 'includes/footer.php'; ?>
 

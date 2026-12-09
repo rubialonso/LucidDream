@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/php/sesion.php';
+require_once __DIR__ . '/php/formato.php';
+
 if (empty($_SESSION['csrf_pedido'])) {
     $_SESSION['csrf_pedido'] = bin2hex(random_bytes(32));
 }
@@ -14,7 +16,7 @@ if (empty($_SESSION['csrf_pedido'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Lucid Dream | Productos</title>
-    <meta name="csrf-pedido" content="<?= htmlspecialchars((string) $_SESSION['csrf_pedido'], ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="csrf-pedido" content="<?= e($_SESSION['csrf_pedido']) ?>">
 
     <!-- Links a Estilos -->
     <link rel="stylesheet" href="css/base.css">
@@ -41,15 +43,15 @@ if (empty($_SESSION['csrf_pedido'])) {
 
 <body>
 
-     <!-- =========================================
-                    HEADER Y NAVBAR
-    ========================================== -->
+    <!-- ==========================================
+         HEADER Y NAVBAR
+         ========================================== -->
 
     <?php include 'includes/nav.php'; ?>
 
-    <!-- =========================================
-                    CONTENIDO
-    ========================================== -->
+    <!-- ==========================================
+         CONTENIDO
+         ========================================== -->
 
     <main>
 
@@ -61,7 +63,9 @@ if (empty($_SESSION['csrf_pedido'])) {
         <?php
         include 'php/conexion.php';
         $albumes = [];
-        $resultado = $conexion->query("SELECT id, album, artista, precio, imagen FROM productos ORDER BY id");
+        $resultado = $conexion->query(
+            'SELECT id, album, artista, precio, imagen FROM productos ORDER BY id'
+        );
         if ($resultado) {
             while ($fila = $resultado->fetch_assoc()) {
                 $albumes[] = $fila;
@@ -70,7 +74,8 @@ if (empty($_SESSION['csrf_pedido'])) {
         $conexion->close();
         ?>
 
-        <div id="mensaje-pedido" class="mensaje-pedido" role="status" aria-live="polite" hidden></div>
+        <div id="mensaje-pedido" class="mensaje-pedido" role="status" aria-live="polite"
+            hidden></div>
         <section class="contenedor">
             <div class="contenedor-items">
                 <?php if (empty($albumes)): ?>
@@ -78,22 +83,21 @@ if (empty($_SESSION['csrf_pedido'])) {
                 <?php else: ?>
                     <?php foreach ($albumes as $album): ?>
                         <?php
-                        $titulo = htmlspecialchars($album['album'], ENT_QUOTES, 'UTF-8');
-                        $artista = htmlspecialchars($album['artista'], ENT_QUOTES, 'UTF-8');
-                        $imagen = $album['imagen'];
-                        // Solo aceptar rutas relativas a la carpeta de portadas, no URLs arbitrarias.
-                        if (!is_string($imagen) || !preg_match('~^img/albums/[a-zA-Z0-9_-]+\\.(jpg|jpeg|png|webp)$~i', $imagen)) {
-                            $imagen = 'img/albums/sin-portada.svg';
-                        }
+                        $titulo = e($album['album']);
+                        $artista = e($album['artista']);
+                        // portada() solo acepta rutas dentro de img/albums/.
+                        $imagen = portada($album['imagen']);
                         $precioDisponible = $album['precio'] !== null;
                         ?>
                         <div class="item" data-producto-id="<?= (int)$album['id'] ?>">
                             <span class="titulo-item"><?= $titulo ?></span>
-                            <img src="<?= htmlspecialchars($imagen, ENT_QUOTES, 'UTF-8') ?>"
+                            <img src="<?= e($imagen) ?>"
                                  alt="Portada de <?= $titulo ?>" class="img-item" loading="lazy">
                             <span class="artista-item"><?= $artista ?></span>
                             <span class="precio-item">
-                                <?= $precioDisponible ? '$' . number_format((float)$album['precio'], 2, '.', '') : 'Precio pendiente' ?>
+                                <?= $precioDisponible
+                                    ? '$' . number_format((float) $album['precio'], 2, '.', '')
+                                    : 'Precio pendiente' ?>
                             </span>
                             <?php if ($precioDisponible): ?>
                                 <button class="boton-item">Agregar al Carrito</button>
@@ -105,9 +109,9 @@ if (empty($_SESSION['csrf_pedido'])) {
                 <?php endif; ?>
             </div>
 
-            <!-- =========================================
-                        CARRITO
-            ========================================== -->
+            <!-- ==========================================
+                 CARRITO
+                 ========================================== -->
 
             <a href="#carrito" class="carrito-flotante" hidden>
                 <i class='bx bx-cart'></i>
@@ -147,7 +151,9 @@ if (empty($_SESSION['csrf_pedido'])) {
                         <i class="fa-solid fa-bag-shopping"></i>
 
                     </button>
-                    <p class="carrito-aviso">Pedido de demostración: no se cobra dinero ni se envían productos.</p>
+                    <p class="carrito-aviso">
+                        Pedido de demostración: no se cobra dinero ni se envían productos.
+                    </p>
 
                 </div>
 
@@ -157,13 +163,14 @@ if (empty($_SESSION['csrf_pedido'])) {
 
     </main>
 
-    <!-- =========================================
-            VENTANA DE PEDIDO CONFIRMADO
-    ========================================== -->
+    <!-- ==========================================
+         VENTANA DE PEDIDO CONFIRMADO
+         ========================================== -->
 
     <div class="modal-pedido" id="modal-pedido" hidden>
         <div class="modal-pedido-fondo" data-cerrar-modal></div>
-        <section class="modal-pedido-caja" role="dialog" aria-modal="true" aria-labelledby="modal-pedido-titulo">
+        <section class="modal-pedido-caja" role="dialog" aria-modal="true"
+            aria-labelledby="modal-pedido-titulo">
             <button type="button" class="modal-pedido-cerrar" data-cerrar-modal aria-label="Cerrar">
                 <i class='bx bx-x'></i>
             </button>
@@ -173,18 +180,25 @@ if (empty($_SESSION['csrf_pedido'])) {
             </header>
             <div class="modal-pedido-cuerpo">
                 <div class="modal-pedido-check" aria-hidden="true"><i class='bx bx-check'></i></div>
-                <h2 id="modal-pedido-titulo">¡Gracias por tu compra, <span data-campo="usuario"></span>!</h2>
+                <h2 id="modal-pedido-titulo">
+                    ¡Gracias por tu compra, <span data-campo="usuario"></span>!
+                </h2>
                 <p class="modal-pedido-agradecimiento">
                     Nos hace muy felices que formes parte de Lucid Dream.
                     Esperamos que estos álbumes acompañen muchos de tus momentos.
                 </p>
-                <p class="modal-pedido-numero">Tu pedido <strong>#<span data-campo="numero"></span></strong> fue registrado.</p>
+                <p class="modal-pedido-numero">
+                    Tu pedido <strong>#<span data-campo="numero"></span></strong> fue registrado.
+                </p>
                 <p class="modal-pedido-correo">
                     <i class='bx bx-envelope'></i>
-                    <span>Te enviamos una confirmación a <strong data-campo="email"></strong>.</span>
+                    <span>
+                        Te enviamos una confirmación a <strong data-campo="email"></strong>.
+                    </span>
                 </p>
                 <p class="modal-pedido-aviso">
-                    <strong>Esto es una simulación:</strong> no se realizó ningún cobro ni se enviará mercancía.
+                    <strong>Esto es una simulación:</strong>
+                    no se realizó ningún cobro ni se enviará mercancía.
                 </p>
                 <div class="modal-pedido-tabla-wrap">
                     <table class="modal-pedido-tabla">
@@ -201,21 +215,24 @@ if (empty($_SESSION['csrf_pedido'])) {
                 </div>
                 <p class="modal-pedido-total">Total: <strong data-campo="total"></strong></p>
                 <div class="modal-pedido-acciones">
-                    <button type="button" class="modal-pedido-boton" data-cerrar-modal>Seguir explorando</button>
+                    <button type="button" class="modal-pedido-boton" data-cerrar-modal>
+                        Seguir explorando
+                    </button>
                     <a href="mis-pedidos.php" class="modal-pedido-enlace">Ver mis pedidos</a>
                 </div>
             </div>
         </section>
     </div>
-    <!-- =========================================
-                    FOOTER
-    ========================================== -->
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
 
     <?php include 'includes/footer.php'; ?>
 
-    <!-- =========================================
-                    SCRIPTS
-    ========================================== -->
+    <!-- ==========================================
+         SCRIPTS
+         ========================================== -->
 
     <script src="js/functions.js"></script>
     <script src="js/carrito.js?v=3"></script>

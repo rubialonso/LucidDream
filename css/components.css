@@ -1,20 +1,27 @@
-iframe{
+/* ==========================================================
+   LUCID DREAM | COMPONENTES
+   Banner, slider, información y tarjetas
+   ========================================================== */
+
+iframe {
   margin: 5% 0;
   max-width: 100%;
 }
 
-/*Banner*/
+/* Banner */
 .content-banner {
   margin: 0 10%;
 }
-.content-banner h1{
+
+.content-banner h1 {
   font-family: 'Gallery';
   font-size: clamp(2.5rem, 11vw, 10rem);
   line-height: 1.1;
   color: white;
   overflow-wrap: anywhere;
 }
-.banner{
+
+.banner {
   background-image: linear-gradient(100deg, #000, #00000020), url('../img/vinilo.jpg');
   height: 30rem;
   background-size: cover;
@@ -22,7 +29,8 @@ iframe{
   align-content: center;
   background-attachment: fixed;
 }
-.banner-ad{
+
+.banner-ad {
   background-image: linear-gradient(100deg, #000, #00000020), url('../img/team.jpg');
   height: 30rem;
   background-size: cover;
@@ -31,26 +39,30 @@ iframe{
   background-attachment: fixed;
 }
 
-/*Vinilos / Slider*/
-.vinilos-slider{
+/* Vinilos / Slider */
+.vinilos-slider {
   margin-top: 80px;
 }
-.vinilos-text h2{
+
+.vinilos-text h2 {
   font-family: 'Gallery';
   font-size: 2rem;
   margin-bottom: 50px;
 }
+
 .container {
   max-width: 1410px;
   margin: 0 auto 100px;
   padding: 0 60px;
   background-color: black;
 }
+
 .slider-wrapper {
   position: relative;
   width: 99%;
   margin: 0;
 }
+
 .slider-wrapper .slide-button {
   position: absolute;
   top: 50%;
@@ -68,18 +80,22 @@ iframe{
   justify-content: center;
   border-radius: 50%;
 }
+
 .slider-wrapper .slide-button:hover {
   background: #404040;
 }
+
 .slider-wrapper .slide-button#prev-slide {
   left: -50px;
   display: none;
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
+
 .slider-wrapper .slide-button#next-slide {
   right: -50px;
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
+
 .slider-wrapper .image-list {
   display: grid;
   grid-template-columns: repeat(9, 1fr);
@@ -89,17 +105,21 @@ iframe{
   scrollbar-width: none;
   gap: 20px;
 }
+
 .slider-wrapper .image-list::-webkit-scrollbar {
   display: none;
 }
+
 .slider-wrapper .image-list .image-item {
   width: 300px;
   height: 300px;
   object-fit: cover;
 }
+
 .container .slider-scrollbar {
   display: none;
 }
+
 .slider-scrollbar .scrollbar-track {
   background: #ccc;
   width: 100%;
@@ -109,9 +129,11 @@ iframe{
   border-radius: 4px;
   position: relative;
 }
+
 .slider-scrollbar:hover .scrollbar-track {
   height: 4px;
 }
+
 .slider-scrollbar .scrollbar-thumb {
   position: absolute;
   background: #000;
@@ -122,11 +144,13 @@ iframe{
   cursor: grab;
   border-radius: inherit;
 }
+
 .slider-scrollbar .scrollbar-thumb:active {
   cursor: grabbing;
   height: 8px;
   top: -2px;
 }
+
 .slider-scrollbar .scrollbar-thumb::after {
   content: "";
   position: absolute;
@@ -136,8 +160,8 @@ iframe{
   bottom: -10px;
 }
 
-/** Sección Información **/
-.section-informacion{
+/* Sección Información */
+.section-informacion {
   margin: 0;
   display: flex;
   min-height: 100vh;
@@ -145,17 +169,20 @@ iframe{
   align-items: center;
   flex-direction: column;
 }
+
 /* Solo afecta a los párrafos de esta sección */
-.section-informacion p{
+.section-informacion p {
   font-size: 18px;
   line-height: 23px;
 }
-.text h2{
+
+.text h2 {
   margin: 0;
   font-family: 'Gallery';
   font-size: 1.5rem;
 }
-.skewed{
+
+.skewed {
   width: 70%;
   color: #f1f1f1;
   display: flex;
@@ -163,6 +190,7 @@ iframe{
   margin: 2em 0;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
 }
+
 .text {
   padding: 1.5em;
   width: 50%;
@@ -171,36 +199,38 @@ iframe{
   align-items: flex-start;
   flex-direction: column;
 }
-.image{
+
+.image {
   width: 50%;
   height: 17em;
   position: relative;
   overflow: hidden;
 }
-.image::before{
+
+.image::before {
   content: '';
   position: absolute;
   left: -6.1em;
   top: 50%;
-  transform:
-     translateY(-50%) rotate(20deg);
+  transform: translateY(-50%) rotate(20deg);
   background: #111;
   width: 40%;
   height: 140%;
-  box-shadow:
-     0 0 20px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
 }
-.image:hover{
+
+.image:hover {
   transition: 0.5s ease-in-out;
   width: 70%;
 }
+
 .skewed-left .image::before {
-  transform:
-     translateY(-50%) rotate(-20deg);
+  transform: translateY(-50%) rotate(-20deg);
   left: initial;
   right: -6.1em;
 }
-.img-info{
+
+.img-info {
   width: 100%;
 }
 
@@ -211,6 +241,7 @@ iframe{
   gap: 20px;
   padding: 20px;
 }
+
 .card {
   background: rgb(48, 48, 48);
   padding: 10px;
@@ -218,31 +249,34 @@ iframe{
   align-content: center;
   box-shadow: 0 2px 5px rgba(75, 75, 75, 0.393);
 }
-.card:hover{
+
+.card:hover {
   transition: 0.5s;
   background: rgb(22, 22, 22);
 }
+
 .card h3 {
   margin-top: 0;
 }
+
 .card p {
   color: #a3a3a3;
 }
 
 /* Responsive */
-@media(max-width: 800px){
-  .vinilos-text h2{
+@media (max-width: 800px) {
+  .vinilos-text h2 {
     font-family: 'Gallery';
     font-size: 1.5rem;
   }
-  .banner, .banner-ad{
+  .banner, .banner-ad {
     height: 20rem;
   }
   .content-banner {
     margin: 0 6%;
   }
   /* iOS/Android no soportan bien background-attachment: fixed */
-  .banner, .banner-ad, .banner-prod{
+  .banner, .banner-ad, .banner-prod {
     background-attachment: scroll;
   }
   .container {
@@ -261,12 +295,12 @@ iframe{
   }
   .slider-wrapper .image-list .image-item {
     width: 150px;
-    height:auto;
+    height: auto;
   }
   .slider-scrollbar .scrollbar-thumb {
     width: 20%;
   }
-  .section-informacion{
+  .section-informacion {
     min-height: auto;
     padding: 0 16px 40px;
   }
@@ -275,7 +309,7 @@ iframe{
     width: 100%;
     max-width: 560px;
   }
-  .section-informacion p{
+  .section-informacion p {
     font-size: 15px;
   }
   .image, .text {
@@ -284,7 +318,7 @@ iframe{
   .img-info {
     width: 100%;
   }
-  .image:hover{
+  .image:hover {
     width: 100%;
   }
   .skewed .image::before {
@@ -292,12 +326,10 @@ iframe{
     height: 40%;
     top: -5em;
     left: 50%;
-    transform:
-       translateX(-50%) rotate(10deg);
+    transform: translateX(-50%) rotate(10deg);
   }
   .skewed-left .image::before {
-    transform:
-       translateX(-50%) rotate(-10deg);
+    transform: translateX(-50%) rotate(-10deg);
     top: initial;
     bottom: -5em;
   }
@@ -308,7 +340,7 @@ iframe{
   }
 }
 
-@media(max-width: 600px){
+@media (max-width: 600px) {
   .cards-section {
     grid-template-columns: 1fr;
     gap: 12px;

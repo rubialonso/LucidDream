@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/php/sesion.php';
+require_once __DIR__ . '/php/formato.php';
 
 $errorLogin = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_SESSION['usuario_id'])) {
@@ -10,7 +11,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_SESSION['usuario_id'])) {
         $errorLogin = 'Ingresa tu usuario y contraseña.';
     } else {
         require_once __DIR__ . '/php/conexion.php';
-        $stmt = $conexion->prepare('SELECT id, user, password FROM usuarios WHERE user = ? LIMIT 1');
+        $stmt = $conexion->prepare(
+            'SELECT id, user, password FROM usuarios WHERE user = ? LIMIT 1'
+        );
         if ($stmt) {
             $stmt->bind_param('s', $username);
             $stmt->execute();
@@ -25,7 +28,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_SESSION['usuario_id'])) {
                 if ($valida) {
                     if (!$esHash || password_needs_rehash($hashGuardado, PASSWORD_DEFAULT)) {
                         $nuevoHash = password_hash($password, PASSWORD_DEFAULT);
-                        $update = $conexion->prepare('UPDATE usuarios SET password = ? WHERE id = ?');
+                        $update = $conexion->prepare(
+                            'UPDATE usuarios SET password = ? WHERE id = ?'
+                        );
                         if ($update) {
                             $update->bind_param('si', $nuevoHash, $usuario['id']);
                             $update->execute();
@@ -65,6 +70,14 @@ if (!empty($_SESSION['usuario_id'])) {
     $conexion->close();
     $correoActual = (string) ($filaCorreo['email'] ?? '');
 }
+
+$estadosEmail = [
+    'guardado' => 'Correo guardado correctamente.',
+    'invalido' => 'Ingresa un correo válido.',
+    'duplicado' => 'Este correo ya está asociado a otra cuenta.',
+    'error' => 'No se pudo actualizar el correo. Intenta nuevamente.',
+];
+$mensajeEmail = $estadosEmail[(string) ($_GET['email_estado'] ?? '')] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -98,25 +111,25 @@ if (!empty($_SESSION['usuario_id'])) {
 
 <body>
 
-     <!-- =========================================
-                    HEADER Y NAVBAR
-    ========================================== -->
+    <!-- ==========================================
+         HEADER Y NAVBAR
+         ========================================== -->
 
     <?php include 'includes/nav.php'; ?>
 
-    <!-- =========================================
-                VALIDACIÓN DE LOGIN
-    ========================================== -->
+    <!-- ==========================================
+         MENSAJES
+         ========================================== -->
 
     <?php if ($errorLogin !== ''): ?>
-        <div class="alert" role="alert"><?= htmlspecialchars($errorLogin, ENT_QUOTES, 'UTF-8') ?></div>
+        <div class="alert" role="alert"><?= e($errorLogin) ?></div>
     <?php elseif (isset($_GET['salio'])): ?>
         <div class="alert" role="status">Cerraste sesión correctamente.</div>
     <?php endif; ?>
 
-    <!-- =========================================
-                    LOGIN
-    ========================================== -->
+    <!-- ==========================================
+         LOGIN
+         ========================================== -->
 
     <main>
 
@@ -127,7 +140,10 @@ if (!empty($_SESSION['usuario_id'])) {
                 <?php if (!empty($_SESSION['usuario_id'])): ?>
                     <div class="account-topbar">
                         <span class="account-eyebrow">LUCID DREAM / MI CUENTA</span>
-                        <span class="account-session-status"><span class="account-status-dot" aria-hidden="true"></span> Sesión activa</span>
+                        <span class="account-session-status">
+                            <span class="account-status-dot" aria-hidden="true"></span>
+                            Sesión activa
+                        </span>
                     </div>
 
                     <div class="account-profile-heading">
@@ -136,23 +152,29 @@ if (!empty($_SESSION['usuario_id'])) {
                         </div>
                         <div class="account-heading-text">
                             <p class="account-greeting">Tu espacio musical</p>
-                            <h1>Hola, <span><?= htmlspecialchars((string) $_SESSION['usuario_nombre'], ENT_QUOTES, 'UTF-8') ?></span>.</h1>
-                            <p class="account-subtitle">Administra tus datos y sigue explorando tus álbumes favoritos.</p>
+                            <h1>Hola, <span><?= e($_SESSION['usuario_nombre']) ?></span>.</h1>
+                            <p class="account-subtitle">
+                                Administra tus datos y sigue explorando tus álbumes favoritos.
+                            </p>
                         </div>
                     </div>
 
                     <?php if ($esAdmin): ?>
                         <a href="admin.php" class="account-admin-button">
-                            <span class="material-symbols-rounded" aria-hidden="true">admin_panel_settings</span>
+                            <span class="material-symbols-rounded"
+                                aria-hidden="true">admin_panel_settings</span>
                             Panel de administración
-                            <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                            <span class="material-symbols-rounded"
+                                aria-hidden="true">arrow_forward</span>
                         </a>
                     <?php endif; ?>
 
                     <div class="account-content-grid">
-                        <section class="account-details-card" aria-labelledby="account-details-title">
+                        <section class="account-details-card"
+                            aria-labelledby="account-details-title">
                             <div class="account-section-heading">
-                                <span class="material-symbols-rounded" aria-hidden="true">manage_accounts</span>
+                                <span class="material-symbols-rounded"
+                                    aria-hidden="true">manage_accounts</span>
                                 <div>
                                     <h2 id="account-details-title">Datos de tu cuenta</h2>
                                     <p>Información personal</p>
@@ -161,61 +183,76 @@ if (!empty($_SESSION['usuario_id'])) {
 
                             <div class="account-user-row">
                                 <span>Nombre de usuario</span>
-                                <strong><?= htmlspecialchars((string) $_SESSION['usuario_nombre'], ENT_QUOTES, 'UTF-8') ?></strong>
+                                <strong><?= e($_SESSION['usuario_nombre']) ?></strong>
                             </div>
 
                             <div class="account-email-panel">
                                 <div class="account-email-heading">
                                     <label for="email-perfil">Correo electrónico</label>
-                                    <span class="account-email-state"><?= $correoActual !== '' ? 'Sin verificar' : 'Pendiente' ?></span>
+                                    <span class="account-email-state">
+                                        <?= $correoActual !== '' ? 'Sin verificar' : 'Pendiente' ?>
+                                    </span>
                                 </div>
-                                <?php if (isset($_GET['email_estado'])): ?>
-                                    <?php
-                                    $estadosEmail = [
-                                        'guardado' => 'Correo guardado correctamente.',
-                                        'invalido' => 'Ingresa un correo válido.',
-                                        'duplicado' => 'Este correo ya está asociado a otra cuenta.',
-                                        'error' => 'No se pudo actualizar el correo. Intenta nuevamente.'
-                                    ];
-                                    $mensajeEmail = $estadosEmail[(string) $_GET['email_estado']] ?? '';
-                                    ?>
-                                    <?php if ($mensajeEmail !== ''): ?>
-                                        <p class="account-email-notice" role="status"><?= htmlspecialchars($mensajeEmail, ENT_QUOTES, 'UTF-8') ?></p>
-                                    <?php endif; ?>
+                                <?php if ($mensajeEmail !== ''): ?>
+                                    <p class="account-email-notice" role="status">
+                                        <?= e($mensajeEmail) ?>
+                                    </p>
                                 <?php endif; ?>
 
-                                <form method="post" action="actualizar-email.php" class="account-email-form">
+                                <form method="post" action="actualizar-email.php"
+                                    class="account-email-form">
                                     <div class="account-email-field">
-                                        <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+                                        <span class="material-symbols-rounded"
+                                            aria-hidden="true">mail</span>
                                         <input type="email" id="email-perfil" name="email"
-                                            value="<?= htmlspecialchars($correoActual, ENT_QUOTES, 'UTF-8') ?>"
-                                            placeholder="tunombre@correo.com" autocomplete="email" maxlength="254" required>
+                                            value="<?= e($correoActual) ?>"
+                                            placeholder="tunombre@correo.com"
+                                            autocomplete="email" maxlength="254" required>
                                     </div>
                                     <input type="hidden" name="csrf_email"
-                                        value="<?= htmlspecialchars((string) $_SESSION['csrf_email'], ENT_QUOTES, 'UTF-8') ?>">
-                                    <button type="submit" class="btn account-save-button">Guardar cambios</button>
+                                        value="<?= e($_SESSION['csrf_email']) ?>">
+                                    <button type="submit" class="btn account-save-button">
+                                        Guardar cambios
+                                    </button>
                                 </form>
-                                <p class="account-email-help">Usaremos este correo para enviarte las confirmaciones de tus pedidos simulados.</p>
+                                <p class="account-email-help">
+                                    Usaremos este correo para enviarte las confirmaciones
+                                    de tus pedidos simulados.
+                                </p>
                             </div>
                         </section>
 
-                        <aside class="account-discover-card" aria-labelledby="account-discover-title">
-                            <span class="material-symbols-rounded account-discover-icon" aria-hidden="true">album</span>
+                        <aside class="account-discover-card"
+                            aria-labelledby="account-discover-title">
+                            <span class="material-symbols-rounded account-discover-icon"
+                                aria-hidden="true">album</span>
                             <p class="account-card-kicker">SIGUE DESCUBRIENDO</p>
-                            <h2 id="account-discover-title">Tu próxima joyita musical te espera.</h2>
-                            <p>Explora los discos disponibles y encuentra algo nuevo para tu colección.</p>
+                            <h2 id="account-discover-title">
+                                Tu próxima joyita musical te espera.
+                            </h2>
+                            <p>
+                                Explora los discos disponibles y encuentra algo nuevo
+                                para tu colección.
+                            </p>
                             <a href="productos.php" class="account-explore-link">
                                 Ver catálogo
-                                <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                                <span class="material-symbols-rounded"
+                                    aria-hidden="true">arrow_forward</span>
                             </a>
                             <div class="account-upcoming">
-                                <span class="material-symbols-rounded" aria-hidden="true">receipt_long</span>
-                                <p><strong>Mis pedidos</strong> Revisa el historial y el detalle de tus pedidos simulados.</p>
+                                <span class="material-symbols-rounded"
+                                    aria-hidden="true">receipt_long</span>
+                                <p>
+                                    <strong>Mis pedidos</strong> Revisa el historial
+                                    y el detalle de tus pedidos simulados.
+                                </p>
                             </div>
                             <a href="mis-pedidos.php" class="account-orders-button">
-                                <span class="material-symbols-rounded" aria-hidden="true">shopping_bag</span>
+                                <span class="material-symbols-rounded"
+                                    aria-hidden="true">shopping_bag</span>
                                 Ver mis pedidos
-                                <span class="material-symbols-rounded account-orders-arrow" aria-hidden="true">arrow_forward</span>
+                                <span class="material-symbols-rounded account-orders-arrow"
+                                    aria-hidden="true">arrow_forward</span>
                             </a>
                         </aside>
                     </div>
@@ -223,9 +260,11 @@ if (!empty($_SESSION['usuario_id'])) {
                     <div class="account-footer">
                         <p>¿Terminaste por ahora?</p>
                         <form action="logout.php" method="post" class="logout-form">
-                            <input type="hidden" name="csrf_logout" value="<?= htmlspecialchars((string) $_SESSION['csrf_logout'], ENT_QUOTES, 'UTF-8') ?>">
+                            <input type="hidden" name="csrf_logout"
+                                value="<?= e($_SESSION['csrf_logout']) ?>">
                             <button type="submit" class="account-logout-button">
-                                <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                                <span class="material-symbols-rounded"
+                                    aria-hidden="true">logout</span>
                                 Cerrar sesión
                             </button>
                         </form>
@@ -254,8 +293,9 @@ if (!empty($_SESSION['usuario_id'])) {
                             placeholder="Password"
                             id="contrasena"
                             required>
-                        
-                        <i class='bx bx-hide toggle-password' onclick="togglePassword('contrasena', this)"></i>
+
+                        <i class='bx bx-hide toggle-password'
+                            onclick="togglePassword('contrasena', this)"></i>
 
                     </div>
 
@@ -288,9 +328,9 @@ if (!empty($_SESSION['usuario_id'])) {
 
     </main>
 
-    <!-- =========================================
-                    FOOTER
-    ========================================== -->
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
 
     <?php include 'includes/footer.php'; ?>
 
