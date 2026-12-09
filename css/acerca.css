@@ -23,10 +23,6 @@
   font-family: 'Open Sans', sans-serif;
 }
 
-.about-statement span {
-  font-family: inherit;
-}
-
 /* Panel de vidrio */
 .about-panel {
   padding: 64px 40px;
@@ -63,6 +59,7 @@
 }
 
 .about-statement span {
+  font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
   letter-spacing: inherit;

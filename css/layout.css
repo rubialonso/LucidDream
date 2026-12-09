@@ -17,11 +17,6 @@ header, aside, footer {
   background-color: black;
 }
 
-.logo {
-  width: 80px;
-  height: 80px;
-}
-
 .logo_text {
   font-family: 'Gallery';
   color: white;
@@ -40,10 +35,6 @@ nav ul:not(.sidebar) {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-}
-
-.sidebar {
-  list-style: none;
 }
 
 nav li {

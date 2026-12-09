@@ -235,13 +235,6 @@ iframe {
 }
 
 /* Tarjetas (Acerca de) */
-.cards-section {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  padding: 20px;
-}
-
 .card {
   background: rgb(48, 48, 48);
   padding: 10px;
@@ -333,19 +326,9 @@ iframe {
     top: initial;
     bottom: -5em;
   }
-  .cards-section {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
 }
 
 @media (max-width: 600px) {
-  .cards-section {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 16px;
-  }
   .card {
     padding: 16px;
   }

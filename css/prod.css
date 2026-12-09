@@ -68,7 +68,6 @@
 .contenedor .contenedor-items .item .boton-item {
   display: block;
   margin: 10px auto;
-  border: none;
   background-color: black;
   border: 1px solid #fff;
   color: #fff;
@@ -117,6 +116,8 @@
   font-weight: bold;
   margin-bottom: 10px;
   text-transform: uppercase;
+  padding-right: 35px;
+  overflow-wrap: anywhere;
 }
 
 .carrito .carrito-item .selector-cantidad {
@@ -129,9 +130,11 @@
   font-size: 18px;
   background-color: transparent;
   display: inline-block;
-  width: 30px;
+  width: 43px;
   padding: 5px;
   text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
 }
 
 .carrito .carrito-item .selector-cantidad i {
@@ -156,14 +159,14 @@
   position: absolute;
   right: 15px;
   top: 15px;
-  color: #000;
+  color: #fff;
   font-size: 20px;
   width: 40px;
   height: 40px;
   line-height: 40px;
   text-align: center;
   border-radius: 50%;
-  border: 1px solid #000;
+  border: 1px solid rgba(255, 255, 255, .5);
   cursor: pointer;
   display: block;
   background: transparent;
@@ -171,6 +174,7 @@
 }
 
 .carrito .carrito-item .btn-eliminar i {
+  color: inherit;
   pointer-events: none;
 }
 
@@ -189,9 +193,7 @@
 }
 
 .carrito-total .btn-pagar {
-  display: block;
   width: 100%;
-  border: none;
   background: #000;
   color: #fff;
   border: 2px solid #fff;
@@ -301,26 +303,6 @@
 .carrito .selector-cantidad button i {
   border: 0;
   pointer-events: none;
-}
-
-.carrito .carrito-item .btn-eliminar {
-  color: #fff;
-  border-color: rgba(255, 255, 255, .5);
-}
-
-.carrito .carrito-item .btn-eliminar i {
-  color: inherit;
-}
-
-.carrito .carrito-item .carrito-item-titulo {
-  padding-right: 35px;
-  overflow-wrap: anywhere;
-}
-
-.carrito .carrito-item .carrito-item-cantidad {
-  width: 43px;
-  appearance: textfield;
-  -moz-appearance: textfield;
 }
 
 .carrito .carrito-item .carrito-item-cantidad::-webkit-inner-spin-button,
